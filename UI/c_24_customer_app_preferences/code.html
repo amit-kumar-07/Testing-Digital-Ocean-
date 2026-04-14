@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quick Cuts - App Preferences</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13c8ec",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101f22",
+                        "surface-dark": "#1A2629",
+                        "glass-border": "rgba(255, 255, 255, 0.08)",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "1.5rem", 
+                        "xl": "2rem", 
+                        "2xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.3)",
+                        "glow": "0 0 20px -5px rgba(19, 200, 236, 0.5)"
+                    }
+                },
+            },
+        }
+    </script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-panel {
+            background: rgba(26, 38, 41, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-nav {
+            background: rgba(16, 31, 34, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 -4px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Custom Toggle Switch Styles */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #13c8ec;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #13c8ec;
+        }
+        
+        /* Hide scrollbar for clean UI */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white overflow-x-hidden antialiased">
+<!-- Main Container (Phone Form Factor simulation wrapper) -->
+<div class="relative min-h-screen w-full mx-auto max-w-md bg-background-light dark:bg-background-dark flex flex-col">
+<!-- Header -->
+<header class="sticky top-0 z-40 flex items-center justify-between px-6 py-5 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md">
+<button class="flex items-center justify-center w-10 h-10 -ml-2 rounded-full text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h2 class="text-xl font-bold tracking-tight text-center flex-1 pr-8">App Preferences</h2>
+</header>
+<!-- Scrollable Content -->
+<main class="flex-1 px-4 pt-2 pb-32 space-y-8">
+<!-- Appearance Section -->
+<section>
+<h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3 ml-4">Appearance</h3>
+<div class="glass-panel rounded-2xl overflow-hidden flex flex-col">
+<!-- Dark Mode Row -->
+<div class="flex items-center justify-between p-4 border-b border-glass-border">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-200/50 dark:bg-white/10 text-slate-700 dark:text-white">
+<span class="material-symbols-outlined text-[20px]">dark_mode</span>
+</div>
+<span class="text-base font-medium">Dark Mode</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-transparent appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-[100%] checked:-translate-x-full" id="dark-mode-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 dark:bg-slate-700 cursor-pointer transition-colors duration-300" for="dark-mode-toggle"></label>
+</div>
+</div>
+<!-- Dynamic Colors Row -->
+<div class="flex items-center justify-between p-4 cursor-pointer hover:bg-white/5 transition-colors group">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-200/50 dark:bg-white/10 text-slate-700 dark:text-white">
+<span class="material-symbols-outlined text-[20px]">palette</span>
+</div>
+<span class="text-base font-medium">Dynamic Colors</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors text-[24px]">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Language Section -->
+<section>
+<h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3 ml-4">Language</h3>
+<div class="glass-panel rounded-2xl overflow-hidden flex flex-col">
+<!-- Language Selection Row -->
+<div class="flex items-center justify-between p-4 cursor-pointer hover:bg-white/5 transition-colors group">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-200/50 dark:bg-white/10 text-slate-700 dark:text-white">
+<span class="material-symbols-outlined text-[20px]">language</span>
+</div>
+<span class="text-base font-medium">Language</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-sm text-slate-500 dark:text-slate-400">English (US)</span>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors text-[24px]">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Accessibility Section -->
+<section>
+<h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3 ml-4">Accessibility</h3>
+<div class="glass-panel rounded-2xl overflow-hidden flex flex-col">
+<!-- High Contrast Row -->
+<div class="flex items-center justify-between p-4 border-b border-glass-border">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-200/50 dark:bg-white/10 text-slate-700 dark:text-white">
+<span class="material-symbols-outlined text-[20px]">contrast</span>
+</div>
+<span class="text-base font-medium">High Contrast Text</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-transparent appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-[100%] checked:-translate-x-full" id="contrast-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 dark:bg-slate-700 cursor-pointer transition-colors duration-300" for="contrast-toggle"></label>
+</div>
+</div>
+<!-- Reduced Motion Row -->
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-200/50 dark:bg-white/10 text-slate-700 dark:text-white">
+<span class="material-symbols-outlined text-[20px]">motion_mode</span>
+</div>
+<span class="text-base font-medium">Reduced Motion</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-transparent appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-[100%] checked:-translate-x-full" id="motion-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 dark:bg-slate-700 cursor-pointer transition-colors duration-300" for="motion-toggle"></label>
+</div>
+</div>
+</div>
+</section>
+<!-- Helper text -->
+<div class="px-4 text-center">
+<p class="text-xs text-slate-500 dark:text-slate-600">Quick Cuts App v2.4.0 (Build 392)</p>
+</div>
+</main>
+<!-- Floating Bottom Navigation -->
+<nav class="fixed bottom-6 left-4 right-4 z-50">
+<div class="glass-nav rounded-full h-20 px-2 flex items-center justify-between shadow-glass max-w-md mx-auto">
+<a class="flex flex-col items-center justify-center w-16 h-full gap-1 text-slate-400 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center w-16 h-full gap-1 text-slate-400 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">explore</span>
+<span class="text-[10px] font-medium">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center w-16 h-full gap-1 text-slate-400 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">calendar_month</span>
+<span class="text-[10px] font-medium">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center w-16 h-full gap-1 text-slate-400 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">chat_bubble</span>
+<span class="text-[10px] font-medium">Messages</span>
+</a>
+<a class="flex flex-col items-center justify-center w-16 h-full gap-1 text-primary relative group" href="#">
+<!-- Active Indicator Glow -->
+<div class="absolute inset-0 bg-primary/20 blur-xl rounded-full opacity-50"></div>
+<span class="material-symbols-outlined text-[24px] z-10 font-variation-settings-fill">person</span>
+<span class="text-[10px] font-bold z-10">Profile</span>
+</a>
+</div>
+</nav>
+</div>
+<style>
+        /* Fill icon for active state */
+        .font-variation-settings-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</body></html>

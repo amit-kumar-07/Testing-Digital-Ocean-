@@ -1,0 +1,8 @@
+node_modules
+dist
+build
+coverage
+android
+ios
+.gradle
+*.d.ts

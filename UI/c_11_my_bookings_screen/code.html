@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Bookings - Quick Cuts</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13c8ec",
+                        "primary-dark": "#0ea5c3",
+                        "background-dark": "#0a0e1a",
+                        "surface-dark": "#131b2c",
+                        "glass-border": "rgba(255, 255, 255, 0.08)",
+                        "glass-surface": "rgba(19, 27, 44, 0.6)",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem", 
+                        "xl": "2rem",
+                        "2xl": "2.5rem", 
+                        "3xl": "3rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.3)",
+                        "glow": "0 0 15px rgba(19, 200, 236, 0.2)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hide for cleaner mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.8) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-nav {
+            background: rgba(10, 14, 26, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-white overflow-x-hidden min-h-screen relative flex flex-col">
+<!-- Top Status Bar Simulation (Optional for vibe) -->
+<div class="w-full h-12 flex items-center justify-between px-6 pt-2 shrink-0 z-50">
+<span class="text-sm font-semibold tracking-wide">9:41</span>
+<div class="flex gap-2 text-white">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">wifi</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">battery_full</span>
+</div>
+</div>
+<!-- Header -->
+<header class="flex flex-col items-center pt-2 pb-6 px-6 shrink-0 z-40 bg-background-dark/95 backdrop-blur-sm sticky top-0">
+<h2 class="text-xl font-bold tracking-tight mb-6">My Bookings</h2>
+<!-- Filter Tabs -->
+<div class="flex w-full p-1 bg-[#131b2c] rounded-full relative">
+<div class="w-full grid grid-cols-3 gap-1">
+<button class="relative flex items-center justify-center py-2.5 rounded-full bg-primary text-white shadow-glow transition-all duration-300">
+<span class="text-sm font-bold">Upcoming</span>
+</button>
+<button class="flex items-center justify-center py-2.5 rounded-full text-gray-400 hover:text-white transition-colors duration-200">
+<span class="text-sm font-medium">Past</span>
+</button>
+<button class="flex items-center justify-center py-2.5 rounded-full text-gray-400 hover:text-white transition-colors duration-200">
+<span class="text-sm font-medium">Cancelled</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<main class="flex-1 px-4 pb-32 overflow-y-auto no-scrollbar space-y-5">
+<!-- Booking Card 1 (Upcoming - Confirmed) -->
+<div class="glass-panel p-5 rounded-xl flex flex-col gap-4 group hover:border-primary/30 transition-all duration-300">
+<!-- Salon Header -->
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gray-700 bg-cover bg-center border border-white/10" data-alt="Barber profile avatar showing a man with a beard" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFPT2Bmqz8gryYWG9Tda45VBEiK9eApHG4rd_JTTv-NEI74CRshOoElVoqEY_3Vfi72mLMFcs-LTyNlt7nrLVagfSpWlCqMZ66LBFGMSL_ZFg6xcPMbSbt0VJUqZYDmwQoJQ1Qg9R1SzhZ_8rMfbjJMGY5WImFQGCTrCr9eezbvQddGnJGBvaltfIksko_No3zZDTcmVtYANJEuzTe4crNsKwCac2HPHimLI4_VBwUL_UIQSI3cuoFL8zWvrHJvR0cfCFjtrKvDQ');"></div>
+<div>
+<h3 class="text-base font-bold text-white leading-tight">Fade Masters Salon</h3>
+<p class="text-xs text-gray-400 mt-0.5">Precision Cut by Alex T.</p>
+</div>
+</div>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-[10px] font-bold uppercase tracking-wider">
+                    Confirmed
+                </span>
+</div>
+<!-- Time & Service Block -->
+<div class="flex items-center gap-4 bg-[#0d121f]/50 p-4 rounded-lg border border-white/5">
+<div class="flex flex-col items-center justify-center text-center pr-4 border-r border-white/10 min-w-[60px]">
+<span class="text-xs font-semibold text-primary uppercase">Today</span>
+<span class="text-xl font-bold text-white tracking-tight">14:00</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-1.5 mb-1">
+<span class="material-symbols-outlined text-gray-400 text-[16px]">content_cut</span>
+<p class="text-sm font-medium text-white">Classic Fade &amp; Beard</p>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-gray-400 text-[16px]">location_on</span>
+<p class="text-xs text-gray-400 truncate w-40">128 Main St, Downtown</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="text-base font-bold text-white">$45</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex gap-3 pt-1">
+<button class="flex-1 h-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white transition-colors">
+                    Get Directions
+                </button>
+<button class="flex-1 h-10 flex items-center justify-center gap-2 rounded-full bg-primary text-background-dark text-xs font-bold transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[16px]">calendar_clock</span>
+                    Reschedule
+                </button>
+</div>
+</div>
+<!-- Booking Card 2 (Upcoming - In Queue) -->
+<div class="glass-panel p-5 rounded-xl flex flex-col gap-4 group hover:border-primary/30 transition-all duration-300">
+<!-- Salon Header -->
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gray-700 bg-cover bg-center border border-white/10" data-alt="Female barber avatar with short hair" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBbRiY1jfLb1h0mixCFxWsouygwsAotVWVSxOzwcYLPdXdDUM0LIgkE9lS_KdBQoB8PyvZU3k2qE-EJrawJdT7u6oe1k7XPKrYPpLbRYOJmZRQ2HFhLmzlXJkao35bKJpdG3rRxAxFHMkklBB5BhW4HEbd1cxuDoAku3avksU4qMDMbTK7YFwdV27mvxfRO0BHo-RHC-1D8cupFuUydbBswUNHDUynsz-00ZK3GVEpqzwRAjFuQl6ZFpvAAzaacumzz76s8yVhPgQ');"></div>
+<div>
+<h3 class="text-base font-bold text-white leading-tight">Quick Cuts Downtown</h3>
+<p class="text-xs text-gray-400 mt-0.5">Beard Trim by Sarah J.</p>
+</div>
+</div>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[10px] font-bold uppercase tracking-wider">
+                    In Queue
+                </span>
+</div>
+<!-- Time & Service Block -->
+<div class="flex items-center gap-4 bg-[#0d121f]/50 p-4 rounded-lg border border-white/5">
+<div class="flex flex-col items-center justify-center text-center pr-4 border-r border-white/10 min-w-[60px]">
+<span class="text-xs font-semibold text-gray-400 uppercase">TMRW</span>
+<span class="text-xl font-bold text-white tracking-tight">10:30</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-1.5 mb-1">
+<span class="material-symbols-outlined text-gray-400 text-[16px]">content_cut</span>
+<p class="text-sm font-medium text-white">Quick Beard Trim</p>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-gray-400 text-[16px]">location_on</span>
+<p class="text-xs text-gray-400 truncate w-40">45 West Ave, Block B</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="text-base font-bold text-white">$25</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex gap-3 pt-1">
+<button class="flex-1 h-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white transition-colors">
+                    View Queue
+                </button>
+<button class="flex-1 h-10 flex items-center justify-center gap-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-semibold transition-transform active:scale-95">
+                    Cancel
+                </button>
+</div>
+</div>
+<!-- Booking Card 3 (Upcoming - Payment Pending) -->
+<div class="glass-panel p-5 rounded-xl flex flex-col gap-4 group hover:border-primary/30 transition-all duration-300 opacity-90">
+<!-- Salon Header -->
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gray-700 bg-cover bg-center border border-white/10" data-alt="Abstract barbershop logo avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC4ErkuiN-DkdBbUerq3_BV8ZGzl_1dZSgiXJWlpBcKBWJ79H7y9vpscFJcxAWFPI3_9ZeUCMDz7vibL_kZZBUP1h5ommhDLKofgpMy-_ReXhjxsaG24PU2my5reneyIvscINRuMslpvTyiv8hOi2yu0Yarjmb7f9Rk7nOy9RsQiFgZAiOcCjyitjbXLy2FE7mdlttSolGvGR-C0E1xD86xU4KwcEv3tFEdGiM9-e3UHy-Ctlh_z4tgXmhF-GJUtplllHHtCteCgA');"></div>
+<div>
+<h3 class="text-base font-bold text-white leading-tight">The Gentleman's Den</h3>
+<p class="text-xs text-gray-400 mt-0.5">Full Service by Mike R.</p>
+</div>
+</div>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-[10px] font-bold uppercase tracking-wider">
+                    Pending
+                </span>
+</div>
+<!-- Time & Service Block -->
+<div class="flex items-center gap-4 bg-[#0d121f]/50 p-4 rounded-lg border border-white/5">
+<div class="flex flex-col items-center justify-center text-center pr-4 border-r border-white/10 min-w-[60px]">
+<span class="text-xs font-semibold text-gray-400 uppercase">OCT 24</span>
+<span class="text-xl font-bold text-white tracking-tight">16:15</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-1.5 mb-1">
+<span class="material-symbols-outlined text-gray-400 text-[16px]">spa</span>
+<p class="text-sm font-medium text-white">Hot Towel Shave</p>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-gray-400 text-[16px]">location_on</span>
+<p class="text-xs text-gray-400 truncate w-40">88 Uptown Blvd</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="text-base font-bold text-white">$30</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex gap-3 pt-1">
+<button class="w-full h-10 flex items-center justify-center gap-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-bold transition-transform active:scale-95">
+                    Complete Booking
+                </button>
+</div>
+</div>
+<!-- Empty Space for scroll -->
+<div class="h-8"></div>
+</main>
+<!-- Floating Navigation Bar -->
+<div class="fixed bottom-6 left-0 right-0 px-4 flex justify-center z-50">
+<nav class="glass-nav rounded-full px-6 py-3 flex items-center gap-8 shadow-glass border border-white/10">
+<!-- Home -->
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-white transition-colors text-[24px]">home</span>
+<span class="text-[10px] font-medium text-gray-400 group-hover:text-white transition-colors">Home</span>
+</a>
+<!-- Explore -->
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-white transition-colors text-[24px]">explore</span>
+<span class="text-[10px] font-medium text-gray-400 group-hover:text-white transition-colors">Explore</span>
+</a>
+<!-- Bookings (Active) -->
+<a class="flex flex-col items-center gap-1 relative group" href="#">
+<!-- Glow Effect behind active icon -->
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 w-8 h-8 bg-primary/20 blur-xl rounded-full"></div>
+<div class="relative">
+<span class="material-symbols-outlined text-primary text-[24px]" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<!-- Notification Dot -->
+<span class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-red-500 rounded-full border border-[#0a0e1a]"></span>
+</div>
+<span class="text-[10px] font-bold text-primary">Bookings</span>
+</a>
+<!-- Messages -->
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-white transition-colors text-[24px]">chat_bubble</span>
+<span class="text-[10px] font-medium text-gray-400 group-hover:text-white transition-colors">Messages</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center gap-1 group" href="#">
+<div class="w-6 h-6 rounded-full bg-gray-600 bg-cover bg-center border border-gray-500" data-alt="User profile avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDiXq4TqHXjwGmJInBzMsG0qmRoDsGjvNdBIQRt_8_-2pyabNiLRBDYL4bmfJjk_Yg7geCzqoNrUDr71PqH2etOPcogV-jvaoETIKdHt8qBGCusKBWcjXQzaMWIi6QDWC7VGVm8YgZmOJGybZ6SfBl_iOetfaknvAFzFJDkx70WVnfR0pGVlT7TACJYMRA_6X8hDF284MewLpYNm6EePpZ19ICyUc6T9qyAiN9Ccc-VxdrGTfnjSVeuTIFBJU0sYck3wpjstvzRlw');"></div>
+<span class="text-[10px] font-medium text-gray-400 group-hover:text-white transition-colors">Profile</span>
+</a>
+</nav>
+</div>
+</body></html>

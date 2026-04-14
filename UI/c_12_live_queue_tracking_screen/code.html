@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Live Queue Tracking</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13c8ec",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101f22",
+                        "surface-dark": "#162124",
+                        "glass-dark": "rgba(22, 33, 36, 0.7)",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "1.5rem", 
+                        "xl": "2rem", 
+                        "2xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-nav {
+            background: rgba(16, 31, 34, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.4);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display min-h-screen flex flex-col overflow-hidden relative selection:bg-primary/30">
+<!-- Background Ambient Glow -->
+<div class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+<div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] mix-blend-screen"></div>
+<div class="absolute bottom-[-10%] left-[-20%] w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-[100px] mix-blend-screen"></div>
+</div>
+<!-- Main Content Wrapper -->
+<div class="relative z-10 flex flex-col h-full flex-1 overflow-y-auto no-scrollbar pb-32">
+<!-- Top App Bar -->
+<header class="flex items-center justify-between p-6 pb-2 sticky top-0 z-20 bg-background-dark/80 backdrop-blur-md">
+<button class="flex items-center justify-center size-10 rounded-full text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-base font-bold tracking-wide uppercase text-white/80">Live Status</h1>
+<button class="flex items-center justify-center size-10 rounded-full text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</header>
+<!-- Content Padding -->
+<div class="px-6 py-4 flex flex-col gap-8">
+<!-- Hero Status Card (Glassmorphic) -->
+<div class="relative w-full">
+<!-- Pulsing Glow Effect behind card -->
+<div class="absolute inset-0 bg-primary/20 rounded-2xl blur-xl animate-pulse"></div>
+<div class="relative glass-card rounded-2xl p-6 overflow-hidden group shadow-2xl">
+<!-- Status Badge -->
+<div class="flex justify-between items-start mb-6">
+<div class="flex flex-col">
+<span class="text-white/60 text-sm font-medium mb-1">Your Position</span>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-extrabold text-primary tracking-tighter drop-shadow-[0_0_15px_rgba(19,200,236,0.5)]">2nd</span>
+<span class="text-xl font-medium text-white/80">in line</span>
+</div>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 shadow-[0_0_10px_rgba(19,200,236,0.1)]">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+</span>
+<span class="text-xs font-bold text-primary uppercase tracking-wider">Waiting</span>
+</div>
+</div>
+<!-- Wait Time -->
+<div class="mb-8">
+<p class="text-2xl font-bold text-white mb-1">~12 mins</p>
+<p class="text-sm text-white/50">Estimated wait time</p>
+</div>
+<!-- Divider -->
+<div class="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent mb-5"></div>
+<!-- Barber Profile Sync -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="h-12 w-12 rounded-full border-2 border-white/10 bg-cover bg-center shadow-md relative" data-alt="Portrait of barber Rahul" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDvcz-c28exY-8njtGx9wZ3Nrt3b2fZzpqHDH0duQCM8FB5w4aj_2CfPFFIekVRchY0RlhDWMHq5OTIj8gnwazUa9YnEEfpqEnil9nl9GkBb0V_y8a_FBOrLw3MZ4j80hJAOqSBOvZg8UnpoIkOTA6FpLzrIBA4BXNvS5w6IBzJYNFbFXkyBNqVjrv4R1575mfhYN0GTECN9JD9dDEMeLUA_o59Xn-n50-twC1e0BLcgY54ks4BVjoUBvBp8A6btzz1Pe7KXsdUGw');">
+<div class="absolute bottom-0 right-0 h-3 w-3 bg-green-500 border-2 border-[#1c2527] rounded-full"></div>
+</div>
+<div>
+<p class="text-xs text-white/50 mb-0.5">Session with</p>
+<p class="text-base font-bold text-white">Rahul</p>
+</div>
+</div>
+<button class="flex items-center justify-center size-10 rounded-full bg-white/5 hover:bg-white/10 text-primary border border-white/5 transition-all">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Action Buttons Row -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-white/10 bg-white/5 text-white/80 text-sm font-medium hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                    Reschedule
+                </button>
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-white/10 bg-white/5 text-red-400/90 text-sm font-medium hover:bg-red-500/10 hover:border-red-500/20 transition-all">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+                    Cancel
+                </button>
+</div>
+<!-- Queue Progress Section -->
+<div>
+<h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">low_priority</span>
+                    Queue Progress
+                </h3>
+<div class="grid grid-cols-[32px_1fr] gap-x-4">
+<!-- Item 1: In Chair -->
+<div class="flex flex-col items-center">
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-white/5 border border-white/10 text-white/40">
+<span class="material-symbols-outlined text-[16px]">content_cut</span>
+</div>
+<div class="w-0.5 h-full bg-white/5 my-1"></div>
+</div>
+<div class="pb-8 pt-1">
+<div class="flex justify-between items-start opacity-50">
+<div>
+<p class="text-base font-bold text-white">Guest #1 (In Chair)</p>
+<p class="text-sm text-white/40">Finishing up fade...</p>
+</div>
+<span class="text-xs font-medium text-white/30 px-2 py-1 bg-white/5 rounded-md">Completing</span>
+</div>
+</div>
+<!-- Item 2: Next Up -->
+<div class="flex flex-col items-center">
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-white/10 border border-white/20 text-white shadow-[0_0_10px_rgba(255,255,255,0.1)]">
+<span class="material-symbols-outlined text-[16px]">person</span>
+</div>
+<div class="w-0.5 h-full bg-gradient-to-b from-white/20 to-primary/50 my-1"></div>
+</div>
+<div class="pb-8 pt-1">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-base font-bold text-white">Guest #2</p>
+<p class="text-sm text-primary">Next up</p>
+</div>
+<span class="text-xs font-medium text-white/60 px-2 py-1 bg-white/5 rounded-md border border-white/5">Checked In</span>
+</div>
+</div>
+<!-- Item 3: You (Current User) -->
+<div class="flex flex-col items-center relative">
+<!-- Pulsing halo for user -->
+<div class="absolute top-0 w-8 h-8 rounded-full bg-primary/30 animate-ping"></div>
+<div class="relative z-10 flex items-center justify-center w-8 h-8 rounded-full bg-primary text-black shadow-[0_0_15px_rgba(19,200,236,0.4)]">
+<span class="material-symbols-outlined text-[18px] font-bold">face</span>
+</div>
+<div class="w-0.5 h-full bg-white/5 my-1"></div>
+</div>
+<div class="pb-8 pt-1">
+<div class="p-3 rounded-xl bg-gradient-to-r from-primary/10 to-transparent border border-primary/20">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-base font-bold text-white">You</p>
+<p class="text-sm text-primary/80">~12 mins wait</p>
+</div>
+<span class="text-xs font-bold text-black bg-primary px-2 py-1 rounded-md">Your Turn</span>
+</div>
+</div>
+</div>
+<!-- Item 4: Future -->
+<div class="flex flex-col items-center">
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-white/5 border border-white/10 text-white/40">
+<span class="material-symbols-outlined text-[16px]">person_outline</span>
+</div>
+</div>
+<div class="pt-1">
+<div class="flex justify-between items-start opacity-50">
+<div>
+<p class="text-base font-medium text-white">Guest #4</p>
+<p class="text-sm text-white/40">~35 mins wait</p>
+</div>
+<span class="text-xs font-medium text-white/30 px-2 py-1 bg-white/5 rounded-md">Scheduled</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Bottom Navigation -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md glass-nav rounded-full h-[72px] flex items-center justify-between px-2 z-50">
+<a class="flex flex-col items-center justify-center w-14 h-full gap-1 text-white/40 hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:-translate-y-0.5 transition-transform duration-300">home</span>
+<span class="text-[10px] font-medium opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-2">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center w-14 h-full gap-1 text-white/40 hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:-translate-y-0.5 transition-transform duration-300">explore</span>
+<span class="text-[10px] font-medium opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-2">Explore</span>
+</a>
+<!-- Active Item: Bookings -->
+<a class="flex flex-col items-center justify-center w-16 h-full relative" href="#">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-gradient-to-br from-primary/20 to-primary/5 rounded-2xl blur-md"></div>
+<div class="relative z-10 flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[26px] drop-shadow-[0_0_8px_rgba(19,200,236,0.6)]">calendar_month</span>
+<span class="text-[10px] font-bold tracking-wide">Bookings</span>
+</div>
+<!-- Active indicator dot -->
+<div class="absolute bottom-2 w-1 h-1 rounded-full bg-primary shadow-[0_0_5px_rgba(19,200,236,1)]"></div>
+</a>
+<a class="flex flex-col items-center justify-center w-14 h-full gap-1 text-white/40 hover:text-white transition-colors group" href="#">
+<div class="relative">
+<span class="material-symbols-outlined group-hover:-translate-y-0.5 transition-transform duration-300">chat_bubble</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border-2 border-[#1c2527]"></span>
+</div>
+<span class="text-[10px] font-medium opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-2">Messages</span>
+</a>
+<a class="flex flex-col items-center justify-center w-14 h-full gap-1 text-white/40 hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:-translate-y-0.5 transition-transform duration-300">person</span>
+<span class="text-[10px] font-medium opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-2">Profile</span>
+</a>
+</nav>
+</body></html>

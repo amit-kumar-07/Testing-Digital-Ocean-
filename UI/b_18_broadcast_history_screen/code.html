@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quick Cuts - Broadcast History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#8B5CF6", // Violet-500
+                        secondary: "#06B6D4", // Cyan-500
+                        "background-dark": "#0B1120", // Deep dark blue/black
+                        "surface-dark": "#161E2E", // Slightly lighter for cards
+                        "glass-border": "rgba(255, 255, 255, 0.08)",
+                        "success": "#10B981", // Emerald-500
+                        "warning": "#F59E0B", // Amber-500
+                        "error": "#EF4444", // Red-500
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                    },
+                    boxShadow: {
+                        'glow': '0 0 20px rgba(139, 92, 246, 0.15)',
+                        'glow-sm': '0 0 10px rgba(139, 92, 246, 0.1)',
+                        'glow-cyan': '0 0 20px rgba(6, 182, 212, 0.3)',
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                },
+            },
+        };
+    </script>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .glass-active {
+            background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+            border: 1px solid rgba(139, 92, 246, 0.5);
+        }
+        .cyan-btn {
+            background: linear-gradient(135deg, #06B6D4 0%, #0EA5E9 100%);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.25);
+        }
+        .nav-glass {
+            background: rgba(11, 17, 32, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }.stat-card-bg {
+            background: rgba(22, 30, 46, 0.7);
+        }
+        .tab-bg {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 9999px;
+            padding: 4px;
+        }
+        .pill-tab {
+            transition: all 0.3s ease;
+        }
+        .pill-tab.active {
+            background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+        }
+        body {
+            min-height: max(844px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-sans min-h-screen flex flex-col antialiased overflow-hidden selection:bg-secondary selection:text-white">
+<div class="h-12 w-full flex items-center justify-between px-6 text-xs font-medium text-gray-400 z-50 relative bg-background-dark/80 backdrop-blur-md">
+<span>22:03</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[16px]">wifi</span>
+<span class="material-symbols-outlined text-[16px]">battery_full</span>
+</div>
+</div>
+<header class="flex items-center justify-between px-4 py-3 z-20 relative bg-background-dark/80 backdrop-blur-md sticky top-0">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/5 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-white text-2xl">arrow_back</span>
+</button>
+<h2 class="text-[17px] font-bold tracking-tight text-white">Broadcasts</h2>
+<button class="px-4 h-9 flex items-center justify-center rounded-full cyan-btn hover:brightness-110 transition-all active:scale-95 shadow-glow-cyan">
+<span class="material-symbols-outlined text-[18px] mr-1 font-bold">add</span>
+<span class="text-[13px] font-semibold">New</span>
+</button>
+</header>
+<main class="flex-1 overflow-y-auto px-4 pb-32 hide-scrollbar relative z-0">
+<div class="fixed top-20 left-1/2 -translate-x-1/2 w-64 h-64 bg-secondary/10 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+<div class="grid grid-cols-2 gap-3 mb-6 mt-2">
+<div class="stat-card-bg glass-card rounded-2xl p-4 flex flex-col justify-between h-28 relative overflow-hidden group">
+<div class="flex items-center gap-2 text-gray-400 mb-1">
+<span class="material-symbols-outlined text-[18px]">groups</span>
+<span class="text-xs font-medium">Total Reach</span>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-bold text-white tracking-tight">1,240</span>
+<div class="flex items-center text-emerald-400 text-xs font-bold mb-1.5">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>12%</span>
+</div>
+</div>
+</div>
+<div class="stat-card-bg glass-card rounded-2xl p-4 flex flex-col justify-between h-28 relative overflow-hidden group">
+<div class="flex items-center gap-2 text-gray-400 mb-1">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span class="text-xs font-medium">Avg. Open Rate</span>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-bold text-secondary tracking-tight">68%</span>
+<div class="flex items-center text-emerald-400 text-xs font-bold mb-1.5">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>5%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-2xl p-4 mb-6 border border-red-500/20 bg-red-500/5 relative overflow-hidden">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-red-500 text-[18px]">warning</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="text-sm font-bold text-white mb-1">Failed Broadcast Alert</h3>
+<button class="bg-red-500 hover:bg-red-600 text-white text-[10px] font-bold px-3 py-1 rounded-full transition-colors">
+                            Retry
+                        </button>
+</div>
+<p class="text-xs text-gray-400 leading-relaxed">
+                        "Weekend Promo" failed to send to 50 users. Check connection and retry.
+                    </p>
+</div>
+</div>
+</div>
+<div class="bg-[#1F2937]/50 p-1 rounded-full flex justify-between mb-6 backdrop-blur-sm border border-white/5">
+<button class="flex-1 py-2 rounded-full text-[13px] font-semibold pill-tab active">History</button>
+<button class="flex-1 py-2 rounded-full text-[13px] font-medium text-gray-400 pill-tab hover:text-white transition-colors">Scheduled</button>
+<button class="flex-1 py-2 rounded-full text-[13px] font-medium text-gray-400 pill-tab hover:text-white transition-colors">Templates</button>
+</div>
+<div class="space-y-6">
+<div>
+<h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3 px-1">Today</h3>
+<div class="glass-card rounded-2xl p-4 mb-4 group hover:bg-surface-dark/80 transition-all">
+<div class="flex justify-between items-start mb-2">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h4 class="text-[15px] font-bold text-white">Flash Sale: 20% Off</h4>
+<span class="bg-emerald-500/20 text-emerald-400 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">Sent</span>
+</div>
+<p class="text-[11px] text-gray-400">10:00 AM • All Customers</p>
+</div>
+<button class="text-gray-500 hover:text-white">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<p class="text-[13px] text-gray-300 mb-4 line-clamp-2 leading-relaxed font-light">
+                        Hey {name}, get fresh for the weekend! Show this text for 20% off any haircut today only....
+                    </p>
+<div class="border-t border-white/5 pt-3 grid grid-cols-3 gap-2">
+<div class="flex flex-col">
+<span class="text-[9px] text-gray-500 uppercase font-semibold mb-0.5">Delivered</span>
+<div class="flex items-center gap-1 text-emerald-400 font-bold text-xs">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                98%
+                            </div>
+</div>
+<div class="flex flex-col">
+<span class="text-[9px] text-gray-500 uppercase font-semibold mb-0.5">Opened</span>
+<div class="flex items-center gap-1 text-secondary font-bold text-xs">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+                                45%
+                            </div>
+</div>
+<div class="flex flex-col">
+<span class="text-[9px] text-gray-500 uppercase font-semibold mb-0.5">Clicked</span>
+<div class="flex items-center gap-1 text-primary font-bold text-xs">
+<span class="material-symbols-outlined text-[14px]">ads_click</span>
+                                12%
+                            </div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3 px-1">Yesterday</h3>
+<div class="glass-card rounded-2xl p-4 mb-4 group hover:bg-surface-dark/80 transition-all">
+<div class="flex justify-between items-start mb-2">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h4 class="text-[15px] font-bold text-white">Shop Closure Notice</h4>
+<span class="bg-emerald-500/20 text-emerald-400 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">Sent</span>
+</div>
+<p class="text-[11px] text-gray-400">5:00 PM • VIP Members</p>
+</div>
+<button class="text-gray-500 hover:text-white">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<p class="text-[13px] text-gray-300 mb-4 line-clamp-2 leading-relaxed font-light">
+                        Just a heads up! We will be closing early tomorrow for maintenance. Please reschedule ...
+                    </p>
+<div class="border-t border-white/5 pt-3 grid grid-cols-3 gap-2">
+<div class="flex flex-col">
+<span class="text-[9px] text-gray-500 uppercase font-semibold mb-0.5">Delivered</span>
+<div class="flex items-center gap-1 text-emerald-400 font-bold text-xs">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                100%
+                            </div>
+</div>
+<div class="flex flex-col">
+<span class="text-[9px] text-gray-500 uppercase font-semibold mb-0.5">Opened</span>
+<div class="flex items-center gap-1 text-secondary font-bold text-xs">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+                                72%
+                            </div>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-2xl p-4 mb-4 border-l-4 border-secondary group hover:bg-surface-dark/80 transition-all relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-50">
+<span class="material-symbols-outlined text-white text-[20px]">expand_less</span>
+</div>
+<div class="flex flex-col mb-3">
+<div class="flex items-center gap-2 mb-1">
+<h4 class="text-[15px] font-bold text-white">New Barber Intro: Mike</h4>
+<span class="bg-emerald-500/20 text-emerald-400 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">Sent</span>
+</div>
+<p class="text-[11px] text-gray-400">09:30 AM • All Customers</p>
+</div>
+<div class="bg-[#0f1523]/50 p-3 rounded-lg border border-white/5 mb-4 italic text-[13px] text-gray-300 leading-relaxed">
+                        "Meet Mike, our newest master barber! specialized in fades and beard trims. Book with him this week for a free upgrade."
+                    </div>
+<div class="grid grid-cols-2 gap-3 mb-4">
+<div class="bg-[#131b2c] rounded-xl p-3 flex flex-col items-center justify-center border border-white/5">
+<div class="relative w-12 h-12 flex items-center justify-center mb-1">
+<svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+<path class="text-gray-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="62, 100" stroke-width="3"></path>
+</svg>
+<span class="absolute text-[10px] font-bold text-white">62%</span>
+</div>
+<span class="text-[9px] text-gray-400">Open Rate</span>
+</div>
+<div class="bg-[#131b2c] rounded-xl p-3 flex flex-col items-center justify-center border border-white/5">
+<div class="relative w-12 h-12 flex items-center justify-center mb-1">
+<svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+<path class="text-gray-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-white/40" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="18, 100" stroke-width="3"></path>
+</svg>
+<span class="absolute text-[10px] font-bold text-white">18%</span>
+</div>
+<span class="text-[9px] text-gray-400">Click Rate</span>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-[#1e293b]/50 hover:bg-[#1e293b] border border-white/10 text-white text-[12px] font-medium flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+                        Resend to Unopened
+                    </button>
+</div>
+</div>
+<div>
+<h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3 px-1">Upcoming</h3>
+<div class="glass-card rounded-2xl p-4 border border-amber-500/20 shadow-none">
+<div class="flex justify-between items-center mb-3">
+<div class="flex items-center gap-2">
+<h4 class="text-[15px] font-bold text-white">Holiday Promo</h4>
+<span class="bg-amber-500/20 text-amber-500 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">Scheduled</span>
+</div>
+<div class="bg-amber-500/10 text-amber-500 px-2 py-1 rounded text-[11px] font-mono font-medium">
+                            02:45:10
+                        </div>
+</div>
+<div class="flex gap-3 mt-4">
+<button class="flex-1 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-[13px] font-medium py-2 rounded-lg transition-colors">Edit</button>
+<button class="flex-1 bg-white/5 hover:bg-white/10 border border-white/10 text-red-400 hover:text-red-300 text-[13px] font-medium py-2 rounded-lg transition-colors">Cancel</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 z-50 p-4">
+<div class="bg-[#111827]/90 backdrop-blur-xl rounded-[2rem] border border-white/5 shadow-2xl h-[72px] flex items-center justify-between px-6 relative w-full max-w-[400px] mx-auto">
+<button class="flex flex-col items-center justify-center w-12 h-12 group gap-1">
+<span class="material-symbols-outlined text-[24px] text-gray-400 group-hover:text-gray-300 transition-colors font-variation-settings-'FILL'1">grid_view</span>
+</button>
+<button class="flex flex-col items-center justify-center w-12 h-12 group gap-1 relative">
+<div class="relative">
+<span class="material-symbols-outlined text-[24px] text-gray-400 group-hover:text-gray-300 transition-colors">calendar_month</span>
+<div class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-error text-white text-[10px] font-bold flex items-center justify-center rounded-full border-2 border-[#111827]">2</div>
+</div>
+</button>
+<button class="flex flex-col items-center justify-center w-12 h-12 group gap-1">
+<span class="material-symbols-outlined text-[24px] text-gray-400 group-hover:text-gray-300 transition-colors">groups</span>
+</button>
+<button class="flex flex-col items-center justify-center w-auto group gap-1 relative -mt-1">
+<div class="relative">
+<span class="material-symbols-outlined text-[28px] text-secondary font-variation-settings-'FILL'1" style="text-shadow: 0 0 15px rgba(6, 182, 212, 0.4);">chat_bubble</span>
+<div class="absolute -top-1.5 -right-2 w-4 h-4 bg-error text-white text-[10px] font-bold flex items-center justify-center rounded-full border-2 border-[#111827]">5</div>
+</div>
+<span class="text-[10px] font-bold text-secondary tracking-wide">Messages</span>
+</button>
+<button class="flex flex-col items-center justify-center w-12 h-12 group gap-1">
+<span class="material-symbols-outlined text-[24px] text-gray-400 group-hover:text-gray-300 transition-colors font-variation-settings-'FILL'1">person</span>
+</button>
+</div>
+</nav>
+</body></html>

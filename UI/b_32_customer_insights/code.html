@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Insights Screen</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00d4ff",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2023",
+                        "surface-dark": "#18282b",
+                        "surface-highlight": "#1e3236",
+                        "secondary-purple": "#a855f7",
+                        "secondary-green": "#22c55e",
+                        "secondary-orange": "#f97316",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "2xl": "2.5rem", "full": "9999px"},
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'glass': 'linear-gradient(180deg, rgba(24, 40, 43, 0.7) 0%, rgba(15, 32, 35, 0.9) 100%)',
+                        'glass-card': 'linear-gradient(180deg, rgba(30, 50, 54, 0.6) 0%, rgba(24, 40, 43, 0.4) 100%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .glass-card-border {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-black">
+<div class="relative min-h-screen w-full mx-auto max-w-md bg-background-light dark:bg-background-dark overflow-x-hidden pb-28 shadow-2xl">
+<header class="sticky top-0 z-40 glass-panel bg-background-dark/80 border-b border-white/5 px-6 pt-12 pb-4 flex items-center justify-between">
+<button class="size-10 flex items-center justify-center rounded-full bg-surface-highlight text-white hover:bg-white/10 transition-colors border border-white/5 active:scale-95">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold leading-tight tracking-tight">Customer Insights</h1>
+<button class="px-3 py-1.5 rounded-lg bg-surface-highlight text-xs font-bold text-primary border border-primary/20 flex items-center gap-1 active:scale-95 transition-transform">
+            Last 30 Days <span class="material-symbols-outlined text-[16px]">keyboard_arrow_down</span>
+</button>
+</header>
+<main class="flex flex-col gap-6 p-6 pt-6">
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-glass-card glass-panel rounded-2xl p-4 glass-card-border flex flex-col gap-2 group hover:bg-surface-highlight/40 transition-colors relative overflow-hidden">
+<div class="absolute -right-4 -top-4 size-20 bg-primary/5 rounded-full blur-xl"></div>
+<div class="flex justify-between items-start z-10">
+<div class="size-9 rounded-xl bg-surface-highlight flex items-center justify-center border border-white/5">
+<span class="material-symbols-outlined text-primary text-[20px]">group</span>
+</div>
+<span class="text-[10px] font-bold text-green-400 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> 12%
+                    </span>
+</div>
+<div class="z-10 mt-1">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Customers</span>
+<h3 class="text-2xl font-extrabold text-white mt-0.5">1,240</h3>
+</div>
+</div>
+<div class="bg-glass-card glass-panel rounded-2xl p-4 glass-card-border flex flex-col gap-2 group hover:bg-surface-highlight/40 transition-colors relative overflow-hidden">
+<div class="absolute -right-4 -top-4 size-20 bg-secondary-orange/5 rounded-full blur-xl"></div>
+<div class="flex justify-between items-start z-10">
+<div class="size-9 rounded-xl bg-surface-highlight flex items-center justify-center border border-white/5">
+<span class="material-symbols-outlined text-secondary-orange text-[20px]">restart_alt</span>
+</div>
+<span class="text-[10px] font-bold text-green-400 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> 2.4%
+                    </span>
+</div>
+<div class="z-10 mt-1">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Repeat Rate</span>
+<h3 class="text-2xl font-extrabold text-white mt-0.5">68%</h3>
+</div>
+</div>
+<div class="bg-glass-card glass-panel rounded-2xl p-4 glass-card-border flex flex-col gap-2 group hover:bg-surface-highlight/40 transition-colors relative overflow-hidden">
+<div class="absolute -right-4 -top-4 size-20 bg-secondary-purple/5 rounded-full blur-xl"></div>
+<div class="flex justify-between items-start z-10">
+<div class="size-9 rounded-xl bg-surface-highlight flex items-center justify-center border border-white/5">
+<span class="material-symbols-outlined text-secondary-purple text-[20px]">content_cut</span>
+</div>
+<span class="text-[10px] font-bold text-green-400 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> 0.1
+                    </span>
+</div>
+<div class="z-10 mt-1">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Avg Visits</span>
+<h3 class="text-2xl font-extrabold text-white mt-0.5">3.2</h3>
+</div>
+</div>
+<div class="bg-glass-card glass-panel rounded-2xl p-4 glass-card-border flex flex-col gap-2 group hover:bg-surface-highlight/40 transition-colors relative overflow-hidden">
+<div class="absolute -right-4 -top-4 size-20 bg-secondary-green/5 rounded-full blur-xl"></div>
+<div class="flex justify-between items-start z-10">
+<div class="size-9 rounded-xl bg-surface-highlight flex items-center justify-center border border-white/5">
+<span class="material-symbols-outlined text-secondary-green text-[20px]">attach_money</span>
+</div>
+<span class="text-[10px] font-bold text-green-400 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> $15
+                    </span>
+</div>
+<div class="z-10 mt-1">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Lifetime Value</span>
+<h3 class="text-2xl font-extrabold text-white mt-0.5">₹450</h3>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark p-1 rounded-xl border border-white/5 flex relative">
+<button class="flex-1 py-2 rounded-lg text-xs font-bold text-background-dark bg-primary shadow-lg shadow-primary/20 transition-all z-10">All</button>
+<button class="flex-1 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">New</button>
+<button class="flex-1 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">Regular</button>
+<button class="flex-1 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">VIP</button>
+</div>
+<section class="bg-glass-card glass-panel border border-white/5 rounded-2xl p-5 glass-card-border">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-base font-bold text-white">Customer Retention</h3>
+<span class="material-symbols-outlined text-slate-500 text-[18px]">info</span>
+</div>
+<div class="w-full text-left border-collapse">
+<div class="flex text-[10px] text-slate-400 font-bold mb-2 px-1">
+<div class="w-1/4">Cohort</div>
+<div class="w-1/4 text-center">W1</div>
+<div class="w-1/4 text-center">W2</div>
+<div class="w-1/4 text-center">W3</div>
+</div>
+<div class="flex items-center mb-2">
+<div class="w-1/4 text-xs font-bold text-white">Oct 1-7</div>
+<div class="w-1/4 px-1"><div class="bg-primary/90 text-background-dark text-[10px] font-bold rounded py-1 text-center">100%</div></div>
+<div class="w-1/4 px-1"><div class="bg-primary/70 text-background-dark text-[10px] font-bold rounded py-1 text-center">85%</div></div>
+<div class="w-1/4 px-1"><div class="bg-primary/50 text-background-dark text-[10px] font-bold rounded py-1 text-center">72%</div></div>
+</div>
+<div class="flex items-center mb-2">
+<div class="w-1/4 text-xs font-bold text-white">Oct 8-14</div>
+<div class="w-1/4 px-1"><div class="bg-primary/90 text-background-dark text-[10px] font-bold rounded py-1 text-center">100%</div></div>
+<div class="w-1/4 px-1"><div class="bg-primary/60 text-background-dark text-[10px] font-bold rounded py-1 text-center">82%</div></div>
+<div class="w-1/4 px-1"><div class="bg-primary/40 text-background-dark text-[10px] font-bold rounded py-1 text-center">68%</div></div>
+</div>
+<div class="flex items-center">
+<div class="w-1/4 text-xs font-bold text-white">Oct 15-21</div>
+<div class="w-1/4 px-1"><div class="bg-primary/90 text-background-dark text-[10px] font-bold rounded py-1 text-center">100%</div></div>
+<div class="w-1/4 px-1"><div class="bg-primary/50 text-background-dark text-[10px] font-bold rounded py-1 text-center">78%</div></div>
+<div class="w-1/4 px-1"><div class="bg-surface-highlight text-slate-500 text-[10px] font-bold rounded py-1 text-center border border-white/5">--</div></div>
+</div>
+</div>
+</section>
+<section class="bg-glass-card glass-panel border border-white/5 rounded-2xl p-5 glass-card-border relative overflow-hidden">
+<div class="flex items-center justify-between mb-6 z-10 relative">
+<h3 class="text-base font-bold text-white">Top Spenders</h3>
+<a class="text-xs font-bold text-primary" href="#">View All</a>
+</div>
+<div class="flex items-end justify-center gap-4 relative z-10">
+<div class="flex flex-col items-center gap-2 group">
+<div class="relative">
+<div class="size-12 rounded-full border-2 border-slate-600 bg-slate-700 flex items-center justify-center overflow-hidden">
+<img alt="Mike" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnvTksuT5zOyhc4k6eXjTCZmypjkQN5qlSeBY9tThJ_LwEckpA3vprpxtOQXnE4Bwy7dx7-Jh5B8mTtW_my5tuRc5Ws-MMgm1HMGxcOFsdxPYXoDxVdeOGBCnCkcWSHJNH1EXtObv7IdZfbTdIBgvxOXhvFstOiH_PhdYJ6ivEPocc4NfN3FNwoYCbnfzQae_dTcu8f3EQzur-tpPbrDMQKq7FHCwJMgoVJXTgJoX3eZfiBddRwukyRDJoaxa6-MT0RUbLYUGC4Q"/>
+</div>
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-slate-700 text-white text-[10px] font-bold size-5 flex items-center justify-center rounded-full border-2 border-surface-dark">2</div>
+</div>
+<div class="text-center">
+<div class="text-xs font-bold text-white">Mike R.</div>
+<div class="text-[10px] text-primary">$900</div>
+</div>
+<div class="w-14 bg-surface-highlight rounded-t-lg h-16 border-t border-x border-white/5"></div>
+</div>
+<div class="flex flex-col items-center gap-2 -mb-1 relative z-20 group">
+<span class="text-xl animate-bounce">👑</span>
+<div class="relative">
+<div class="size-16 rounded-full border-2 border-yellow-500 bg-yellow-500/20 p-0.5 shadow-[0_0_20px_rgba(234,179,8,0.3)]">
+<img alt="John" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3UAbmHtrOXkHrb_ZB-jcX3MMxz5c9DV95EHGi6X3sxAAy-bYY-zrNNTmrtLzYDreeroNUZdipa1yjIwtBYM7CxkSLt1vQabv8VDHQRV8yb8njvmfvYBIV6WKElDJWbYRuMDw97nOkJAH6XCvR6kXHi6vSaxyb-aB_1Ei_m2SV_m0pbzYk7lJFcCP7eArokHW8Nb4NK18cJo85fYKHVamOymrNW03yJWOYGAxOTvspmR6PAB_2rcoZ7E_ZHYQHABGiBqJvaoxVXQ"/>
+</div>
+<div class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 bg-yellow-500 text-black text-xs font-bold size-6 flex items-center justify-center rounded-full border-2 border-surface-dark">1</div>
+</div>
+<div class="text-center">
+<div class="text-sm font-bold text-white">John D.</div>
+<div class="text-xs text-primary font-bold">$1,204</div>
+</div>
+<div class="w-16 bg-gradient-to-t from-primary/80 to-primary rounded-t-lg h-28 shadow-[0_0_25px_rgba(0,212,255,0.4)] relative overflow-hidden">
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
+</div>
+</div>
+<div class="flex flex-col items-center gap-2 group">
+<div class="relative">
+<div class="size-12 rounded-full border-2 border-slate-600 bg-slate-700 flex items-center justify-center overflow-hidden">
+<img alt="Alex" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsXK82Mp86OSr3yCpl5tM9oNtu3QHpFlBt9JopavbNTrlrdE8hel9ugNVarS1b6-CupAgZauxIh15qT6OQREtBrLj9vzW1S0d3GFX8fuEsXfRn_uRfooakU1zwPOyRy9WPnrCmSljK-WZaLGgIdGLGsTVE0j_3-pbkqZ4iZqOy_hYL3oiXY7o4O55CpzikPHJmdrUeosEVhrWGT9QJP5jvvTHVpqxLLQjPwHuxOWAemtKtRHK3uh_Vp6ABkGXi3NJ4yZiG0PEVig"/>
+</div>
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-slate-700 text-white text-[10px] font-bold size-5 flex items-center justify-center rounded-full border-2 border-surface-dark">3</div>
+</div>
+<div class="text-center">
+<div class="text-xs font-bold text-white">Alex T.</div>
+<div class="text-[10px] text-primary">$850</div>
+</div>
+<div class="w-14 bg-surface-highlight rounded-t-lg h-10 border-t border-x border-white/5"></div>
+</div>
+</div>
+</section>
+<section class="bg-glass-card glass-panel border border-white/5 rounded-2xl p-5 glass-card-border">
+<h3 class="text-base font-bold text-white mb-6">Acquisition Funnel</h3>
+<div class="flex flex-col items-center gap-2">
+<div class="w-full bg-surface-highlight/50 border border-white/5 rounded-lg p-3 text-center relative group overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 bg-primary/20 w-full z-0 transition-all duration-1000 group-hover:bg-primary/30"></div>
+<span class="relative z-10 text-xs font-bold text-white">App Download (500)</span>
+</div>
+<span class="material-symbols-outlined text-slate-600 text-[16px]">arrow_downward</span>
+<div class="w-[85%] bg-surface-highlight/50 border border-white/5 rounded-lg p-3 text-center relative group overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 bg-primary/20 w-[76%] z-0 transition-all duration-1000 group-hover:bg-primary/30"></div>
+<span class="relative z-10 text-xs font-bold text-white">Profile Created (380)</span>
+</div>
+<span class="material-symbols-outlined text-slate-600 text-[16px]">arrow_downward</span>
+<div class="w-[70%] bg-surface-highlight/50 border border-white/5 rounded-lg p-3 text-center relative group overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 bg-primary/20 w-[55%] z-0 transition-all duration-1000 group-hover:bg-primary/30"></div>
+<span class="relative z-10 text-xs font-bold text-white">First Booking (210)</span>
+</div>
+<span class="material-symbols-outlined text-slate-600 text-[16px]">arrow_downward</span>
+<div class="w-[55%] bg-primary shadow-[0_0_15px_rgba(0,212,255,0.3)] rounded-lg p-3 text-center relative group hover:scale-105 transition-transform">
+<span class="relative z-10 text-xs font-extrabold text-background-dark">Completed Cut (120)</span>
+</div>
+</div>
+</section>
+<section class="bg-glass-card glass-panel border border-white/5 rounded-2xl p-5 glass-card-border pb-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-base font-bold text-white">Popular Times</h3>
+<span class="text-[10px] bg-surface-highlight text-slate-400 px-2 py-1 rounded border border-white/5">This Week</span>
+</div>
+<div class="h-32 flex items-end justify-between gap-1 px-1 mb-6">
+<div class="w-full flex flex-col items-center gap-1 group cursor-pointer">
+<div class="w-full bg-surface-highlight hover:bg-surface-highlight/80 h-[40%] rounded-t-sm transition-all"></div>
+<span class="text-[9px] text-slate-500 font-bold">Mon</span>
+</div>
+<div class="w-full flex flex-col items-center gap-1 group cursor-pointer">
+<div class="w-full bg-surface-highlight hover:bg-surface-highlight/80 h-[55%] rounded-t-sm transition-all"></div>
+<span class="text-[9px] text-slate-500 font-bold">Tue</span>
+</div>
+<div class="w-full flex flex-col items-center gap-1 group cursor-pointer">
+<div class="w-full bg-surface-highlight hover:bg-surface-highlight/80 h-[45%] rounded-t-sm transition-all"></div>
+<span class="text-[9px] text-slate-500 font-bold">Wed</span>
+</div>
+<div class="w-full flex flex-col items-center gap-1 group cursor-pointer">
+<div class="w-full bg-surface-highlight hover:bg-surface-highlight/80 h-[65%] rounded-t-sm transition-all"></div>
+<span class="text-[9px] text-slate-500 font-bold">Thu</span>
+</div>
+<div class="w-full flex flex-col items-center gap-1 group cursor-pointer">
+<div class="w-full bg-primary shadow-[0_0_10px_rgba(0,212,255,0.3)] h-[90%] rounded-t-sm relative transition-all"></div>
+<span class="text-[9px] text-primary font-bold">Fri</span>
+</div>
+<div class="w-full flex flex-col items-center gap-1 group cursor-pointer">
+<div class="w-full bg-surface-highlight hover:bg-surface-highlight/80 h-[80%] rounded-t-sm transition-all"></div>
+<span class="text-[9px] text-slate-500 font-bold">Sat</span>
+</div>
+<div class="w-full flex flex-col items-center gap-1 group cursor-pointer">
+<div class="w-full bg-surface-highlight hover:bg-surface-highlight/80 h-[30%] rounded-t-sm transition-all"></div>
+<span class="text-[9px] text-slate-500 font-bold">Sun</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<span class="text-xs text-slate-400 font-bold">Peak Time Heatmap (Friday)</span>
+<div class="flex gap-2">
+<div class="flex-1 py-2 bg-surface-highlight/50 border border-white/5 rounded-lg text-center text-[10px] font-bold text-slate-400">9AM</div>
+<div class="flex-1 py-2 bg-surface-highlight/80 border border-white/10 rounded-lg text-center text-[10px] font-bold text-slate-300">12PM</div>
+<div class="flex-1 py-2 bg-primary/20 border border-primary/20 rounded-lg text-center text-[10px] font-bold text-primary">3PM</div>
+<div class="flex-1 py-2 bg-primary text-background-dark shadow-lg shadow-primary/20 rounded-lg text-center text-[10px] font-bold">5PM</div>
+</div>
+</div>
+</section>
+</main>
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[400px] z-50">
+<div class="glass-panel bg-surface-dark/95 backdrop-blur-xl rounded-2xl border border-white/10 shadow-2xl shadow-black/50 p-1 flex justify-between items-center px-2 h-18 py-2">
+<button class="flex flex-col items-center justify-center flex-1 h-full group gap-1">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[24px]">dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center flex-1 h-full relative group gap-1">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[24px]">calendar_month</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 flex-1 h-full">
+<span class="material-symbols-outlined text-primary filled text-[24px]">analytics</span>
+<span class="text-[10px] font-bold text-primary">Analytics</span>
+</button>
+<button class="flex flex-col items-center justify-center flex-1 h-full relative group gap-1">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[24px]">chat_bubble</span>
+<span class="absolute top-0 right-3 size-4 bg-red-500 rounded-full text-[9px] font-bold text-white flex items-center justify-center border-2 border-surface-dark shadow-sm">5</span>
+</button>
+<button class="flex flex-col items-center justify-center flex-1 h-full group gap-1">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[24px]">person</span>
+</button>
+</div>
+</div>
+</div>
+
+</body></html>

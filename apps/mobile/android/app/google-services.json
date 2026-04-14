@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "150454535946",
+    "project_id": "quick-cuts-6d614",
+    "storage_bucket": "quick-cuts-6d614.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:150454535946:android:f60c6e7eb1aee352a19cf3",
+        "android_client_info": {
+          "package_name": "com.quickcuts"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBiTsRA5dtJfiQfVYeDMJbg0PyDAe9dSEU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

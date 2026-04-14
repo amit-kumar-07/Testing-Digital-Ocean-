@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Analytics Overview</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00d4ff",
+                        "primary-dark": "#00a3cc",
+                        "background-dark": "#0b1215", 
+                        "surface-dark": "#131f24",
+                        "surface-card": "#1a2a30",
+                        "surface-highlight": "#23363d",
+                        "secondary-purple": "#a855f7",
+                        "secondary-green": "#22c55e",
+                        "secondary-orange": "#f97316",
+                        "text-secondary": "#94a3b8",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "2xl": "2.5rem", "full": "9999px"},
+                    backgroundImage: {
+                        'gradient-primary': 'linear-gradient(135deg, #00d4ff 0%, #00a3cc 100%)',
+                        'glass-card': 'linear-gradient(180deg, rgba(26, 42, 48, 0.9) 0%, rgba(19, 31, 36, 0.95) 100%)',
+                        'glass-nav': 'linear-gradient(180deg, rgba(19, 31, 36, 0.95) 0%, rgba(11, 18, 21, 0.98) 100%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-panel {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }.fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-white antialiased selection:bg-primary selection:text-black">
+<div class="relative min-h-screen w-full mx-auto max-w-md bg-background-dark overflow-x-hidden pb-32 shadow-2xl">
+<header class="sticky top-0 z-40 glass-panel bg-background-dark/80 border-b border-white/5 px-6 pt-12 pb-4 flex items-center justify-between">
+<button class="size-10 flex items-center justify-center rounded-full bg-surface-card hover:bg-surface-highlight text-white transition-colors border border-white/5 active:scale-95">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold leading-tight tracking-tight">Analytics Overview</h1>
+<button class="size-10 flex items-center justify-center rounded-full text-text-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</header>
+<div class="sticky top-[90px] z-30 bg-background-dark/95 backdrop-blur-xl pt-4 pb-2 px-6 border-b border-white/5 shadow-lg shadow-black/20">
+<div class="bg-surface-dark p-1 rounded-full border border-white/5 flex relative">
+<button class="flex-1 py-2 rounded-full text-xs font-bold text-background-dark bg-primary shadow-[0_0_15px_rgba(0,212,255,0.3)] transition-all z-10">Day</button>
+<button class="flex-1 py-2 rounded-full text-xs font-bold text-text-secondary hover:text-white transition-all">Week</button>
+<button class="flex-1 py-2 rounded-full text-xs font-bold text-text-secondary hover:text-white transition-all">Month</button>
+<button class="flex-1 py-2 rounded-full text-xs font-bold text-text-secondary hover:text-white transition-all">Year</button>
+</div>
+</div>
+<main class="flex flex-col gap-6 p-6 pt-6">
+<section class="fade-in-up" style="animation-delay: 0.1s;">
+<div class="flex items-center justify-between mb-4 px-1">
+<h2 class="text-lg font-bold text-white">Detailed Analytics</h2>
+<span class="text-xs font-medium text-primary cursor-pointer hover:underline">View Report</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-card rounded-2xl p-4 border border-white/5 flex flex-col gap-3 group hover:border-primary/30 transition-all shadow-lg shadow-black/20">
+<div class="flex justify-between items-start">
+<div class="size-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary text-[20px]">account_balance_wallet</span>
+</div>
+<span class="text-[10px] font-bold text-green-400 bg-green-500/10 px-1.5 py-0.5 rounded border border-green-500/20 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> 12%
+                            </span>
+</div>
+<div>
+<span class="text-[10px] font-bold text-text-secondary uppercase tracking-wider">Revenue</span>
+<h3 class="text-2xl font-extrabold text-white mt-0.5 tracking-tight">₹12,450</h3>
+</div>
+<div class="h-8 w-full mt-1">
+<svg class="w-full h-full drop-shadow-[0_0_4px_rgba(0,212,255,0.5)]" preserveAspectRatio="none" viewBox="0 0 100 30">
+<path d="M0,25 C20,28 40,5 60,15 S80,20 100,2" fill="none" stroke="#00d4ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<defs>
+<linearGradient id="grad1" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#00d4ff;stop-opacity:0.3"></stop>
+<stop offset="100%" style="stop-color:#00d4ff;stop-opacity:0"></stop>
+</linearGradient>
+</defs>
+<path d="M0,25 C20,28 40,5 60,15 S80,20 100,2 V30 H0 Z" fill="url(#grad1)"></path>
+</svg>
+</div>
+<a class="text-[11px] font-bold text-primary flex items-center gap-1 group-hover:gap-2 transition-all mt-auto" href="#">
+                            View Details <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<div class="bg-surface-card rounded-2xl p-4 border border-white/5 flex flex-col gap-3 group hover:border-secondary-purple/30 transition-all shadow-lg shadow-black/20">
+<div class="flex justify-between items-start">
+<div class="size-10 rounded-xl bg-secondary-purple/10 flex items-center justify-center border border-secondary-purple/20 group-hover:bg-secondary-purple/20 transition-colors">
+<span class="material-symbols-outlined text-secondary-purple text-[20px]">content_cut</span>
+</div>
+<span class="text-[10px] font-bold text-green-400 bg-green-500/10 px-1.5 py-0.5 rounded border border-green-500/20 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> 5%
+                            </span>
+</div>
+<div>
+<span class="text-[10px] font-bold text-text-secondary uppercase tracking-wider">Services</span>
+<h3 class="text-2xl font-extrabold text-white mt-0.5 tracking-tight">28</h3>
+</div>
+<div class="h-8 w-full mt-1">
+<svg class="w-full h-full drop-shadow-[0_0_4px_rgba(168,85,247,0.5)]" preserveAspectRatio="none" viewBox="0 0 100 30">
+<path d="M0,22 Q25,28 50,15 T100,5" fill="none" stroke="#a855f7" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+</div>
+<a class="text-[11px] font-bold text-secondary-purple flex items-center gap-1 group-hover:gap-2 transition-all mt-auto" href="#">
+                            View Details <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<div class="bg-surface-card rounded-2xl p-4 border border-white/5 flex flex-col gap-3 group hover:border-secondary-green/30 transition-all shadow-lg shadow-black/20">
+<div class="flex justify-between items-start">
+<div class="size-10 rounded-xl bg-secondary-green/10 flex items-center justify-center border border-secondary-green/20 group-hover:bg-secondary-green/20 transition-colors">
+<span class="material-symbols-outlined text-secondary-green text-[20px]">group</span>
+</div>
+<span class="text-[10px] font-bold text-red-400 bg-red-500/10 px-1.5 py-0.5 rounded border border-red-500/20 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">trending_down</span> 2%
+                            </span>
+</div>
+<div>
+<span class="text-[10px] font-bold text-text-secondary uppercase tracking-wider">Customers</span>
+<h3 class="text-2xl font-extrabold text-white mt-0.5 tracking-tight">15</h3>
+</div>
+<div class="h-8 w-full mt-1">
+<svg class="w-full h-full drop-shadow-[0_0_4px_rgba(34,197,94,0.5)]" preserveAspectRatio="none" viewBox="0 0 100 30">
+<path d="M0,10 L25,10 L45,22 L65,12 L85,18 L100,8" fill="none" stroke="#22c55e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</div>
+<a class="text-[11px] font-bold text-secondary-green flex items-center gap-1 group-hover:gap-2 transition-all mt-auto" href="#">
+                            View Details <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<div class="bg-surface-card rounded-2xl p-4 border border-white/5 flex flex-col gap-3 group hover:border-secondary-orange/30 transition-all shadow-lg shadow-black/20">
+<div class="flex justify-between items-start">
+<div class="size-10 rounded-xl bg-secondary-orange/10 flex items-center justify-center border border-secondary-orange/20 group-hover:bg-secondary-orange/20 transition-colors">
+<span class="material-symbols-outlined text-secondary-orange text-[20px]">description</span>
+</div>
+<span class="text-[10px] font-bold text-text-secondary bg-surface-highlight px-1.5 py-0.5 rounded border border-white/10">
+                                Generated
+                            </span>
+</div>
+<div>
+<span class="text-[10px] font-bold text-text-secondary uppercase tracking-wider">Reports</span>
+<h3 class="text-2xl font-extrabold text-white mt-0.5 tracking-tight">3 New</h3>
+</div>
+<div class="h-8 w-full flex items-center gap-1 mt-1">
+<div class="h-2 flex-1 bg-secondary-orange/20 rounded-full"></div>
+<div class="h-4 flex-1 bg-secondary-orange/40 rounded-full"></div>
+<div class="h-6 flex-1 bg-secondary-orange rounded-full shadow-[0_0_8px_rgba(249,115,22,0.4)]"></div>
+<div class="h-5 flex-1 bg-secondary-orange/40 rounded-full"></div>
+<div class="h-3 flex-1 bg-secondary-orange/20 rounded-full"></div>
+</div>
+<a class="text-[11px] font-bold text-secondary-orange flex items-center gap-1 group-hover:gap-2 transition-all mt-auto" href="#">
+                            View Details <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<section class="bg-surface-card border border-white/5 rounded-3xl p-6 shadow-lg shadow-black/20 fade-in-up" style="animation-delay: 0.2s;">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-base font-bold text-white flex items-center gap-3">
+<div class="size-8 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[18px]">pie_chart</span>
+</div>
+                        Customer Demographics
+                    </h3>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative size-32 shrink-0">
+<div class="size-full rounded-full border-[6px] border-surface-highlight/50" style="background: conic-gradient(#00d4ff 0% 70%, transparent 70% 100%); mask: radial-gradient(farthest-side, transparent calc(100% - 12px), #fff calc(100% - 12px)); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 12px), #fff calc(100% - 12px));"></div>
+<div class="absolute inset-0 rounded-full rotate-[252deg]" style="background: conic-gradient(#a855f7 0% 30%, transparent 30% 100%); mask: radial-gradient(farthest-side, transparent calc(100% - 12px), #fff calc(100% - 12px)); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 12px), #fff calc(100% - 12px));"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-[10px] text-text-secondary font-bold uppercase tracking-wider">Male</span>
+<span class="text-2xl font-extrabold text-white">70%</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col justify-center gap-4">
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between text-[11px] font-semibold text-text-secondary">
+<span>18-25 yrs</span>
+<span class="text-white">35%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-highlight rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[35%] rounded-full shadow-[0_0_8px_rgba(0,212,255,0.4)]"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between text-[11px] font-semibold text-text-secondary">
+<span>26-35 yrs</span>
+<span class="text-white">45%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-highlight rounded-full overflow-hidden">
+<div class="h-full bg-secondary-purple w-[45%] rounded-full shadow-[0_0_8px_rgba(168,85,247,0.4)]"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between text-[11px] font-semibold text-text-secondary">
+<span>36+ yrs</span>
+<span class="text-white">20%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-highlight rounded-full overflow-hidden">
+<div class="h-full bg-secondary-green w-[20%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-surface-card border border-white/5 rounded-3xl p-6 shadow-lg shadow-black/20 fade-in-up" style="animation-delay: 0.3s;">
+<div class="flex items-center justify-between mb-5">
+<h3 class="text-base font-bold text-white flex items-center gap-3">
+<div class="size-8 rounded-lg bg-secondary-purple/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-purple text-[18px]">content_cut</span>
+</div>
+                        Top Services
+                    </h3>
+<button class="text-[11px] font-bold text-primary hover:text-white transition-colors">View All</button>
+</div>
+<div class="space-y-4">
+<div class="p-4 rounded-2xl bg-surface-highlight/30 border border-white/5 relative overflow-hidden group hover:bg-surface-highlight/50 transition-colors">
+<div class="absolute top-4 right-4 text-2xl font-black text-white/5 italic select-none">#1</div>
+<div class="flex items-start justify-between mb-3 relative z-10">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-xl bg-surface-highlight flex items-center justify-center text-secondary-purple">
+<span class="material-symbols-outlined">cut</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-white">Skin Fade</h4>
+<span class="text-[10px] text-green-400 font-bold bg-green-500/10 px-1.5 rounded-md inline-block mt-1">Trending Up</span>
+</div>
+</div>
+<div class="text-right">
+<span class="block text-[10px] text-text-secondary uppercase font-bold">Revenue</span>
+<span class="block text-lg font-bold text-white">₹4,200</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-[10px] text-text-secondary font-bold mb-1.5">
+<span>Capacity Utilization</span>
+<span class="text-primary">85%</span>
+</div>
+<div class="h-2 w-full bg-surface-dark rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-blue-500 w-[85%] rounded-full shadow-[0_0_10px_rgba(0,212,255,0.3)]"></div>
+</div>
+<div class="flex justify-between mt-3 pt-3 border-t border-white/5">
+<div class="text-center w-1/2 border-r border-white/5">
+<span class="text-[10px] text-text-secondary font-medium">Bookings</span>
+<div class="text-sm font-bold text-white">142</div>
+</div>
+<div class="text-center w-1/2">
+<span class="text-[10px] text-text-secondary font-medium">Avg Duration</span>
+<div class="text-sm font-bold text-white">45m</div>
+</div>
+</div>
+</div>
+<div class="p-4 rounded-2xl bg-surface-highlight/30 border border-white/5 relative overflow-hidden group hover:bg-surface-highlight/50 transition-colors">
+<div class="absolute top-4 right-4 text-2xl font-black text-white/5 italic select-none">#2</div>
+<div class="flex items-start justify-between mb-3 relative z-10">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-xl bg-surface-highlight flex items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined">face</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-white">Beard Trim</h4>
+<span class="text-[10px] text-text-secondary font-medium mt-1">Avg 20m</span>
+</div>
+</div>
+<div class="text-right">
+<span class="block text-[10px] text-text-secondary uppercase font-bold">Revenue</span>
+<span class="block text-lg font-bold text-white">₹1,900</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-[10px] text-text-secondary font-bold mb-1.5">
+<span>Capacity Utilization</span>
+<span class="text-secondary-purple">45%</span>
+</div>
+<div class="h-2 w-full bg-surface-dark rounded-full overflow-hidden">
+<div class="h-full bg-secondary-purple w-[45%] rounded-full"></div>
+</div>
+<div class="flex justify-between mt-3 pt-3 border-t border-white/5">
+<div class="text-center w-1/2 border-r border-white/5">
+<span class="text-[10px] text-text-secondary font-medium">Bookings</span>
+<div class="text-sm font-bold text-white">98</div>
+</div>
+<div class="text-center w-1/2">
+<span class="text-[10px] text-text-secondary font-medium">Avg Duration</span>
+<div class="text-sm font-bold text-white">20m</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-surface-card border border-white/5 rounded-3xl p-6 shadow-lg shadow-black/20 pb-6 fade-in-up" style="animation-delay: 0.4s;">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-base font-bold text-white flex items-center gap-3">
+<div class="size-8 rounded-lg bg-secondary-orange/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-orange text-[18px]">calendar_clock</span>
+</div>
+                        Booking Trends
+                    </h3>
+<div class="bg-surface-highlight rounded-lg p-0.5 flex">
+<span class="px-2 py-1 bg-surface-card rounded text-[10px] font-bold text-white shadow-sm">7D</span>
+<span class="px-2 py-1 rounded text-[10px] font-bold text-text-secondary">30D</span>
+</div>
+</div>
+<div class="flex justify-between items-end h-32 mb-2 px-1 relative">
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-5 z-0">
+<div class="w-full h-px bg-white"></div>
+<div class="w-full h-px bg-white"></div>
+<div class="w-full h-px bg-white"></div>
+<div class="w-full h-px bg-white"></div>
+</div>
+<div class="flex-1 flex flex-col items-center justify-end h-full gap-2 group">
+<div class="w-8 bg-surface-highlight rounded-t-lg h-[30%] relative group-hover:bg-surface-highlight/80 transition-all"></div>
+<span class="text-[10px] font-bold text-text-secondary">10am</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-end h-full gap-2 group">
+<div class="w-8 bg-surface-highlight rounded-t-lg h-[50%] relative group-hover:bg-surface-highlight/80 transition-all"></div>
+<span class="text-[10px] font-bold text-text-secondary">12pm</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-end h-full gap-2 group relative">
+<div class="absolute -top-1 left-1/2 -translate-x-1/2 mb-1 opacity-100 transition-opacity">
+<span class="bg-secondary-orange text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-lg shadow-orange-500/20">Peak</span>
+</div>
+<div class="w-8 bg-gradient-to-b from-secondary-orange to-orange-600/50 rounded-t-lg h-[90%] relative shadow-[0_0_15px_rgba(249,115,22,0.2)] z-10"></div>
+<span class="text-[10px] font-bold text-white">4pm</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-end h-full gap-2 group">
+<div class="w-8 bg-surface-highlight rounded-t-lg h-[70%] relative group-hover:bg-surface-highlight/80 transition-all"></div>
+<span class="text-[10px] font-bold text-text-secondary">6pm</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-end h-full gap-2 group">
+<div class="w-8 bg-surface-highlight rounded-t-lg h-[40%] relative group-hover:bg-surface-highlight/80 transition-all"></div>
+<span class="text-[10px] font-bold text-text-secondary">8pm</span>
+</div>
+</div>
+<div class="mt-6 flex items-center justify-between p-4 bg-red-500/5 rounded-2xl border border-red-500/10">
+<div class="flex flex-col gap-1">
+<span class="text-[10px] font-bold text-red-400 uppercase tracking-wide">Cancellation Rate</span>
+<div class="flex items-center gap-2">
+<span class="text-2xl font-black text-white">4.2%</span>
+<span class="text-[10px] font-bold text-green-400 bg-green-500/10 px-1 py-0.5 rounded">-0.5%</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-xs font-medium text-text-secondary block">vs Last Week</span>
+<span class="text-xs font-medium text-text-secondary block">Avg: 4.7%</span>
+</div>
+</div>
+</section>
+</main>
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[400px] z-50">
+<div class="bg-glass-nav glass-panel rounded-2xl border border-white/10 shadow-2xl shadow-black/80 flex justify-between items-center px-1 h-[72px]">
+<button class="flex flex-col items-center justify-center gap-1 flex-1 h-full group">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-white transition-colors text-[24px]">dashboard</span>
+<span class="text-[10px] font-medium text-text-secondary group-hover:text-white transition-colors">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 flex-1 h-full relative group">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-white transition-colors text-[24px]">calendar_month</span>
+<span class="absolute top-3 right-5 size-2 bg-red-500 rounded-full border border-surface-dark"></span>
+<span class="text-[10px] font-medium text-text-secondary group-hover:text-white transition-colors">Calendar</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 flex-1 h-full">
+<div class="relative">
+<span class="material-symbols-outlined text-primary filled text-[26px] drop-shadow-[0_0_8px_rgba(0,212,255,0.6)]">bar_chart</span>
+</div>
+<span class="text-[10px] font-bold text-primary">Analytics</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 flex-1 h-full relative group">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-white transition-colors text-[24px]">chat_bubble</span>
+<span class="absolute top-2 right-4 min-w-[16px] h-4 bg-red-500 rounded-full text-[9px] font-bold text-white flex items-center justify-center border-2 border-surface-dark px-1">5</span>
+<span class="text-[10px] font-medium text-text-secondary group-hover:text-white transition-colors">Messages</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 flex-1 h-full group">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-white transition-colors text-[24px]">person</span>
+<span class="text-[10px] font-medium text-text-secondary group-hover:text-white transition-colors">Profile</span>
+</button>
+</div>
+</div>
+</div>
+
+</body></html>

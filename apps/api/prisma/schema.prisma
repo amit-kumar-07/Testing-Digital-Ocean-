@@ -1,0 +1,547 @@
+// ════════════════════════════════════════════════════════════
+//  Quick Cuts — Prisma Schema
+// ════════════════════════════════════════════════════════════
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── ENUMS ─────────────────────────────────────────────────
+
+enum UserRole {
+  CUSTOMER
+  BARBER
+  OWNER
+  ADMIN
+}
+
+enum AuthProvider {
+  PHONE
+  GOOGLE
+  APPLE
+}
+
+enum SalonStatus {
+  ONBOARDING
+  ACTIVE
+  SUSPENDED
+}
+
+enum DayOfWeek {
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+  SATURDAY
+  SUNDAY
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CHECKED_IN
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum QueueEntryType {
+  BOOKING
+  WALK_IN
+}
+
+enum QueueEntryStatus {
+  WAITING
+  CALLED
+  IN_CHAIR
+  COMPLETED
+  SKIPPED
+  NO_SHOW
+}
+
+enum MessageType {
+  TEXT
+  IMAGE
+  SYSTEM
+  BROADCAST
+}
+
+enum LoyaltyTier {
+  BRONZE
+  SILVER
+  GOLD
+  PLATINUM
+}
+
+enum StaffRole {
+  OWNER
+  MANAGER
+  BARBER
+}
+
+enum LeaveType {
+  SICK
+  PERSONAL
+  VACATION
+  EMERGENCY
+  OTHER
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+// ─── USER ──────────────────────────────────────────────────
+
+model User {
+  id            String       @id @default(uuid())
+  phone         String       @unique
+  role          UserRole
+  provider      AuthProvider @default(PHONE)
+  isActive      Boolean      @default(true)
+  lastLoginAt   DateTime?
+  fcmToken      String?
+  fcmPlatform   String?
+  notifPreferences Json?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  customerProfile CustomerProfile?
+  barberProfile   BarberProfile?
+  refreshTokens   RefreshToken[]
+
+  @@index([phone])
+  @@map("users")
+}
+
+model RefreshToken {
+  id          String   @id @default(uuid())
+  userId      String
+  token       String   @unique
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([token])
+  @@map("refresh_tokens")
+}
+
+model OtpCode {
+  id        String   @id @default(uuid())
+  phone     String
+  code      String
+  role      UserRole
+  expiresAt DateTime
+  verified  Boolean  @default(false)
+  attempts  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([phone, code])
+  @@map("otp_codes")
+}
+
+// ─── PROFILES ──────────────────────────────────────────────
+
+model CustomerProfile {
+  id            String    @id @default(uuid())
+  userId        String    @unique
+  firstName     String
+  lastName      String
+  email         String?
+  emailVerified Boolean   @default(false)
+  avatarUrl     String?
+  dateOfBirth   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookings        Booking[]
+  queueEntries    QueueEntry[]
+  reviews         Review[]
+  loyaltyAccounts LoyaltyAccount[]
+  conversations   ConversationParticipant[]
+  notifications   Notification[]
+  favoriteSalons FavoriteSalon[]
+
+  @@map("customer_profiles")
+}
+
+model BarberProfile {
+  id                String   @id @default(uuid())
+  userId            String   @unique
+  salonId           String?
+  firstName         String
+  lastName          String
+  avatarUrl         String?
+  bio               String?
+  jobTitle          String?
+  email             String?
+  emailVerified     Boolean  @default(false)
+  yearsOfExperience Int      @default(0)
+  specialties       String[] @default([])
+  workingDays       String[] @default([])
+  startTime         String?
+  endTime           String?
+  isOwner           Boolean   @default(false)
+  actsAsBarber      Boolean   @default(false)
+  staffRole         StaffRole @default(BARBER)
+  isAvailable       Boolean   @default(true)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  salon         Salon?         @relation(fields: [salonId], references: [id])
+  bookings      Booking[]
+  queueEntries  QueueEntry[]
+  reviews       Review[]
+  conversations ConversationParticipant[]
+  leaveRequests LeaveRequest[]
+  reviewedLeaves LeaveRequest[] @relation("LeaveReviewer")
+  notifications  Notification[]
+
+  @@index([salonId])
+  @@map("barber_profiles")
+}
+
+model FavoriteSalon {
+  id         String   @id @default(uuid())
+  customerId String
+  salonId    String
+  createdAt  DateTime @default(now())
+
+  customer CustomerProfile @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  salon    Salon           @relation(fields: [salonId], references: [id], onDelete: Cascade)
+
+  @@unique([customerId, salonId])
+  @@map("favorite_salons")
+}
+
+// ─── SALON ─────────────────────────────────────────────────
+
+model Salon {
+  id            String      @id @default(uuid())
+  name          String
+  address       String
+  city          String
+  latitude      Float
+  longitude     Float
+  phone         String?
+  coverImageUrl String?
+  galleryImages String[]    @default([])
+  amenities     String[]    @default([])
+  capacity      Int         @default(5)
+  queueEnabled  Boolean     @default(true)
+  status        SalonStatus @default(ONBOARDING)
+  ownerId       String
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  barbers        BarberProfile[]
+  services       Service[]
+  operatingHours OperatingHours[]
+  bookings       Booking[]
+  queueEntries   QueueEntry[]
+  broadcasts     Broadcast[]
+  reviews         Review[]
+  loyaltyAccounts  LoyaltyAccount[]
+  favoriteSalons   FavoriteSalon[]
+
+  @@index([city])
+  @@index([latitude, longitude])
+  @@index([ownerId])
+  @@map("salons")
+}
+
+model OperatingHours {
+  id        String    @id @default(uuid())
+  salonId   String
+  day       DayOfWeek
+  openTime  String    // "09:00"
+  closeTime String    // "21:00"
+  isClosed  Boolean   @default(false)
+
+  salon Salon @relation(fields: [salonId], references: [id], onDelete: Cascade)
+
+  @@unique([salonId, day])
+  @@map("operating_hours")
+}
+
+model Service {
+  id              String   @id @default(uuid())
+  salonId         String
+  name            String
+  description     String?
+  durationMinutes Int
+  price           Float
+  currency        String   @default("SAR")
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  salon           Salon            @relation(fields: [salonId], references: [id], onDelete: Cascade)
+  bookings        Booking[]
+  bookingServices BookingService[]
+  queueEntries    QueueEntry[]
+
+  @@index([salonId])
+  @@map("services")
+}
+
+// ─── BOOKING ───────────────────────────────────────────────
+
+model Booking {
+  id              String        @id @default(uuid())
+  customerId      String
+  salonId         String
+  barberId        String
+  serviceId       String        // primary / first service (backward compat)
+  status          BookingStatus @default(PENDING)
+  scheduledAt     DateTime
+  totalDuration   Int?          // sum of all services in minutes
+  totalPrice      Float?        // sum of all service prices
+  notes           String?
+  cancellationReason String?
+  verificationCode   String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  customer        CustomerProfile  @relation(fields: [customerId], references: [id])
+  salon           Salon            @relation(fields: [salonId], references: [id])
+  barber          BarberProfile    @relation(fields: [barberId], references: [id])
+  service         Service          @relation(fields: [serviceId], references: [id])
+  queueEntry      QueueEntry?
+  review          Review?
+  bookingServices BookingService[]
+
+  @@index([customerId])
+  @@index([salonId, scheduledAt])
+  @@index([barberId, scheduledAt])
+  @@map("bookings")
+}
+
+model BookingService {
+  id              String   @id @default(uuid())
+  bookingId       String
+  serviceId       String
+  serviceName     String
+  durationMinutes Int
+  price           Float
+  displayOrder    Int      @default(0)
+  createdAt       DateTime @default(now())
+
+  booking  Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  service  Service @relation(fields: [serviceId], references: [id])
+
+  @@index([bookingId])
+  @@map("booking_services")
+}
+
+// ─── QUEUE (MVP) ───────────────────────────────────────────
+
+model QueueEntry {
+  id                   String           @id @default(uuid())
+  salonId              String
+  barberId             String
+  customerId           String?
+  bookingId            String?          @unique
+  serviceId            String?
+  type                 QueueEntryType
+  status               QueueEntryStatus @default(WAITING)
+  position             Int
+  customerName         String
+  customerPhone        String?
+  serviceName          String
+  totalDurationMinutes Int?
+  estimatedWaitMinutes Int?
+  calledAt             DateTime?
+  startedAt            DateTime?
+  completedAt          DateTime?
+  skipReason           String?
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+
+  salon    Salon            @relation(fields: [salonId], references: [id])
+  barber   BarberProfile    @relation(fields: [barberId], references: [id])
+  customer CustomerProfile? @relation(fields: [customerId], references: [id])
+  booking  Booking?         @relation(fields: [bookingId], references: [id])
+  service  Service?         @relation(fields: [serviceId], references: [id])
+
+  @@index([salonId, status])
+  @@index([barberId, status])
+  @@index([salonId, position])
+  @@map("queue_entries")
+}
+
+// ─── LEAVE REQUESTS ────────────────────────────────────────
+
+model LeaveRequest {
+  id          String      @id @default(uuid())
+  barberId    String
+  salonId     String
+  type        LeaveType
+  status      LeaveStatus @default(PENDING)
+  startDate   DateTime
+  endDate     DateTime
+  reason      String?
+  reviewedBy  String?
+  reviewNote  String?
+  reviewedAt  DateTime?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  barber   BarberProfile  @relation(fields: [barberId], references: [id], onDelete: Cascade)
+  reviewer BarberProfile? @relation("LeaveReviewer", fields: [reviewedBy], references: [id])
+
+  @@index([barberId, status])
+  @@index([salonId, startDate, endDate])
+  @@map("leave_requests")
+}
+
+// ─── CHAT ──────────────────────────────────────────────────
+
+model Conversation {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  participants ConversationParticipant[]
+  messages     Message[]
+
+  @@map("conversations")
+}
+
+model ConversationParticipant {
+  id             String   @id @default(uuid())
+  conversationId String
+  customerId     String?
+  barberId       String?
+  lastReadAt     DateTime?
+  createdAt      DateTime @default(now())
+
+  conversation Conversation     @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  customer     CustomerProfile? @relation(fields: [customerId], references: [id])
+  barber       BarberProfile?   @relation(fields: [barberId], references: [id])
+
+  @@unique([conversationId, customerId])
+  @@unique([conversationId, barberId])
+  @@map("conversation_participants")
+}
+
+model Message {
+  id             String      @id @default(uuid())
+  conversationId String
+  senderId       String
+  type           MessageType @default(TEXT)
+  content        String
+  readAt         DateTime?
+  createdAt      DateTime    @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@map("messages")
+}
+
+model Broadcast {
+  id             String   @id @default(uuid())
+  salonId        String
+  title          String
+  message        String
+  recipientCount Int      @default(0)
+  sentAt         DateTime @default(now())
+
+  salon Salon @relation(fields: [salonId], references: [id], onDelete: Cascade)
+
+  @@index([salonId])
+  @@map("broadcasts")
+}
+
+// ─── REVIEW ────────────────────────────────────────────────
+
+model Review {
+  id         String   @id @default(uuid())
+  customerId String
+  barberId   String
+  salonId    String
+  bookingId  String   @unique
+  rating     Int
+  comment    String?
+  createdAt  DateTime @default(now())
+
+  customer CustomerProfile @relation(fields: [customerId], references: [id])
+  barber   BarberProfile   @relation(fields: [barberId], references: [id])
+  salon    Salon           @relation(fields: [salonId], references: [id])
+  booking  Booking         @relation(fields: [bookingId], references: [id])
+
+  @@index([barberId])
+  @@index([salonId])
+  @@map("reviews")
+}
+
+// ─── LOYALTY ───────────────────────────────────────────────
+
+model LoyaltyAccount {
+  id         String      @id @default(uuid())
+  customerId String
+  salonId    String
+  points     Int         @default(0)
+  tier       LoyaltyTier @default(BRONZE)
+  visits     Int         @default(0)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  customer CustomerProfile @relation(fields: [customerId], references: [id])
+  salon    Salon           @relation(fields: [salonId], references: [id])
+
+  @@unique([customerId, salonId])
+  @@map("loyalty_accounts")
+}
+
+model LoyaltyReward {
+  id            String      @id @default(uuid())
+  title         String
+  category      String                        // e.g. "Haircut", "Grooming"
+  categoryColor String      @default("#3CBCB0") // hex colour for badge
+  image         String?                        // URL or upload path
+  description   String?                        
+  minTier       LoyaltyTier @default(BRONZE)   // minimum tier to unlock
+  pointsCost    Int         @default(0)        // 0 = free perk
+  validUntil    DateTime?
+  active        Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@map("loyalty_rewards")
+}
+
+// ─── NOTIFICATION ──────────────────────────────────────────
+
+model Notification {
+  id         String   @id @default(uuid())
+  customerId String?
+  barberId   String?
+  type       String
+  title      String
+  body       String
+  data       Json?
+  readAt     DateTime?
+  createdAt  DateTime @default(now())
+
+  customer CustomerProfile? @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  barber   BarberProfile?   @relation(fields: [barberId], references: [id], onDelete: Cascade)
+
+  @@index([customerId, createdAt])
+  @@index([barberId, createdAt])
+  @@map("notifications")
+}

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Salon Created Success</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<style>@keyframes fade-in-up {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scale-pop {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(600px) rotate(720deg); opacity: 0; }
+        }
+        @keyframes gradient-xy {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+        .animate-fade-in-up { animation: fade-in-up 0.6s ease-out forwards; }
+        .animate-scale-pop { animation: scale-pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .animated-bg {
+            background-size: 200% 200%;
+            animation: gradient-xy 6s ease infinite;
+        }
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ffd700;
+            top: -20px;
+            z-index: 10;
+        }.pulse-circle {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(234, 88, 12, 0.2);
+            z-index: -1;
+        }
+        .pulse-circle::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            background: inherit;
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#EA580C",secondary: "#0D9488","background-light": "#F3F4F6",
+                        "background-dark": "#0F1115",
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#181B21",
+                        "border-dark": "#272A30",
+                    },
+                    fontFamily: {
+                        display: ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "12px",
+                        "xl": "16px",
+                        "2xl": "24px",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex items-center justify-center overflow-hidden transition-colors duration-300 relative">
+<div class="absolute inset-0 z-0 opacity-20 dark:opacity-40 blur-sm pointer-events-none flex flex-col p-4 space-y-4">
+<div class="h-16 w-full bg-gray-300 dark:bg-gray-800 rounded-xl"></div>
+<div class="flex-1 w-full bg-gray-200 dark:bg-gray-800 rounded-xl p-4 space-y-4">
+<div class="h-20 w-full bg-gray-300 dark:bg-gray-700 rounded-xl"></div>
+<div class="h-20 w-full bg-gray-300 dark:bg-gray-700 rounded-xl"></div>
+<div class="h-20 w-full bg-gray-300 dark:bg-gray-700 rounded-xl"></div>
+</div>
+<div class="h-14 w-full bg-primary rounded-xl"></div>
+</div>
+<div class="absolute inset-0 bg-black/40 dark:bg-black/80 backdrop-blur-sm z-10 transition-all duration-300"></div>
+<div class="absolute inset-0 overflow-hidden pointer-events-none z-50" id="confetti-container">
+</div>
+<div class="relative z-40 w-full max-w-sm mx-4 transform transition-all">
+<div class="bg-surface-light dark:bg-surface-dark rounded-3xl shadow-2xl overflow-hidden animate-scale-pop relative border border-gray-100 dark:border-border-dark">
+<div class="h-2 w-full bg-gradient-to-r from-primary via-orange-400 to-yellow-400 animated-bg"></div>
+<div class="p-8 flex flex-col items-center text-center relative">
+<button class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 transition-colors">
+<span class="material-icons-round text-xl">close</span>
+</button>
+<div class="relative mb-6 animate-scale-pop delay-100">
+<div class="pulse-circle"></div>
+<div class="w-20 h-20 rounded-full bg-gradient-to-tr from-green-400 to-teal-500 flex items-center justify-center shadow-lg shadow-teal-500/30 dark:shadow-teal-900/40 relative z-10">
+<span class="material-icons-round text-white text-4xl animate-bounce">check</span>
+</div>
+<span class="material-icons-round text-yellow-400 absolute -top-2 -right-2 text-xl animate-pulse">auto_awesome</span>
+<span class="material-icons-round text-yellow-400 absolute bottom-0 -left-2 text-sm animate-pulse delay-200">star</span>
+</div>
+<h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 animate-fade-in-up delay-200">
+                    Success!
+                </h2>
+<p class="text-gray-600 dark:text-gray-300 mb-8 animate-fade-in-up delay-300 leading-relaxed">
+                    Your salon has been successfully created and is ready for business! <span class="inline-block animate-bounce delay-300">🎉</span>
+</p>
+<button class="group w-full relative overflow-hidden rounded-xl bg-gradient-to-r from-secondary to-teal-600 p-[1px] shadow-lg shadow-teal-500/20 dark:shadow-teal-900/30 animate-fade-in-up delay-300 hover:shadow-teal-500/40 transition-shadow duration-300">
+<div class="absolute inset-0 bg-gradient-to-r from-secondary to-teal-600 opacity-100 group-hover:opacity-90 transition-opacity"></div>
+<div class="relative bg-surface-light dark:bg-surface-dark group-hover:bg-opacity-0 dark:group-hover:bg-opacity-0 transition-all duration-300 rounded-[11px] py-4 px-6 flex items-center justify-center">
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-teal-800 dark:from-teal-300 dark:to-teal-500 font-bold tracking-wide uppercase text-sm group-hover:text-white transition-colors duration-300 flex items-center gap-2">
+                            Go to Dashboard
+                            <span class="material-icons-round text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</span>
+</div>
+</button>
+<button class="mt-4 text-sm text-gray-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary transition-colors animate-fade-in-up delay-300">
+                    View setup details
+                </button>
+</div>
+</div>
+<div class="mt-8 mx-auto w-11/12 opacity-50 dark:opacity-30 blur-[1px] pointer-events-none transform translate-y-4">
+<div class="w-full h-12 bg-primary rounded-xl flex items-center justify-center shadow-lg">
+<span class="text-white font-semibold flex items-center gap-2">
+<span class="material-icons-round">check</span> Save &amp; Launch Salon
+                </span>
+</div>
+</div>
+</div>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const colors = ['#EF4444', '#F59E0B', '#10B981', '#3B82F6', '#6366F1', '#EC4899'];
+            const container = document.getElementById('confetti-container');
+            // Create 30 pieces of confetti
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti-piece');
+                // Randomize properties
+                const bg = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100 + '%';
+                const animDuration = Math.random() * 3 + 2 + 's';
+                const animDelay = Math.random() * 2 + 's';
+                confetti.style.backgroundColor = bg;
+                confetti.style.left = left;
+                confetti.style.animation = `confetti-fall ${animDuration} linear ${animDelay} infinite`;
+                container.appendChild(confetti);
+            }
+        });
+    </script>
+
+</body></html>

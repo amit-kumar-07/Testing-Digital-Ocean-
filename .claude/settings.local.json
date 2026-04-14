@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx prisma:*)",
+      "Bash(grep -E \"\\\\.\\(ts|tsx\\)$\")",
+      "Bash(npm run:*)",
+      "Bash(npx tsc:*)",
+      "Bash(ls tsconfig*.json)",
+      "Bash(./gradlew assembleRelease)",
+      "Bash(find d:/Quick_cut/apps/mobile/android/app/build/outputs -name *.apk)"
+    ]
+  }
+}

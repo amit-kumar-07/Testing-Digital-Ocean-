@@ -1,0 +1,14 @@
+rootProject.name = 'QuickCuts'
+
+def generators = new File(rootProject.projectDir, "../node_modules/@react-native-community/cli-platform-android/native_modules.gradle")
+if (!generators.exists()) {
+    generators = new File(rootProject.projectDir, "../../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle")
+}
+apply from: generators; applyNativeModulesSettingsGradle(settings)
+include ':app'
+
+def reactPlugin = new File(rootProject.projectDir, "../node_modules/@react-native/gradle-plugin")
+if (!reactPlugin.exists()) {
+    reactPlugin = new File(rootProject.projectDir, "../../../node_modules/@react-native/gradle-plugin")
+}
+includeBuild(reactPlugin)

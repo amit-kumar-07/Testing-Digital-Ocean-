@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mark as No-Show - Quick Cuts</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#06d0f9",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f1f23",
+                        "surface-dark": "#16262a",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for cleaner mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Glassmorphism utilities */
+        .glass-panel {
+            background: rgba(22, 38, 42, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-input {
+            background: rgba(15, 31, 35, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-x-hidden selection:bg-primary/30">
+<!-- Background Ambient Gradients -->
+<div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+<div class="absolute top-[-10%] right-[-20%] w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] left-[-20%] w-[400px] h-[400px] bg-red-500/5 rounded-full blur-[100px]"></div>
+</div>
+<div class="relative z-10 flex h-full min-h-screen w-full flex-col max-w-md mx-auto shadow-2xl">
+<!-- Header -->
+<div class="flex items-center p-4 pt-6 pb-2 justify-between shrink-0">
+<button class="text-white/80 hover:text-white flex size-10 shrink-0 items-center justify-center rounded-full active:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[28px]">close</span>
+</button>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Mark as No-Show</h2>
+</div>
+<!-- Main Scrollable Content -->
+<div class="flex-1 overflow-y-auto no-scrollbar pb-32">
+<!-- Profile Section -->
+<div class="flex flex-col items-center pt-8 pb-6 px-4">
+<div class="relative mb-6">
+<div class="absolute inset-0 bg-primary/20 rounded-full blur-xl transform scale-90"></div>
+<div class="relative h-32 w-32 rounded-full border-4 border-[#1c2e33] bg-cover bg-center shadow-2xl" data-alt="Portrait of customer Aarav Kumar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHdLpGdFlu7qb6jzSiM0pZ2PfWmokpSr1q1Mj-6yIYHZwmMT0qDGvxZMIHh-vbkFGgBGIXVH0s8-ijUjPj4Eja2fLnIjKuLVlt6enS7J7B8r_fgaz2qVA9jdQI1_2nhUKvv7k8gxdoxIYHI2SbnAW-zR54EZVw0utpLPTVH92MyxK3HnZmPPSvYJ7slRzvptIaLLDYOpBTP78TJhRbcrp-8dTbnzNpkh8SjiZLPOfnJhuSdyu2Szv68kdZOPKJt12iCqfsXYmbgA");'>
+</div>
+</div>
+<h1 class="text-white text-3xl font-extrabold leading-tight tracking-tight text-center mb-2">Aarav Kumar</h1>
+<div class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-sm">
+<span class="text-primary text-sm font-semibold tracking-wide">Haircut - Fades</span>
+</div>
+<div class="flex items-center justify-center gap-2 mt-3 text-gray-400 text-sm font-medium">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Today, 4:00 PM</span>
+</div>
+</div>
+<!-- Warning Banner -->
+<div class="px-6 mb-8">
+<div class="bg-gradient-to-br from-amber-500/10 to-amber-600/5 border border-amber-500/20 rounded-2xl p-4 flex gap-4 items-start">
+<span class="material-symbols-outlined text-amber-500 shrink-0 mt-0.5">warning</span>
+<p class="text-amber-100/90 text-sm font-medium leading-relaxed">
+                        Are you sure you want to mark <span class="text-white font-bold">Aarav</span> as a No-Show? This will be recorded in their history and may affect their reliability score.
+                    </p>
+</div>
+</div>
+<!-- Options Panel -->
+<div class="px-4 space-y-4">
+<!-- Fee Toggle & Input Group -->
+<div class="glass-panel rounded-2xl p-5 overflow-hidden">
+<div class="flex items-center justify-between mb-2">
+<div class="flex flex-col gap-1">
+<p class="text-white text-base font-bold">Apply No-Show Fee</p>
+<p class="text-gray-400 text-xs font-medium">Charge client for missed appointment</p>
+</div>
+<label class="relative flex h-[30px] w-[50px] cursor-pointer items-center rounded-full border-none bg-[#27373a] p-1 transition-colors has-[:checked]:bg-primary">
+<input checked="" class="peer invisible absolute" type="checkbox"/>
+<div class="h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-all peer-checked:translate-x-[20px]"></div>
+</label>
+</div>
+<!-- Input Field (Animated/Conditional Logic simulated visually) -->
+<div class="mt-4 pt-4 border-t border-white/5">
+<label class="flex flex-col gap-2">
+<span class="text-sm font-medium text-gray-300 ml-1">Fee Amount</span>
+<div class="relative flex items-center">
+<span class="absolute left-4 text-gray-400 font-medium text-lg">₹</span>
+<input class="glass-input w-full rounded-xl text-white placeholder:text-gray-600 pl-10 pr-4 py-3.5 text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all shadow-inner" placeholder="0.00" type="number" value="250"/>
+</div>
+</label>
+</div>
+</div>
+<!-- Block Future Bookings -->
+<div class="glass-panel rounded-2xl p-5 flex items-center justify-between cursor-pointer group hover:bg-white/5 transition-colors">
+<div class="flex flex-col gap-1 pr-4">
+<p class="text-white text-base font-bold group-hover:text-red-400 transition-colors">Block Future Bookings</p>
+<p class="text-gray-400 text-xs font-medium">Prevent client from booking online</p>
+</div>
+<div class="relative flex items-center">
+<input class="peer h-6 w-6 cursor-pointer appearance-none rounded-md border-2 border-gray-500 bg-transparent transition-all checked:border-red-500 checked:bg-red-500 hover:border-red-400" type="checkbox"/>
+<span class="material-symbols-outlined absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[18px] text-white opacity-0 transition-opacity peer-checked:opacity-100 pointer-events-none">
+                            check
+                        </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Footer Actions -->
+<div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto p-4 pb-8 bg-gradient-to-t from-[#0f1f23] via-[#0f1f23] to-transparent z-50">
+<div class="flex gap-4">
+<button class="flex-1 h-14 rounded-full border border-gray-600 bg-transparent text-white font-bold text-base hover:bg-white/5 active:bg-white/10 transition-colors">
+                    Cancel
+                </button>
+<button class="flex-[1.5] h-14 rounded-full bg-gradient-to-r from-red-600 to-red-500 text-white font-bold text-base shadow-[0_0_20px_rgba(220,38,38,0.3)] hover:shadow-[0_0_25px_rgba(220,38,38,0.5)] active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">person_off</span>
+                    Confirm No-Show
+                </button>
+</div>
+</div>
+</div>
+</body></html>

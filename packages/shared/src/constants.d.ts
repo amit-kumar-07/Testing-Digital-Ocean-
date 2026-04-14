@@ -1,0 +1,38 @@
+export declare const APP_NAME = "Quick Cuts";
+export declare const API_ROUTES: {
+    readonly SEND_OTP: "/auth/otp/send";
+    readonly VERIFY_OTP: "/auth/otp/verify";
+    readonly REFRESH: "/auth/refresh";
+    readonly LOGOUT: "/auth/logout";
+    readonly CUSTOMER_PROFILE: "/customer/profile";
+    readonly BARBER_PROFILE: "/barber/profile";
+    readonly SALONS: "/salons";
+    readonly SALON_BY_ID: (id: string) => string;
+    readonly SALON_SERVICES: (salonId: string) => string;
+    readonly SALON_BARBERS: (salonId: string) => string;
+    readonly SALON_REVIEWS: (salonId: string) => string;
+    readonly BOOKINGS: "/bookings";
+    readonly BOOKING_BY_ID: (id: string) => string;
+    readonly BOOKING_CANCEL: (id: string) => string;
+    readonly BOOKING_CHECK_IN: (id: string) => string;
+    readonly QUEUE: (salonId: string) => string;
+    readonly QUEUE_WALK_IN: (salonId: string) => string;
+    readonly QUEUE_CALL_NEXT: (salonId: string) => string;
+    readonly QUEUE_NO_SHOW: (salonId: string) => string;
+    readonly QUEUE_SKIP: (salonId: string) => string;
+    readonly QUEUE_COMPLETE: (salonId: string) => string;
+    readonly QUEUE_STATS: (salonId: string) => string;
+    readonly CONVERSATIONS: "/conversations";
+    readonly CONVERSATION_MESSAGES: (id: string) => string;
+    readonly BROADCASTS: (salonId: string) => string;
+    readonly REVIEWS: "/reviews";
+    readonly LOYALTY: "/loyalty";
+    readonly NOTIFICATIONS: "/notifications";
+};
+export declare const DEFAULT_PAGE_SIZE = 20;
+export declare const MAX_PAGE_SIZE = 100;
+export declare const OTP_LENGTH = 6;
+export declare const OTP_EXPIRY_SECONDS = 300;
+export declare const MAX_QUEUE_SIZE = 50;
+export declare const DEFAULT_SERVICE_DURATION_MINUTES = 30;
+//# sourceMappingURL=constants.d.ts.map

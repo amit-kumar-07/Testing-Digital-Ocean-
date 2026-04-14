@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Privacy Settings Screen - Quick Cuts</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00d4ff",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2023",
+                        "surface-dark": "#18282b",
+                        "surface-highlight": "#1e3236",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "2xl": "2.5rem", "full": "9999px"},
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'glass': 'linear-gradient(180deg, rgba(24, 40, 43, 0.7) 0%, rgba(15, 32, 35, 0.9) 100%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }.toggle-checkbox:checked {
+            right: 0;
+            border-color: #00d4ff;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #00d4ff;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-black">
+<div class="relative min-h-screen w-full mx-auto max-w-md bg-background-light dark:bg-background-dark overflow-x-hidden pb-28 shadow-2xl">
+<header class="relative pt-12 pb-6 flex items-center justify-between px-6 overflow-hidden">
+<div class="absolute top-0 w-full h-full overflow-hidden pointer-events-none z-0">
+<div class="absolute top-[-10%] left-[20%] w-48 h-48 bg-primary/10 rounded-full blur-[60px]"></div>
+<div class="absolute top-[10%] right-[20%] w-40 h-40 bg-purple-500/10 rounded-full blur-[60px]"></div>
+</div>
+<button class="relative z-10 size-10 rounded-full bg-surface-highlight/50 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<h2 class="relative z-10 text-xl font-bold text-white tracking-tight">Privacy</h2>
+<div class="size-10"></div> 
+</header>
+<main class="flex flex-col gap-6 px-6 pb-6 relative z-10">
+<div class="bg-surface-dark border border-white/5 rounded-2xl overflow-hidden shadow-lg">
+<div class="p-4 border-b border-white/5 bg-surface-highlight/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">visibility</span>
+<h3 class="text-base font-bold text-slate-200">Profile Visibility</h3>
+</div>
+</div>
+<div class="p-4 flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<div class="flex flex-col gap-1 pr-4">
+<span class="text-sm font-semibold text-white">Show My Name</span>
+<span class="text-[11px] text-slate-500">Allow clients to see your full name</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-highlight peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary border border-white/10"></div>
+</div>
+</div>
+<div class="w-full h-px bg-white/5"></div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col gap-1 pr-4">
+<span class="text-sm font-semibold text-white">Show My Photo</span>
+<span class="text-[11px] text-slate-500">Display your profile picture publicly</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-highlight peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary border border-white/10"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark border border-white/5 rounded-2xl overflow-hidden shadow-lg">
+<div class="p-4 border-b border-white/5 bg-surface-highlight/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-purple-400 text-[20px]">share</span>
+<h3 class="text-base font-bold text-slate-200">Data Sharing</h3>
+</div>
+</div>
+<div class="p-4">
+<div class="flex items-center justify-between">
+<div class="flex flex-col gap-1 pr-4">
+<span class="text-sm font-semibold text-white">Share Anonymized Data</span>
+<span class="text-[11px] text-slate-500">Helps us improve Quick Cuts</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-highlight peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary border border-white/10"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark border border-white/5 rounded-2xl overflow-hidden shadow-lg">
+<div class="p-4 border-b border-white/5 bg-surface-highlight/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-green-400 text-[20px]">notifications_active</span>
+<h3 class="text-base font-bold text-slate-200">Communication</h3>
+</div>
+</div>
+<div class="p-4 flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<div class="flex flex-col gap-1 pr-4">
+<span class="text-sm font-semibold text-white">Receive Marketing Emails</span>
+<span class="text-[11px] text-slate-500">Updates, promotions and news</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-highlight peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary border border-white/10"></div>
+</div>
+</div>
+<div class="w-full h-px bg-white/5"></div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col gap-1 pr-4">
+<span class="text-sm font-semibold text-white">Receive SMS Alerts</span>
+<span class="text-[11px] text-slate-500">Critical account notifications</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-highlight peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary border border-white/10"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-2">
+<button class="w-full h-12 rounded-xl bg-transparent hover:bg-red-500/10 border border-red-500/50 flex items-center justify-center gap-2 text-red-500 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">delete_forever</span>
+<span class="text-sm font-bold tracking-wide">Request Account Deletion</span>
+</button>
+<p class="text-[10px] text-slate-600 text-center mt-3 px-4">This action cannot be undone. All your data will be permanently removed.</p>
+</div>
+</main>
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[400px] z-50">
+<div class="glass-panel bg-surface-dark/95 backdrop-blur-xl rounded-2xl border border-white/10 shadow-2xl shadow-black/50 p-1 flex justify-between items-center px-2 h-18 py-2">
+<button class="flex flex-col items-center justify-center flex-1 h-full group gap-1">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[24px]">grid_view</span>
+</button>
+<button class="flex flex-col items-center justify-center flex-1 h-full relative group gap-1">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[24px]">schedule</span>
+</button>
+<button class="flex flex-col items-center justify-center flex-1 h-full group gap-1">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[24px]">bar_chart</span>
+</button>
+<button class="flex flex-col items-center justify-center flex-1 h-full relative group gap-1">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[24px]">chat_bubble</span>
+<span class="absolute top-0 right-3 size-4 bg-red-500 rounded-full text-[9px] font-bold text-white flex items-center justify-center border-2 border-surface-dark shadow-sm">5</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 flex-1 h-full">
+<span class="material-symbols-outlined text-primary filled text-[24px] drop-shadow-[0_0_8px_rgba(0,212,255,0.5)]">person</span>
+<span class="text-[10px] font-bold text-primary">Profile</span>
+</button>
+</div>
+</div>
+</div>
+
+</body></html>

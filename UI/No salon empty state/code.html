@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard - No Salon Empty State</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00d4ff",
+                        "background-dark": "#060b0d",
+                        "surface-dark": "#0f1a1d",
+                        "accent-purple": "#a855f7",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "2xl": "2.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .glass-panel {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .nebula-cyan {
+            background: radial-gradient(circle at 20% 30%, rgba(0, 212, 255, 0.2) 0%, transparent 50%);
+        }
+        .nebula-purple {
+            background: radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.15) 0%, transparent 60%);
+        }
+        .glass-cube {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 100%);
+            box-shadow: inset 0 0 20px rgba(255,255,255,0.1);
+        }
+        .text-gradient {
+            background: linear-gradient(to bottom right, #fff, #a1a1aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .neon-glow-primary {
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-white antialiased selection:bg-primary selection:text-black">
+<div class="relative min-h-screen w-full mx-auto max-w-md bg-background-dark overflow-hidden flex flex-col shadow-2xl border-x border-white/5">
+<div class="absolute inset-0 nebula-cyan pointer-events-none"></div>
+<div class="absolute inset-0 nebula-purple pointer-events-none"></div>
+<div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(0,212,255,0.05)_0%,transparent_70%)] pointer-events-none"></div>
+<header class="sticky top-0 z-30 glass-panel bg-background-dark/40 px-6 pt-12 pb-4 flex items-center justify-between border-b border-white/5">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="size-11 rounded-full bg-surface-dark flex items-center justify-center border border-white/10 overflow-hidden shadow-inner">
+<span class="material-symbols-outlined text-slate-400 text-3xl">account_circle</span>
+</div>
+<div class="absolute bottom-0 right-0 size-3 bg-primary rounded-full border-2 border-background-dark"></div>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em]">Dashboard</span>
+<h1 class="text-base font-extrabold leading-tight">Hi, Marco</h1>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="size-10 flex items-center justify-center rounded-full bg-white/5 text-white border border-white/10">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center justify-start px-6 pt-8 pb-32">
+<div class="relative w-full max-w-[260px] aspect-square mb-10">
+<div class="absolute inset-0 bg-primary/20 blur-[80px] rounded-full"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-accent-purple/10 blur-[60px] rounded-full"></div>
+<div class="relative w-full h-full glass-cube rounded-[3rem] border border-white/20 backdrop-blur-md flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
+<div class="relative z-10 flex flex-col items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined text-7xl text-primary drop-shadow-[0_0_15px_rgba(0,212,255,0.8)]">storefront</span>
+<div class="absolute -top-4 -right-6 p-2 rounded-xl bg-background-dark/60 border border-white/20 backdrop-blur-md rotate-12">
+<span class="material-symbols-outlined text-accent-purple text-2xl drop-shadow-[0_0_8px_rgba(168,85,247,0.8)] filled">content_cut</span>
+</div>
+<div class="absolute -bottom-4 -left-8 p-2 rounded-xl bg-background-dark/60 border border-white/20 backdrop-blur-md -rotate-12">
+<span class="material-symbols-outlined text-primary text-2xl drop-shadow-[0_0_8px_rgba(0,212,255,0.8)] filled">chair</span>
+</div>
+</div>
+</div>
+<div class="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white/10 to-transparent"></div>
+</div>
+</div>
+<div class="text-center flex flex-col gap-3 mb-10">
+<h1 class="text-[32px] font-extrabold tracking-tight text-gradient">Ready to Go Live?</h1>
+<p class="text-sm text-slate-400 max-w-[300px] mx-auto leading-relaxed">
+                    List your salon to start managing your queue, staff, and growing your business with professional tools.
+                </p>
+</div>
+<div class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 mb-8">
+<h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">3 Quick Steps</h3>
+<div class="flex justify-between items-start relative">
+<div class="absolute top-4 left-6 right-6 h-[2px] bg-white/10 z-0"></div>
+<div class="flex flex-col items-center gap-2 z-10 w-1/3">
+<div class="size-8 rounded-full bg-primary text-background-dark flex items-center justify-center font-bold text-xs ring-4 ring-background-dark">1</div>
+<span class="text-[10px] font-medium text-slate-300 text-center">Salon Details</span>
+</div>
+<div class="flex flex-col items-center gap-2 z-10 w-1/3">
+<div class="size-8 rounded-full bg-surface-dark border border-white/20 text-slate-400 flex items-center justify-center font-bold text-xs ring-4 ring-background-dark">2</div>
+<span class="text-[10px] font-medium text-slate-500 text-center">Add Services</span>
+</div>
+<div class="flex flex-col items-center gap-2 z-10 w-1/3">
+<div class="size-8 rounded-full bg-surface-dark border border-white/20 text-slate-400 flex items-center justify-center font-bold text-xs ring-4 ring-background-dark">3</div>
+<span class="text-[10px] font-medium text-slate-500 text-center">Launch</span>
+</div>
+</div>
+</div>
+<button class="w-full h-[72px] bg-gradient-to-r from-primary to-[#00b8e6] text-background-dark font-extrabold text-sm tracking-[0.15em] uppercase rounded-2xl flex items-center justify-center gap-3 neon-glow-primary active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined filled text-[24px]">domain</span>
+                LIST YOUR SALON
+            </button>
+</main>
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[400px] z-50">
+<div class="bg-surface-dark/80 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] rounded-full px-6 py-3 flex items-center justify-between">
+<button class="flex flex-col items-center justify-center gap-1 group">
+<span class="material-symbols-outlined text-primary text-[26px] filled">grid_view</span>
+<span class="text-[9px] font-bold text-primary uppercase tracking-tighter">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[26px]">schedule</span>
+</button>
+<button class="flex flex-col items-center justify-center group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[26px]">analytics</span>
+</button>
+<button class="flex flex-col items-center justify-center relative group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[26px]">chat_bubble</span>
+<span class="absolute -top-1 -right-1 size-4 bg-red-500 rounded-full text-[9px] font-bold text-white flex items-center justify-center border-2 border-[#18282b]">5</span>
+</button>
+<button class="flex flex-col items-center justify-center group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[26px]">person</span>
+</button>
+</div>
+</div>
+</div>
+
+</body></html>

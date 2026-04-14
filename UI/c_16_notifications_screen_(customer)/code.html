@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quick Cuts - Notifications</title>
+<!-- Fonts: Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13c8ec",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101f22",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "2rem", 
+                        "xl": "3rem", 
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-white">
+<div class="relative min-h-screen w-full flex flex-col pb-32 max-w-md mx-auto overflow-x-hidden shadow-2xl bg-background-light dark:bg-background-dark">
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md transition-colors duration-300">
+<div class="flex items-center justify-center p-6 pb-2">
+<h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Notifications</h2>
+</div>
+<!-- Filters -->
+<div class="flex gap-3 px-6 py-4 overflow-x-auto no-scrollbar mask-linear-fade">
+<button class="flex h-9 shrink-0 items-center justify-center rounded-full bg-primary px-5 transition-transform active:scale-95">
+<span class="text-background-dark text-sm font-bold">All</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center rounded-full bg-slate-200 dark:bg-white/5 border border-slate-300 dark:border-white/10 px-5 transition-transform active:scale-95 hover:bg-slate-300 dark:hover:bg-white/10">
+<span class="text-slate-600 dark:text-gray-300 text-sm font-medium">Queue</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center rounded-full bg-slate-200 dark:bg-white/5 border border-slate-300 dark:border-white/10 px-5 transition-transform active:scale-95 hover:bg-slate-300 dark:hover:bg-white/10">
+<span class="text-slate-600 dark:text-gray-300 text-sm font-medium">Bookings</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center rounded-full bg-slate-200 dark:bg-white/5 border border-slate-300 dark:border-white/10 px-5 transition-transform active:scale-95 hover:bg-slate-300 dark:hover:bg-white/10">
+<span class="text-slate-600 dark:text-gray-300 text-sm font-medium">Offers</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-col px-4 pt-2 gap-6">
+<!-- Today Section -->
+<div class="flex flex-col gap-3">
+<h3 class="text-slate-500 dark:text-gray-400 text-sm font-bold uppercase tracking-wider px-2">Today</h3>
+<!-- Notification Card: Queue (Unread) -->
+<div class="group relative flex items-start gap-4 p-4 rounded-[24px] bg-white dark:bg-[#18282b] border border-slate-100 dark:border-white/5 shadow-sm active:scale-[0.98] transition-all duration-200">
+<div class="absolute right-4 top-4 h-2.5 w-2.5 rounded-full bg-primary shadow-[0_0_8px_rgba(19,200,236,0.6)] animate-pulse"></div>
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined" style="font-size: 24px;">chair</span>
+</div>
+<div class="flex flex-1 flex-col gap-1 pr-4">
+<p class="text-slate-900 dark:text-white text-base font-semibold leading-tight">You are next in line!</p>
+<p class="text-slate-500 dark:text-gray-400 text-sm font-medium leading-normal">Head to the shop now. Mike is finishing up.</p>
+<p class="text-slate-400 dark:text-gray-500 text-xs mt-1">5m ago</p>
+</div>
+</div>
+<!-- Notification Card: Booking (Unread) -->
+<div class="group relative flex items-start gap-4 p-4 rounded-[24px] bg-white dark:bg-[#18282b] border border-slate-100 dark:border-white/5 shadow-sm active:scale-[0.98] transition-all duration-200">
+<div class="absolute right-4 top-4 h-2.5 w-2.5 rounded-full bg-primary shadow-[0_0_8px_rgba(19,200,236,0.6)]"></div>
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-cyan-100 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
+<span class="material-symbols-outlined" style="font-size: 24px;">calendar_check</span>
+</div>
+<div class="flex flex-1 flex-col gap-1 pr-4">
+<p class="text-slate-900 dark:text-white text-base font-semibold leading-tight">Booking Confirmed</p>
+<p class="text-slate-500 dark:text-gray-400 text-sm font-medium leading-normal">Your haircut with Mike is set for Fri, 12th.</p>
+<div class="mt-2">
+<button class="text-xs font-bold text-primary hover:text-cyan-300 transition-colors flex items-center gap-1">
+                                View Details <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+</button>
+</div>
+<p class="text-slate-400 dark:text-gray-500 text-xs mt-1">2h ago</p>
+</div>
+</div>
+</div>
+<!-- Yesterday Section -->
+<div class="flex flex-col gap-3">
+<h3 class="text-slate-500 dark:text-gray-400 text-sm font-bold uppercase tracking-wider px-2">Yesterday</h3>
+<!-- Notification Card: Offer (Read) -->
+<div class="group relative flex items-start gap-4 p-4 rounded-[24px] bg-white dark:bg-[#18282b] border border-slate-100 dark:border-white/5 shadow-sm active:scale-[0.98] transition-all duration-200 opacity-80 hover:opacity-100">
+<!-- No unread dot -->
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-purple-100 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400">
+<span class="material-symbols-outlined" style="font-size: 24px;">percent</span>
+</div>
+<div class="flex flex-1 flex-col gap-1 pr-2">
+<p class="text-slate-900 dark:text-white text-base font-semibold leading-tight">Weekend Special!</p>
+<p class="text-slate-500 dark:text-gray-400 text-sm font-medium leading-normal">Get 20% off beard trims this weekend only.</p>
+<p class="text-slate-400 dark:text-gray-500 text-xs mt-1">1d ago</p>
+</div>
+</div>
+<!-- Notification Card: System (Read) -->
+<div class="group relative flex items-start gap-4 p-4 rounded-[24px] bg-white dark:bg-[#18282b] border border-slate-100 dark:border-white/5 shadow-sm active:scale-[0.98] transition-all duration-200 opacity-80 hover:opacity-100">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-gray-400">
+<span class="material-symbols-outlined" style="font-size: 24px;">security_update_good</span>
+</div>
+<div class="flex flex-1 flex-col gap-1 pr-2">
+<p class="text-slate-900 dark:text-white text-base font-semibold leading-tight">App Updated</p>
+<p class="text-slate-500 dark:text-gray-400 text-sm font-medium leading-normal">Quick Cuts version 2.4 is now installed.</p>
+<p class="text-slate-400 dark:text-gray-500 text-xs mt-1">1d ago</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Footer Navigation -->
+<div class="fixed bottom-6 inset-x-4 z-50 max-w-md mx-auto">
+<nav class="h-20 w-full rounded-full bg-white/80 dark:bg-[#18282b]/80 backdrop-blur-xl border border-white/20 dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] flex items-center justify-evenly px-2">
+<a class="flex flex-col items-center justify-center gap-1 w-16 h-full text-slate-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:-translate-y-0.5 transition-transform" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-16 h-full text-slate-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:-translate-y-0.5 transition-transform" style="font-variation-settings: 'FILL' 0;">explore</span>
+<span class="text-[10px] font-medium">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-16 h-full text-slate-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:-translate-y-0.5 transition-transform" style="font-variation-settings: 'FILL' 0;">calendar_month</span>
+<span class="text-[10px] font-medium">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-16 h-full text-slate-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:-translate-y-0.5 transition-transform" style="font-variation-settings: 'FILL' 0;">chat_bubble</span>
+<span class="text-[10px] font-medium">Messages</span>
+</a>
+<!-- Active Profile Item -->
+<a class="flex flex-col items-center justify-center gap-1 w-16 h-full text-primary relative" href="#">
+<!-- Active Indicator Background Glow -->
+<div class="absolute w-10 h-10 bg-primary/10 rounded-full blur-md"></div>
+<span class="material-symbols-outlined relative z-10" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-[10px] font-bold relative z-10">Profile</span>
+</a>
+</nav>
+</div>
+</div>
+</body></html>

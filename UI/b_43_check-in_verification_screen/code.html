@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Check-in Verification Screen</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#06d0f9",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f1f23",
+                        "surface-dark": "#1a2c32",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "2xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                    backgroundImage: {
+                        'gradient-primary': 'linear-gradient(135deg, #06d0f9 0%, #04a0bf 100%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .scan-line {
+            animation: scan 3s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { transform: translateY(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(250px); opacity: 0; }
+        }
+
+        .corner-border {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            border-color: #06d0f9;
+            border-style: solid;
+            border-width: 4px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display min-h-screen flex flex-col overflow-hidden relative selection:bg-primary selection:text-black">
+<!-- Header -->
+<header class="flex items-center justify-between p-6 pt-8 z-20">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-white/10 transition-colors text-white/80 hover:text-white">
+<span class="material-symbols-outlined text-[28px]">close</span>
+</button>
+<h2 class="text-lg font-bold tracking-wide">Verify Customer</h2>
+<div class="size-10"></div> <!-- Spacer for centering -->
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col px-6 pb-8 gap-6 z-10 overflow-y-auto">
+<!-- Customer Summary Card -->
+<div class="glass-panel rounded-2xl p-4 flex items-center gap-4 shadow-lg">
+<div class="relative">
+<div class="size-16 rounded-full bg-slate-700 overflow-hidden ring-2 ring-white/10">
+<img alt="Portrait of customer Aarav Kumar" class="w-full h-full object-cover" data-alt="Customer portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHstPjmva6NoFhyFhei1NzoRUWdSqAgYd4bwLZYxTps0TshRGljytsHurfjVH9lhw7sjJdDGWqn-in8g6qqjdGRuEUfWsSCoL_hh3gj-Rt3QCnanEee-EsyslCvsaqH6OpvemLi4lNll52TA3cNY30rhsuZYn7FLFzsR3hE-_DKxoM6eTVs2cQ9f3BFvWryvomRESBDvRBLVASs_9pYJHrd-PWqUJB2K2Ju35K96B2Ur_oE4bTlK9u5JwNeuhHj3gy8j_t3qzvNg"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-green-500 size-4 rounded-full border-[3px] border-[#18282c]"></div>
+</div>
+<div class="flex flex-col justify-center">
+<h3 class="text-xl font-bold leading-tight">Aarav Kumar</h3>
+<div class="flex items-center gap-2 mt-1 text-slate-400 text-sm font-medium">
+<span class="material-symbols-outlined text-[16px]">content_cut</span>
+<span>Haircut - Fades • 30 min</span>
+</div>
+</div>
+</div>
+<!-- Verification Method Tabs -->
+<div class="bg-surface-dark rounded-full p-1.5 flex relative">
+<!-- Active Tab Indicator Simulation (Currently on Left) -->
+<div class="absolute left-1.5 top-1.5 bottom-1.5 w-[calc(50%-6px)] bg-slate-700 rounded-full shadow-sm z-0"></div>
+<button class="flex-1 flex items-center justify-center gap-2 py-3 rounded-full relative z-10 transition-all text-primary font-semibold">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+                Scan QR Code
+            </button>
+<button class="flex-1 flex items-center justify-center gap-2 py-3 rounded-full relative z-10 transition-all text-slate-400 hover:text-white font-medium">
+<span class="material-symbols-outlined text-[20px]">pin</span>
+                Enter OTP
+            </button>
+</div>
+<!-- Scanner Viewfinder Area -->
+<div class="flex-1 relative w-full flex flex-col items-center justify-center min-h-[400px]">
+<!-- Camera Viewfinder Container -->
+<div class="relative w-full h-full rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl bg-black">
+<!-- Background Image simulating Camera Feed -->
+<div class="absolute inset-0 opacity-60">
+<div class="w-full h-full bg-cover bg-center scale-110" data-alt="Blurred background of a barber shop interior representing camera view" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFGuOmgnAAyCRuJdnUGqsm3y9b2247IdlwDAEVgC9sAsKuQthqUsacXyGzK6eLbnZ6BBoWDmzQ5sUrCqAURdYAiv-ZBHor6GgUSOEBWsUbCtaz0N6QSq51ml5c_q5-g5j90cj_NYWttsRBhgEcPA578hez37mRzkZRvejHpVQ9jEkXuwmjCrxZoaRjCt6iOnP3a5AC-WTXB-XcI1pW_Mxs-Hm4t0i71AmVnsJwpI7R4zxwT1n2KfFgcaPw-s3U7FuUf7DrUNrJdw');">
+</div>
+</div>
+<!-- Dark Overlay with Hole -->
+<div class="absolute inset-0 bg-background-dark/50 z-10"></div>
+<!-- Center Clear Area & Frame -->
+<div class="absolute inset-0 flex flex-col items-center justify-center z-20">
+<div class="relative size-64 rounded-3xl">
+<!-- Cyan Corners -->
+<div class="corner-border top-0 left-0 border-t-4 border-l-4 rounded-tl-xl shadow-[0_0_15px_rgba(6,208,249,0.5)]"></div>
+<div class="corner-border top-0 right-0 border-t-4 border-r-4 rounded-tr-xl shadow-[0_0_15px_rgba(6,208,249,0.5)]"></div>
+<div class="corner-border bottom-0 left-0 border-b-4 border-l-4 rounded-bl-xl shadow-[0_0_15px_rgba(6,208,249,0.5)]"></div>
+<div class="corner-border bottom-0 right-0 border-b-4 border-r-4 rounded-br-xl shadow-[0_0_15px_rgba(6,208,249,0.5)]"></div>
+<!-- Scanning Laser Line -->
+<div class="absolute top-0 left-4 right-4 h-0.5 bg-primary shadow-[0_0_20px_rgba(6,208,249,0.8)] opacity-0 scan-line rounded-full"></div>
+<!-- Inner clear visibility simulation (subtle highlight) -->
+<div class="absolute inset-0 bg-white/5 rounded-2xl backdrop-blur-[1px]"></div>
+</div>
+<p class="mt-8 text-white/90 text-center font-medium px-8 drop-shadow-md">
+                        Position the customer's QR code within the frame
+                    </p>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<div class="pt-2">
+<button class="w-full bg-gradient-primary h-14 rounded-full text-black font-bold text-lg shadow-[0_4px_20px_rgba(6,208,249,0.25)] hover:shadow-[0_6px_25px_rgba(6,208,249,0.4)] transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+<span>Verify &amp; Check-in</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</main>
+<!-- Background Decor (Glows) -->
+<div class="fixed top-20 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+<div class="fixed bottom-0 left-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+</body></html>

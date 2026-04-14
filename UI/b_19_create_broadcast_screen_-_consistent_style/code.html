@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quick Cuts - Create Broadcast</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0db9f2",
+                        "primary-dark": "#0a9acb",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#101e22",
+                        "surface-dark": "#1a2c33",
+                        "surface-dark-highlight": "#223f49",
+                        "border-dark": "#2a424d",
+                        "input-bg": "#2a3447",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "sans": ["Manrope", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem", 
+                        "lg": "0.5rem", 
+                        "xl": "0.75rem", 
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101e22; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a424d; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #365563; 
+        }
+        .glass-panel {
+            background: rgba(26, 44, 51, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased overflow-hidden h-screen flex flex-col">
+<header class="flex-none z-50 bg-[#101e23]/95 backdrop-blur-md border-b border-white/5 sticky top-0 w-full">
+<div class="flex items-center px-4 justify-between h-14 max-w-md mx-auto w-full">
+<button class="text-white/70 hover:text-white flex size-10 items-center justify-center rounded-full hover:bg-white/10 transition-colors -ml-2">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center">New Broadcast</h2>
+<button class="text-primary hover:text-primary-light flex size-10 items-center justify-center rounded-full hover:bg-primary/10 transition-colors -mr-2">
+<span class="material-symbols-outlined text-2xl">visibility</span>
+</button>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto overflow-x-hidden pb-32">
+<div class="max-w-md mx-auto w-full flex flex-col gap-5 p-5">
+<section class="flex flex-col gap-3">
+<h3 class="text-gray-400 text-xs font-bold uppercase tracking-wider px-1">Message Type</h3>
+<div class="flex gap-3 overflow-x-auto pb-2 scrollbar-hide -mx-4 px-5">
+<button class="flex-none group flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-dark border border-white/5 transition-all">
+<div class="size-5 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400">
+<span class="material-symbols-outlined text-sm">campaign</span>
+</div>
+<span class="text-sm font-medium text-gray-300">Announcement</span>
+</button>
+<button class="flex-none group flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#1e2936] border border-cyan-500/50 transition-all shadow-[0_0_15px_-5px_rgba(13,185,242,0.3)]">
+<div class="size-5 rounded-full bg-cyan-500 flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<span class="text-sm font-bold text-white">Promotion</span>
+</button>
+<button class="flex-none group flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-dark border border-white/5 transition-all">
+<div class="size-5 rounded-full bg-green-500/20 flex items-center justify-center text-green-400">
+<span class="material-symbols-outlined text-sm">schedule</span>
+</div>
+<span class="text-sm font-medium text-gray-300">Reminder</span>
+</button>
+<button class="flex-none group flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-dark border border-white/5 transition-all">
+<div class="size-5 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400">
+<span class="material-symbols-outlined text-sm">local_offer</span>
+</div>
+<span class="text-sm font-medium text-gray-300">Offer</span>
+</button>
+</div>
+</section>
+<section class="flex flex-col gap-4">
+<div class="glass-panel rounded-xl p-4 border border-[#2a424d]/50 bg-[#1a2c33]/40">
+<div class="flex justify-between items-center mb-3">
+<label class="text-white text-base font-bold">Broadcast Title</label>
+</div>
+<div class="relative">
+<input class="w-full bg-[#2a3447] border border-[#3a4557] rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all text-[15px]" placeholder="Enter title..." type="text" value="Weekend Flash Sale! ✂️"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500 font-medium">24/100</span>
+</div>
+</div>
+<div class="glass-panel rounded-xl p-4 border border-[#2a424d]/50 bg-[#1a2c33]/40">
+<div class="flex justify-between items-center mb-3">
+<label class="text-white text-base font-bold">Message Body</label>
+</div>
+<div class="relative mb-3">
+<textarea class="w-full bg-[#2a3447] border border-[#3a4557] rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all text-[15px] min-h-[120px] resize-none leading-relaxed" placeholder="Write your message here...">Get 20% off any haircut this weekend only! Show this message at the counter to redeem. Book your slot now before they're gone!</textarea>
+<span class="absolute right-3 bottom-3 text-xs text-gray-500 font-medium">142/500</span>
+</div>
+<div class="flex gap-2 overflow-x-auto">
+<button class="text-xs font-semibold text-cyan-400 bg-cyan-500/10 px-3 py-2 rounded-lg hover:bg-cyan-500/20 transition-colors whitespace-nowrap">+ Add Name</button>
+<button class="text-xs font-semibold text-cyan-400 bg-cyan-500/10 px-3 py-2 rounded-lg hover:bg-cyan-500/20 transition-colors whitespace-nowrap">+ Add Shop Link</button>
+</div>
+</div>
+</section>
+<section class="glass-panel rounded-xl p-5 border border-[#2a424d]/50 bg-[#1a2c33]/40 flex flex-col gap-4">
+<h3 class="text-white text-base font-bold">Target Audience</h3>
+<label class="flex items-start gap-3 p-0 cursor-pointer group">
+<div class="relative flex items-center mt-1">
+<input class="peer h-5 w-5 cursor-pointer appearance-none rounded-md border-2 border-gray-600 bg-transparent checked:border-cyan-500 checked:bg-cyan-500 transition-all" type="checkbox"/>
+<span class="material-symbols-outlined absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[14px] text-[#101e23] opacity-0 peer-checked:opacity-100 pointer-events-none font-bold">check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-white font-medium text-[15px] group-hover:text-gray-200 transition-colors">All Customers</span>
+<span class="text-gray-400 text-xs mt-0.5">Send to everyone who has visited</span>
+</div>
+</label>
+<div class="flex items-center gap-3 py-1">
+<div class="h-px bg-white/10 flex-1"></div>
+<span class="text-[11px] text-gray-500 uppercase font-bold tracking-widest">OR SELECT GROUPS</span>
+<div class="h-px bg-white/10 flex-1"></div>
+</div>
+<div class="space-y-4">
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center">
+<input checked="" class="peer h-5 w-5 cursor-pointer appearance-none rounded-md border-2 border-gray-600 bg-transparent checked:border-cyan-500 checked:bg-cyan-500 transition-all" type="checkbox"/>
+<span class="material-symbols-outlined absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[14px] text-[#101e23] opacity-0 peer-checked:opacity-100 pointer-events-none font-bold">check</span>
+</div>
+<span class="text-gray-200 text-[15px] group-hover:text-white transition-colors">Recent Visitors (Last 30 days)</span>
+</label>
+</div>
+</section>
+</div>
+</main>
+<footer class="fixed bottom-0 left-0 right-0 z-40 px-5 pb-8 pt-4 bg-[#101e22] border-t border-white/5 flex items-end justify-center">
+<div class="max-w-md w-full flex gap-3">
+<button class="flex-1 h-[52px] rounded-xl border border-gray-600/50 bg-transparent hover:bg-white/5 text-gray-300 font-bold text-[15px] transition-all flex items-center justify-center">
+                Save Draft
+            </button>
+<button class="flex-1 h-[52px] rounded-xl bg-gradient-to-r from-[#0db9f2] to-[#0a9acb] text-white font-bold text-[15px] shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2 group">
+<span>Send Now</span>
+<span class="material-symbols-outlined text-[18px] -rotate-45 mb-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">send</span>
+</button>
+</div>
+</footer>
+
+</body></html>

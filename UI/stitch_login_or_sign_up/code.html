@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QuickCuts Login - Variant 3</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    primary: "#3cbcb0", 
+                    "primary-dark": "#2d8f85",
+                    "background-light": "#ffffff",
+                    "background-dark": "#121212",
+                    "surface-light": "#f3f4f6",
+                    "surface-dark": "#1E1E1E",
+                },
+                fontFamily: {
+                    sans: ["Poppins", "sans-serif"],
+                },
+                animation: {
+                    'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    'zoom-slow': 'zoomSlow 20s ease-in-out infinite alternate',
+                },
+                keyframes: {
+                    fadeInUp: {
+                        '0%': { opacity: '0', transform: 'translateY(20px)' },
+                        '100%': { opacity: '1', transform: 'translateY(0)' },
+                    },
+                    zoomSlow: {
+                        '0%': { transform: 'scale(1)' },
+                        '100%': { transform: 'scale(1.1)' },
+                    }
+                },
+                boxShadow: {
+                    'glow': '0 0 20px rgba(60, 188, 176, 0.3)',
+                    'card': '0 10px 40px -10px rgba(0,0,0,0.1)',
+                }
+            },
+        },
+    };
+</script>
+<style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }input:-webkit-autofill,
+    input:-webkit-autofill:hover, 
+    input:-webkit-autofill:focus, 
+    input:-webkit-autofill:active{
+        -webkit-box-shadow: 0 0 0 30px rgba(255,255,255,0) inset !important;
+        transition: background-color 5000s ease-in-out 0s;
+    }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-gray-100 dark:bg-black flex items-center justify-center min-h-screen font-sans p-0 sm:p-4 transition-colors duration-500">
+<div class="w-full max-w-md bg-white dark:bg-background-dark sm:rounded-[2.5rem] shadow-2xl overflow-hidden relative flex flex-col min-h-[100dvh] sm:h-[850px] border border-gray-100 dark:border-gray-800 transition-colors duration-500">
+<button class="absolute top-6 right-6 z-30 p-2.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white shadow-lg hover:bg-white/20 transition-all active:scale-95 group" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined text-[20px] group-hover:rotate-12 transition-transform">light_mode</span>
+</button>
+<div class="relative w-full h-[340px] overflow-hidden group">
+<div class="absolute inset-0 bg-black/20 z-10"></div>
+<img alt="Modern barbershop interior" class="w-full h-full object-cover animate-zoom-slow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAahheplRA46VNvc-ZkQ0TzhDxOhZnCw1NGT6aDOzbd66H2QmXrB0jGpn1vP60XKy1uHLM54LHpzBW0BHSDVjR1aU1VmxFCJv26CrnHy6BLDmrxZKMuYcqtgFLn4zC_YKzWytrBO4ESKAdnfTQHWzMiugED3m4T-qbyGkWbESZucPYucvT7Um5mw5p2gbqfv14jmDCVIJHPysR0si0SNAbjK_ogAR3AEIjpdhESd951gATDgBboDJ7CYNq9EwbhffODzudwv21nsUga"/>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/10 to-white dark:to-background-dark z-20"></div>
+</div>
+<div class="flex-1 px-8 pb-8 -mt-16 relative z-30 flex flex-col">
+<div class="text-center mb-8 animate-fade-in-up" style="animation-delay: 100ms;">
+<p class="text-gray-500 dark:text-gray-400 text-xs font-bold tracking-widest uppercase mb-2">Welcome Back</p>
+<h1 class="text-3xl font-bold text-gray-900 dark:text-white tracking-tight leading-tight">
+                Log in or <span class="text-primary">Sign up</span>
+</h1>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-1.5 rounded-2xl flex mb-8 relative border border-gray-100 dark:border-gray-800 animate-fade-in-up shadow-inner" style="animation-delay: 200ms;">
+<button class="flex-1 flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-white dark:bg-gray-800 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.1)] dark:shadow-[0_4px_20px_-2px_rgba(0,0,0,0.3)] transition-all relative z-10 text-primary dark:text-primary ring-1 ring-gray-100 dark:ring-gray-700">
+<span class="material-symbols-outlined text-[22px] filled">person</span>
+<span class="font-bold text-sm tracking-wide">Customer</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-all relative z-10 group">
+<span class="material-symbols-outlined text-[22px] rotate-90 group-hover:rotate-0 transition-transform duration-300">content_cut</span>
+<span class="font-medium text-sm tracking-wide">Barber</span>
+</button>
+</div>
+<div class="flex gap-4 mb-8 animate-fade-in-up" style="animation-delay: 300ms;">
+<div class="w-[4.5rem] bg-surface-light dark:bg-surface-dark border border-transparent dark:border-gray-800 rounded-2xl flex items-center justify-center transition-all hover:bg-gray-200 dark:hover:bg-gray-800 cursor-pointer shadow-sm group">
+<span class="text-gray-900 dark:text-white font-semibold text-lg group-hover:scale-110 transition-transform">+91</span>
+</div>
+<div class="flex-1 bg-surface-light dark:bg-surface-dark border border-transparent dark:border-gray-800 rounded-2xl flex items-center px-5 transition-all focus-within:ring-2 focus-within:ring-primary/50 focus-within:bg-white dark:focus-within:bg-gray-800 shadow-sm group">
+<input class="w-full bg-transparent border-none p-0 py-4 text-gray-900 dark:text-white placeholder-gray-400 focus:ring-0 text-lg font-medium tracking-wide group-focus-within:placeholder-gray-300" placeholder="Mobile Number" type="tel" value="7322072676"/>
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500 group-focus-within:text-primary transition-colors">smartphone</span>
+</div>
+</div>
+<div class="space-y-4 animate-fade-in-up" style="animation-delay: 400ms;">
+<button class="w-full bg-gradient-to-r from-primary to-[#2d968b] text-white font-bold py-4 rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 group relative overflow-hidden">
+<div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+<span class="relative z-10">Request OTP</span>
+<span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1 relative z-10">arrow_forward_ios</span>
+</button>
+<div class="relative flex items-center justify-center py-2">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-gray-200 dark:border-gray-800"></div>
+</div>
+<div class="relative bg-white dark:bg-background-dark px-4">
+<span class="text-xs text-gray-400 font-medium uppercase tracking-wider">Or continue with</span>
+</div>
+</div>
+<button class="w-full bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-white font-semibold py-4 rounded-2xl hover:bg-white dark:hover:bg-gray-800 hover:shadow-md transition-all duration-300 flex items-center justify-center gap-3 active:scale-[0.98] group relative overflow-hidden">
+<div class="absolute inset-0 bg-green-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<i class="fab fa-whatsapp text-2xl text-[#25D366] group-hover:scale-110 transition-transform duration-300 drop-shadow-sm"></i>
+<span class="relative z-10">Login via WhatsApp</span>
+</button>
+</div>
+<div class="flex-grow"></div>
+<div class="mt-8 text-center animate-fade-in-up" style="animation-delay: 500ms;">
+<p class="text-xs text-gray-400 dark:text-gray-500 leading-relaxed">
+                By continuing, you agree to our 
+                <a class="text-primary hover:text-primary-dark hover:underline transition-colors font-medium cursor-pointer">Terms of Service</a> 
+                &amp; 
+                <a class="text-primary hover:text-primary-dark hover:underline transition-colors font-medium cursor-pointer">Privacy Policy</a>.
+            </p>
+</div>
+<div class="w-full flex justify-center mt-6 pb-2">
+<div class="w-32 h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full"></div>
+</div>
+</div>
+</div>
+
+</body></html>

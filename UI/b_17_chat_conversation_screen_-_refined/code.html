@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quick Cuts - Chat</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13b6ec",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101d22",
+                        "surface-dark": "#1e2638",
+                        "input-dark": "#2a3447",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem", 
+                        "lg": "0.5rem", 
+                        "xl": "0.75rem", 
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    backgroundImage: {
+                        'gradient-sent': 'linear-gradient(135deg, rgba(19, 182, 236, 0.8) 0%, rgba(16, 150, 200, 0.9) 100%)',
+                        'glass-header': 'linear-gradient(180deg, rgba(16, 29, 34, 0.95) 0%, rgba(16, 29, 34, 0.8) 100%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for chat area */
+        .chat-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        
+        /* Glassmorphism utilities */
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .glass-bubble-received {
+            background: rgba(30, 38, 56, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .glass-bubble-sent {
+            /* Tailwind gradient handles the color, this adds the glass feel */
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 2px 4px rgba(19, 182, 236, 0.15);
+        }
+
+        /* Typing animation */
+        .typing-dot {
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display overflow-hidden h-screen flex flex-col">
+<!-- Top App Bar / Header -->
+<header class="fixed top-0 w-full z-50 bg-glass-header backdrop-blur-md border-b border-white/5 pt-safe-top">
+<div class="px-4 py-3 flex items-center justify-between h-16 max-w-md mx-auto w-full md:max-w-full">
+<!-- Back Button -->
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-white/5 transition-colors text-white/80 active:scale-95">
+<span class="material-symbols-outlined text-[28px]">arrow_back</span>
+</button>
+<!-- Title & Status -->
+<div class="flex-1 flex flex-col items-center justify-center mx-2">
+<h1 class="text-white text-[17px] font-bold tracking-tight leading-tight">James St. Patrick</h1>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_4px_rgba(34,197,94,0.6)]"></span>
+<span class="text-xs text-white/50 font-medium">Online</span>
+</div>
+</div>
+<!-- Profile Info Button -->
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-white/5 transition-colors text-white/80 active:scale-95">
+<div class="size-8 rounded-full overflow-hidden border border-white/10 relative">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Portrait of James St. Patrick" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCn4NwOKz9pwGgwTXdq-VRCqFIErPIfMQ-DeRZ_h9Wwl75B5uWBV6NST1s9U0Zy2OYAyssP5t9j_gjDn_RkJMPPUmAXuEGnXx86oczAPJDPcDA3G7BXoaJqKz40GNBMzhFaraPChahA4iW3uTYwktWxpQJboKpifdm1SLGN6bJl9foEWQZJFpKytuui2hp10obwv6Xw9dJLzrkXEvfXA192L1Y9EzR0xzAWhZyaWDmcc-hzy0ZFHXbBG7DzE3waph6yPhwkpsVAxA');"></div>
+</div>
+</button>
+</div>
+</header>
+<!-- Main Chat Area -->
+<main class="flex-1 overflow-y-auto chat-scroll w-full max-w-md mx-auto md:max-w-full pt-20 pb-24 px-4 flex flex-col gap-5">
+<!-- Date Separator -->
+<div class="flex justify-center py-2">
+<span class="text-[11px] font-semibold text-white/30 uppercase tracking-widest bg-white/5 px-3 py-1 rounded-full backdrop-blur-sm">Today</span>
+</div>
+<!-- Received Message (Customer) -->
+<div class="flex items-end gap-3 group">
+<div class="size-8 rounded-full bg-cover bg-center shrink-0 border border-white/10 shadow-sm" data-alt="Portrait of James St. Patrick" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4T_PwyXXG_LViyxKxIayi9h_kf8pxywA_wYePeV0CMzvXq8B6jJZXgsC5Xw2zJ9vHJdRGqNjnkhCYM7vpNnbpl61Ci1thB6Kpty9q6fM151EO85OiISEZafRaPMh7krF1ew9m2CU5E9z82Kiwbtgn0erMo5-il9U0nq6oYOb1BY0n8KdOzIKi3JOA2ihbVky-mu6FLYfP2MOJ30q1tb4P3iE8PMCrReilmNr0Q7Ai063bURPF2pFDRf1fp-8opFhtjMmMyl3-aA');"></div>
+<div class="flex flex-col gap-1 items-start max-w-[75%]">
+<div class="glass-bubble-received p-3.5 rounded-2xl rounded-bl-sm text-[15px] text-gray-100 font-normal leading-relaxed shadow-lg">
+                    Hey, do you have any openings for a fade this Friday?
+                </div>
+<span class="text-[10px] text-white/40 ml-1">3:45 PM</span>
+</div>
+</div>
+<!-- Sent Message (Barber) -->
+<div class="flex items-end gap-3 justify-end group">
+<div class="flex flex-col gap-1 items-end max-w-[75%]">
+<div class="bg-gradient-sent glass-bubble-sent p-3.5 rounded-2xl rounded-br-sm text-[15px] text-white font-medium leading-relaxed shadow-lg">
+                    Hi James! Let me check the schedule really quick.
+                </div>
+<span class="text-[10px] text-white/40 mr-1 flex items-center gap-1">
+                    3:46 PM
+                    <span class="material-symbols-outlined text-[12px] text-primary">done_all</span>
+</span>
+</div>
+</div>
+<!-- Sent Message (Barber) -->
+<div class="flex items-end gap-3 justify-end group">
+<div class="flex flex-col gap-1 items-end max-w-[75%]">
+<div class="bg-gradient-sent glass-bubble-sent p-3.5 rounded-2xl rounded-br-sm text-[15px] text-white font-medium leading-relaxed shadow-lg">
+                    I have a slot open at 4:30 PM. Does that work for you?
+                </div>
+<span class="text-[10px] text-white/40 mr-1 flex items-center gap-1">
+                    3:46 PM
+                    <span class="material-symbols-outlined text-[12px] text-primary">done_all</span>
+</span>
+</div>
+</div>
+<!-- Received Message (Customer) -->
+<div class="flex items-end gap-3 group">
+<div class="size-8 rounded-full bg-cover bg-center shrink-0 border border-white/10 shadow-sm" data-alt="Portrait of James St. Patrick" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDgeqiSMNI2BdYjtnjzkye_ogcUL-1qEEbeWY-8BTRosXsaeeEcJnLko4gaT7PeCZUKki5kkgza6WixzEHrsXfFYXUms0toqH-dbxR5Knvxc1fyaHLowwE3cpb1wyWtTI7by3BzgLoLxrn0vG5jeGXP9HzA5J5BE94JAc78pCeP8een6_up8bpqf7IfmOJhZjVF6T1BERDcY8ytB0NdpwGL23MzVoyUQz-uCPXDhEAllNc1IRBmXj9XzcuxjSG_Wq1iicDyStVfgQ');"></div>
+<div class="flex flex-col gap-1 items-start max-w-[75%]">
+<div class="glass-bubble-received p-3.5 rounded-2xl rounded-bl-sm text-[15px] text-gray-100 font-normal leading-relaxed shadow-lg">
+                    Perfect, lock it in. See you then!
+                </div>
+<span class="text-[10px] text-white/40 ml-1">3:48 PM</span>
+</div>
+</div>
+<!-- Typing Indicator -->
+<div class="flex items-end gap-3 mt-1 opacity-90">
+<div class="size-8 rounded-full bg-cover bg-center shrink-0 border border-white/10 shadow-sm" data-alt="Portrait of James St. Patrick" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAACWseU4BqI4wGgTg_CwZdmFI02PLXggwhpbfk8_CIBzqMoNHVm54xt_gfVj5Feu9Ox_YqLq2ubkxf3wRazf4CNeufbmIqMHsBu4yoyxIccIy0aOZpF3xVoUBxStH0fUzO1YR8ak9r-NR-xQR9pHkzBeV6vIX-HDWx5UEPML6ZEHLsdMOhJNj4GWc8a4g6HQSdAUShZBN0DEQFfUyA2pH33BUetbz9V-tfdov9PCWoeOkr84FoeO5ZCFPI-5pcf8n-LQDEcmqaFQ');"></div>
+<div class="glass-bubble-received px-4 py-3 rounded-2xl rounded-bl-sm shadow-md flex items-center gap-1">
+<div class="w-1.5 h-1.5 bg-white/60 rounded-full typing-dot"></div>
+<div class="w-1.5 h-1.5 bg-white/60 rounded-full typing-dot"></div>
+<div class="w-1.5 h-1.5 bg-white/60 rounded-full typing-dot"></div>
+</div>
+</div>
+<!-- Space for bottom input -->
+<div class="h-4"></div>
+</main>
+<!-- Message Input Area -->
+<footer class="fixed bottom-0 w-full z-50 bg-[#161d22]/95 backdrop-blur-xl border-t border-white/5 pb-safe-bottom">
+<div class="max-w-md mx-auto md:max-w-full px-4 py-3 flex items-end gap-3">
+<!-- Attach Button -->
+<button class="flex items-center justify-center size-10 rounded-full bg-white/5 text-white/60 hover:text-white hover:bg-white/10 transition-colors shrink-0 mb-0.5">
+<span class="material-symbols-outlined text-[22px] rotate-45">attach_file</span>
+</button>
+<!-- Input Field -->
+<div class="flex-1 relative bg-input-dark rounded-[20px] shadow-inner border border-white/5 focus-within:border-primary/50 transition-colors group">
+<textarea class="w-full bg-transparent text-white text-[15px] placeholder-white/30 border-none focus:ring-0 resize-none py-3 px-4 max-h-32 overflow-y-auto" placeholder="Type a message..." rows="1" style="min-height: 46px;"></textarea>
+<!-- Emoji trigger (optional visual hint) -->
+<button class="absolute right-3 bottom-2.5 text-white/30 hover:text-white/60 transition-colors">
+<span class="material-symbols-outlined text-[20px]">sentiment_satisfied</span>
+</button>
+</div>
+<!-- Send Button -->
+<button class="flex items-center justify-center size-11 rounded-full bg-gradient-to-r from-primary to-[#0e8eb8] text-white shadow-[0_0_15px_rgba(19,182,236,0.3)] hover:shadow-[0_0_20px_rgba(19,182,236,0.5)] active:scale-95 transition-all shrink-0 mb-[1px]">
+<span class="material-symbols-outlined text-[20px] ml-0.5">send</span>
+</button>
+</div>
+<!-- Safe area spacing for mobile home bar -->
+<div class="h-1 bg-transparent w-full"></div>
+</footer>
+</body></html>

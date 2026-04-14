@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quick Cuts - Add Walk-in</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#06d0f9",
+                        "primary-dark": "#05a8cc",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f1f23",
+                        "surface-dark": "#1a2629",
+                        "input-dark": "#2a3447",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "2xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "glow": "0 0 20px -5px rgba(6, 208, 249, 0.5)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(26, 38, 41, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .service-checkbox:checked + div {
+            background-color: rgba(6, 208, 249, 0.15);
+            border-color: #06d0f9;
+            color: #ffffff;
+        }
+        
+        .barber-radio:checked + div {
+            border-color: #06d0f9;
+            box-shadow: 0 0 0 4px rgba(6, 208, 249, 0.2);
+        }
+
+        .barber-radio:checked + div .check-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-black/50 font-display antialiased text-white overflow-hidden">
+<!-- Modal Container -->
+<div class="fixed inset-x-0 bottom-0 h-[92vh] w-full rounded-t-[32px] bg-background-dark flex flex-col overflow-hidden shadow-2xl ring-1 ring-white/10 transition-transform duration-300 ease-out transform translate-y-0">
+<!-- Bottom Sheet Handle -->
+<div class="flex flex-col items-center pt-3 pb-2 bg-background-dark/95 backdrop-blur-sm z-20 shrink-0">
+<div class="h-1.5 w-12 rounded-full bg-[#3a5055]"></div>
+</div>
+<!-- Top App Bar -->
+<div class="flex items-center justify-between px-6 pb-4 pt-2 bg-background-dark/95 backdrop-blur-sm z-20 shrink-0 border-b border-white/5">
+<button class="flex size-10 items-center justify-center rounded-full bg-white/5 hover:bg-white/10 active:scale-95 transition-all text-white/70 hover:text-white">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+<h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-10">Add Walk-in</h2>
+<div class="w-10"></div> <!-- Spacer for optical centering -->
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto overflow-x-hidden p-6 space-y-6 hide-scrollbar pb-32">
+<!-- Section 1: Customer Details -->
+<div class="glass-panel rounded-2xl p-5 space-y-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[20px]">person</span>
+<h3 class="text-[#9bb6bb] text-xs font-bold tracking-wider uppercase">Customer Details</h3>
+</div>
+<div class="space-y-4">
+<label class="block relative group">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#9bb6bb] material-symbols-outlined pointer-events-none group-focus-within:text-primary transition-colors">badge</span>
+<input class="w-full bg-[#2a3447] text-white placeholder-[#6b7d82] rounded-xl px-12 py-4 border-none focus:ring-2 focus:ring-primary/50 outline-none transition-all h-14 font-medium" placeholder="New Customer Name" type="text" value="Walk-in #42"/>
+</label>
+<label class="block relative group">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#9bb6bb] material-symbols-outlined pointer-events-none group-focus-within:text-primary transition-colors">call</span>
+<input class="w-full bg-[#2a3447] text-white placeholder-[#6b7d82] rounded-xl px-12 py-4 border-none focus:ring-2 focus:ring-primary/50 outline-none transition-all h-14 font-medium" placeholder="Phone Number (Optional)" type="tel"/>
+</label>
+<p class="text-xs text-[#6b7d82] pl-1 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">info</span>
+                        Optional: Add number to send queue updates via SMS.
+                    </p>
+</div>
+</div>
+<!-- Section 2: Service Selection -->
+<div class="glass-panel rounded-2xl p-5 space-y-4">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">content_cut</span>
+<h3 class="text-[#9bb6bb] text-xs font-bold tracking-wider uppercase">Select Services</h3>
+</div>
+<button class="text-primary text-xs font-bold hover:text-white transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">add</span> ADD CUSTOM
+                    </button>
+</div>
+<div class="flex flex-wrap gap-3">
+<!-- Service Item: Haircut (Selected) -->
+<label class="cursor-pointer group flex-grow md:flex-grow-0">
+<input checked="" class="service-checkbox hidden" type="checkbox"/>
+<div class="h-12 px-5 rounded-full border border-white/10 bg-white/5 flex items-center justify-between gap-3 transition-all duration-200 group-hover:bg-white/10 select-none">
+<span class="text-sm font-medium">Haircut (Male)</span>
+<span class="text-xs font-bold opacity-80">₹300</span>
+</div>
+</label>
+<!-- Service Item: Beard Trim -->
+<label class="cursor-pointer group flex-grow md:flex-grow-0">
+<input class="service-checkbox hidden" type="checkbox"/>
+<div class="h-12 px-5 rounded-full border border-white/10 bg-white/5 flex items-center justify-between gap-3 transition-all duration-200 group-hover:bg-white/10 select-none text-[#9bb6bb]">
+<span class="text-sm font-medium">Beard Trim</span>
+<span class="text-xs font-bold opacity-60">₹150</span>
+</div>
+</label>
+<!-- Service Item: Shave -->
+<label class="cursor-pointer group flex-grow md:flex-grow-0">
+<input class="service-checkbox hidden" type="checkbox"/>
+<div class="h-12 px-5 rounded-full border border-white/10 bg-white/5 flex items-center justify-between gap-3 transition-all duration-200 group-hover:bg-white/10 select-none text-[#9bb6bb]">
+<span class="text-sm font-medium">Shave</span>
+<span class="text-xs font-bold opacity-60">₹200</span>
+</div>
+</label>
+<!-- Service Item: Head Massage -->
+<label class="cursor-pointer group flex-grow md:flex-grow-0">
+<input class="service-checkbox hidden" type="checkbox"/>
+<div class="h-12 px-5 rounded-full border border-white/10 bg-white/5 flex items-center justify-between gap-3 transition-all duration-200 group-hover:bg-white/10 select-none text-[#9bb6bb]">
+<span class="text-sm font-medium">Head Massage</span>
+<span class="text-xs font-bold opacity-60">₹250</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Section 3: Assign Barber -->
+<div class="glass-panel rounded-2xl p-5 space-y-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[20px]">cut</span>
+<h3 class="text-[#9bb6bb] text-xs font-bold tracking-wider uppercase">Assign Barber</h3>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-2 hide-scrollbar -mx-2 px-2 snap-x">
+<!-- Option: Any Available -->
+<label class="cursor-pointer flex flex-col items-center gap-2 min-w-[72px] snap-start">
+<input checked="" class="barber-radio hidden" name="barber" type="radio"/>
+<div class="size-16 rounded-full bg-primary/20 flex items-center justify-center border-2 border-transparent transition-all relative overflow-hidden group">
+<span class="material-symbols-outlined text-primary text-3xl">groups</span>
+<div class="check-icon absolute inset-0 bg-primary/30 flex items-center justify-center opacity-0 transition-opacity duration-200">
+<span class="material-symbols-outlined text-white text-2xl font-bold">check</span>
+</div>
+</div>
+<span class="text-xs font-medium text-white">Any</span>
+</label>
+<!-- Option: Rahul -->
+<label class="cursor-pointer flex flex-col items-center gap-2 min-w-[72px] snap-start">
+<input class="barber-radio hidden" name="barber" type="radio"/>
+<div class="size-16 rounded-full bg-[#2a3447] flex items-center justify-center border-2 border-transparent transition-all relative">
+<img alt="Portrait of barber Rahul smiling" class="w-full h-full rounded-full object-cover opacity-80 hover:opacity-100 transition-opacity" data-alt="Barber Rahul avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2u_c4SDHEbjtb_mL-BCnUIzsdTojLETPHwN31izl7k3R7oP0Nbg-PJ6jqok4i_9Bh4B5dW9IckA4rXnKHDW62VOt3Y2gVYgPNeT-kN93X2OUix8WGVZKCZm0Ek3i3IovAxYP6zcPQlKqxwUbMbpsV6C5IvSQgqLjgjIUc8f473pR6z6KZMdLvQApHNOFaTSMBgO0qlEKtu2uugrQYCuijco8DF2B8aY1F1Z_9Ul3v2FFKotu-2diLwkko5QIP7mhGrsRl1yZR-Q"/>
+<div class="check-icon absolute inset-0 bg-primary/30 rounded-full flex items-center justify-center opacity-0 transition-opacity duration-200 z-10 scale-0 transition-transform">
+<span class="material-symbols-outlined text-white text-2xl font-bold">check</span>
+</div>
+</div>
+<span class="text-xs font-medium text-[#9bb6bb]">Rahul</span>
+</label>
+<!-- Option: Sarah -->
+<label class="cursor-pointer flex flex-col items-center gap-2 min-w-[72px] snap-start">
+<input class="barber-radio hidden" name="barber" type="radio"/>
+<div class="size-16 rounded-full bg-[#2a3447] flex items-center justify-center border-2 border-transparent transition-all relative">
+<img alt="Portrait of barber Sarah" class="w-full h-full rounded-full object-cover opacity-80 hover:opacity-100 transition-opacity" data-alt="Barber Sarah avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAet8-7VwKWI66kR0usxXM_-9_dPjsD5yKSnZmO9yyWusoT8cf4n-EWS2E4NJ-U5z-96E4UQ8r6CE0k6mnBhLbfKWeWJ05WwB0i2m0pEBPzUG1H8pJqUxpD4T9LlSRGmOJnQ-SjBnSaYuenbb4HL92YaT7PiQZwvdQA9vRGlrxRlRie1ZHpdWqOhHqpeSQ4LLtDwo29JBnS58ZPFX4LYQzNBFZ9ScL9G7XTyaV-aPdX_e-Hb2OQfxWuvr9fWe5XecHqqkXz2SR5Fg"/>
+<div class="check-icon absolute inset-0 bg-primary/30 rounded-full flex items-center justify-center opacity-0 transition-opacity duration-200 z-10 scale-0 transition-transform">
+<span class="material-symbols-outlined text-white text-2xl font-bold">check</span>
+</div>
+</div>
+<span class="text-xs font-medium text-[#9bb6bb]">Sarah</span>
+</label>
+<!-- Option: Mike -->
+<label class="cursor-pointer flex flex-col items-center gap-2 min-w-[72px] snap-start">
+<input class="barber-radio hidden" name="barber" type="radio"/>
+<div class="size-16 rounded-full bg-[#2a3447] flex items-center justify-center border-2 border-transparent transition-all relative">
+<img alt="Portrait of barber Mike" class="w-full h-full rounded-full object-cover opacity-80 hover:opacity-100 transition-opacity" data-alt="Barber Mike avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPnOpElD5NBbFbrpnQli0IB0a354_2w6hyz5blnR5KgarrnPMEE6v3EWayZ7TTD_gRTt91fX5Dwin9W5NY3qxXfjQaZtjtWpnB76ddPfCD-lac9nuylxQt-UdUR_SIYtR6NnX-nl0TVK0i7sHvEvCMYh-KE0ecl6UZ20fH86nWCNLRA1NBsowSagEAdqyqXI8JuU3DUTFhDyl42u_mMORwxK8y_vtIDMAqXYoDU5y9CE1RcuAp2U7K9KjjhbG4EOT8ftE9uf15Ag"/>
+<div class="check-icon absolute inset-0 bg-primary/30 rounded-full flex items-center justify-center opacity-0 transition-opacity duration-200 z-10 scale-0 transition-transform">
+<span class="material-symbols-outlined text-white text-2xl font-bold">check</span>
+</div>
+</div>
+<span class="text-xs font-medium text-[#9bb6bb]">Mike</span>
+</label>
+<!-- Option: Alex -->
+<label class="cursor-pointer flex flex-col items-center gap-2 min-w-[72px] snap-start">
+<input class="barber-radio hidden" name="barber" type="radio"/>
+<div class="size-16 rounded-full bg-[#2a3447] flex items-center justify-center border-2 border-transparent transition-all relative">
+<img alt="Portrait of barber Alex" class="w-full h-full rounded-full object-cover opacity-80 hover:opacity-100 transition-opacity" data-alt="Barber Alex avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmqqLgj1JsLZ__KU1B4u__iqyk8NhF7lIzkqbKImUrt0BtUra8a9WTClXPCBVPhHOku2Z_8-1QbQpvH_qa8XAOIVRTDIPXotemkU6lAwtjqtWCtdAvmDKhaNpefi-x3VAkl66lDizpLyL6L24UrRCVwLixRqJOi-yXLC7KRYXr5nV_Qc4f9DeM-t5nHabCrz1g38mGkPjywc_cjLLJ9EOBrvK7pxz8wuSiuzMXuHWetOdfanwhJZ7AjvQ0X19v9Ape2fOi7hfJtw"/>
+<div class="check-icon absolute inset-0 bg-primary/30 rounded-full flex items-center justify-center opacity-0 transition-opacity duration-200 z-10 scale-0 transition-transform">
+<span class="material-symbols-outlined text-white text-2xl font-bold">check</span>
+</div>
+</div>
+<span class="text-xs font-medium text-[#9bb6bb]">Alex</span>
+</label>
+</div>
+</div>
+<!-- Section 4: Notes -->
+<div class="glass-panel rounded-2xl p-5 space-y-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[20px]">edit_note</span>
+<h3 class="text-[#9bb6bb] text-xs font-bold tracking-wider uppercase">Notes</h3>
+</div>
+<textarea class="w-full bg-[#2a3447] text-white placeholder-[#6b7d82] rounded-xl px-5 py-4 border-none focus:ring-2 focus:ring-primary/50 outline-none transition-all min-h-[100px] font-medium resize-none" placeholder="Add special notes, preferences, or requests..."></textarea>
+</div>
+</div>
+<!-- Sticky Footer Actions -->
+<div class="absolute bottom-0 inset-x-0 bg-background-dark/95 backdrop-blur-md border-t border-white/5 p-6 pb-8 z-30 flex gap-4">
+<button class="h-14 px-8 rounded-full border border-white/10 text-white font-semibold text-base hover:bg-white/5 active:scale-95 transition-all flex items-center justify-center min-w-[120px]">
+                Cancel
+            </button>
+<button class="h-14 flex-1 rounded-full bg-gradient-to-r from-primary to-primary-dark text-background-dark font-bold text-base shadow-glow hover:shadow-[0_0_30px_-5px_rgba(6,208,249,0.6)] active:scale-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">queue</span>
+                Add to Queue
+            </button>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,15 @@
+node_modules
+dist
+.env
+.env.local
+*.log
+.git
+.gitignore
+apps/mobile
+UI
+uploads
+test-*.mjs
+check-*.mjs
+*.ps1
+README.md
+UPDATES.md

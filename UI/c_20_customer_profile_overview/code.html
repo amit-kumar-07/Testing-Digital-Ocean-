@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Profile Overview</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13c8ec",
+              "background-light": "#f6f8f8",
+              "background-dark": "#101f22",
+              "surface-dark": "#18282b",
+            },
+            fontFamily: {
+              "display": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "1rem", 
+              "lg": "1.5rem", 
+              "xl": "2rem", 
+              "2xl": "2.5rem",
+              "full": "9999px"
+            },
+            boxShadow: {
+                "glow": "0 0 20px rgba(19, 200, 236, 0.3)",
+                "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.3)",
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom scrollbar hiding for cleaner mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .glass-panel {
+            background: rgba(30, 41, 44, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen text-slate-900 dark:text-white pb-28 selection:bg-primary selection:text-black">
+<div class="max-w-md mx-auto min-h-screen relative overflow-hidden">
+<!-- Header Section -->
+<header class="relative flex flex-col items-center pt-12 pb-8 px-6">
+<div class="relative group cursor-pointer mb-5">
+<!-- Avatar with Glow -->
+<div class="relative w-[120px] h-[120px] rounded-full p-[3px] border-2 border-primary shadow-glow overflow-hidden">
+<img alt="Profile portrait of Alex Johnson looking confident" class="w-full h-full object-cover rounded-full" data-alt="Profile portrait of Alex Johnson looking confident" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCi-ux2V60Rvd_SqH8L_EpukiRT1IOg9jNwfb4D3gjkzhfP7HAXqYDpr-e2TiCIB6fuaJb_6gsQbnlOwdEqGL1N0QGAhFKsupb2FlZdxuXjkdTzVMC8MSrkFKpJGsB_Fg2h_VRgplLGNu1AHtT1sDaQq8ddB797qeaRDlS772O0x9OY-_fcUj-VUbbuaHaf9cGDDSL8-dG-y_d6cGgiauURwpJ3q03m0lI0V5B3o_1RQl-exH4uukg7UNrAaXa4dJY6UsMmjSrihA"/>
+</div>
+<!-- Edit Button Overlay -->
+<div class="absolute bottom-1 right-1 bg-surface-dark border border-white/10 text-white rounded-full p-2 shadow-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+</div>
+</div>
+<h1 class="text-2xl font-bold tracking-tight text-white mb-2">Alex Johnson</h1>
+<div class="px-3 py-1 rounded-full border border-primary/30 bg-primary/10 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[16px]">verified</span>
+<span class="text-primary text-xs font-bold tracking-wide uppercase">Loyalty Member</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-col gap-5 px-5">
+<!-- Personal Info Card -->
+<section class="glass-panel rounded-xl p-5 shadow-glass">
+<div class="flex flex-col gap-4">
+<!-- Email -->
+<div class="flex items-center justify-between border-b border-white/5 pb-3">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[#9db4b9]">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs text-[#9db4b9] font-medium">Email</span>
+<span class="text-sm text-white font-medium">alex.j@example.com</span>
+</div>
+</div>
+</div>
+<!-- Phone -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[#9db4b9]">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs text-[#9db4b9] font-medium">Phone</span>
+<span class="text-sm text-white font-medium">+1 (555) 012-3456</span>
+</div>
+</div>
+<span class="text-primary flex items-center gap-1 bg-primary/10 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border border-primary/20">
+                            Verified
+                        </span>
+</div>
+</div>
+</section>
+<!-- Your Journey Stats -->
+<section class="glass-panel rounded-xl p-6 shadow-glass">
+<div class="flex justify-between items-center text-center divide-x divide-white/10">
+<!-- Stat 1 -->
+<div class="flex-1 flex flex-col items-center gap-1 px-1">
+<span class="text-2xl font-bold text-white">12</span>
+<span class="text-[11px] uppercase tracking-wide text-[#9db4b9] font-medium">Total Visits</span>
+</div>
+<!-- Stat 2 -->
+<div class="flex-1 flex flex-col items-center gap-1 px-1">
+<span class="text-2xl font-bold text-primary drop-shadow-[0_0_8px_rgba(19,200,236,0.4)]">1,240</span>
+<span class="text-[11px] uppercase tracking-wide text-[#9db4b9] font-medium">Points</span>
+</div>
+<!-- Stat 3 -->
+<div class="flex-1 flex flex-col items-center gap-1 px-1">
+<span class="text-2xl font-bold text-white">3</span>
+<span class="text-[11px] uppercase tracking-wide text-[#9db4b9] font-medium">Fav Barbers</span>
+</div>
+</div>
+</section>
+<!-- Quick Links -->
+<section class="glass-panel rounded-xl shadow-glass flex flex-col overflow-hidden">
+<h3 class="px-5 pt-5 pb-2 text-xs font-bold text-[#9db4b9] uppercase tracking-wider">Quick Links</h3>
+<!-- Link Item -->
+<button class="flex items-center justify-between p-4 hover:bg-white/5 transition-colors group border-b border-white/5 last:border-0">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-colors duration-300">
+<span class="material-symbols-outlined">stars</span>
+</div>
+<span class="text-base font-medium text-white">Loyalty Rewards</span>
+</div>
+<span class="material-symbols-outlined text-[#9db4b9] text-[20px]">chevron_right</span>
+</button>
+<!-- Link Item -->
+<button class="flex items-center justify-between p-4 hover:bg-white/5 transition-colors group border-b border-white/5 last:border-0">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-colors duration-300">
+<span class="material-symbols-outlined">confirmation_number</span>
+</div>
+<span class="text-base font-medium text-white">My Vouchers</span>
+</div>
+<span class="material-symbols-outlined text-[#9db4b9] text-[20px]">chevron_right</span>
+</button>
+<!-- Link Item -->
+<button class="flex items-center justify-between p-4 hover:bg-white/5 transition-colors group border-b border-white/5 last:border-0">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-colors duration-300">
+<span class="material-symbols-outlined">chat</span>
+</div>
+<span class="text-base font-medium text-white">Messages</span>
+</div>
+<span class="material-symbols-outlined text-[#9db4b9] text-[20px]">chevron_right</span>
+</button>
+<!-- Link Item -->
+<button class="flex items-center justify-between p-4 hover:bg-white/5 transition-colors group border-b border-white/5 last:border-0">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-colors duration-300">
+<span class="material-symbols-outlined">rate_review</span>
+</div>
+<span class="text-base font-medium text-white">My Reviews</span>
+</div>
+<span class="material-symbols-outlined text-[#9db4b9] text-[20px]">chevron_right</span>
+</button>
+<!-- Link Item -->
+<button class="flex items-center justify-between p-4 hover:bg-white/5 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-colors duration-300">
+<span class="material-symbols-outlined">content_cut</span>
+</div>
+<span class="text-base font-medium text-white">Favorite Barbers</span>
+</div>
+<span class="material-symbols-outlined text-[#9db4b9] text-[20px]">chevron_right</span>
+</button>
+</section>
+<!-- Settings -->
+<section class="glass-panel rounded-xl shadow-glass flex flex-col overflow-hidden">
+<h3 class="px-5 pt-5 pb-2 text-xs font-bold text-[#9db4b9] uppercase tracking-wider">Settings</h3>
+<button class="flex items-center justify-between p-4 hover:bg-white/5 transition-colors border-b border-white/5">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded bg-white/5 flex items-center justify-center text-white/70">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</div>
+<span class="text-base font-medium text-white">Notifications</span>
+</div>
+<span class="material-symbols-outlined text-[#9db4b9] text-[20px]">chevron_right</span>
+</button>
+<button class="flex items-center justify-between p-4 hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded bg-white/5 flex items-center justify-center text-white/70">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</div>
+<span class="text-base font-medium text-white">Privacy</span>
+</div>
+<span class="material-symbols-outlined text-[#9db4b9] text-[20px]">chevron_right</span>
+</button>
+</section>
+<!-- Sign Out -->
+<button class="w-full py-4 rounded-xl border border-red-500/50 text-red-500 hover:bg-red-500/10 transition-colors font-bold text-sm uppercase tracking-wide flex items-center justify-center gap-2 mb-8">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+                Sign Out
+            </button>
+</main>
+<!-- Floating Footer Navigation -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-[400px] z-50">
+<nav class="glass-panel rounded-full px-2 py-3 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)] flex justify-between items-center border border-white/10">
+<!-- Nav Item: Home -->
+<a class="flex-1 flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-[#9db4b9] group-hover:text-white transition-colors">home</span>
+<span class="text-[10px] text-[#9db4b9] group-hover:text-white font-medium">Home</span>
+</a>
+<!-- Nav Item: Explore -->
+<a class="flex-1 flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-[#9db4b9] group-hover:text-white transition-colors">explore</span>
+<span class="text-[10px] text-[#9db4b9] group-hover:text-white font-medium">Explore</span>
+</a>
+<!-- Nav Item: Bookings -->
+<a class="flex-1 flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-[#9db4b9] group-hover:text-white transition-colors">calendar_month</span>
+<span class="text-[10px] text-[#9db4b9] group-hover:text-white font-medium">Bookings</span>
+</a>
+<!-- Nav Item: Messages -->
+<a class="flex-1 flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-[#9db4b9] group-hover:text-white transition-colors">chat_bubble</span>
+<span class="text-[10px] text-[#9db4b9] group-hover:text-white font-medium">Messages</span>
+</a>
+<!-- Nav Item: Profile (Active) -->
+<a class="flex-1 flex flex-col items-center gap-1 relative" href="#">
+<!-- Active Indicator Background -->
+<div class="absolute -top-[14px] w-8 h-1 bg-primary rounded-b-lg shadow-[0_0_10px_#13c8ec]"></div>
+<span class="material-symbols-outlined text-primary fill-1">person</span>
+<span class="text-[10px] text-white font-bold">Profile</span>
+</a>
+</nav>
+</div>
+</div>
+</body></html>

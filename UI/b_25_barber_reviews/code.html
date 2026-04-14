@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reviews Management Screen</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00d4ff",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2023",
+                        "surface-dark": "#18282b",
+                        "surface-highlight": "#1e3236",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "2xl": "2.5rem", "full": "9999px"},
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'glass': 'linear-gradient(180deg, rgba(24, 40, 43, 0.7) 0%, rgba(15, 32, 35, 0.9) 100%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-black">
+<div class="relative min-h-screen w-full mx-auto max-w-md bg-background-light dark:bg-background-dark overflow-x-hidden pb-28 shadow-2xl">
+<header class="sticky top-0 z-30 glass-panel bg-background-dark/80 border-b border-white/5 px-6 pt-12 pb-4 flex items-center justify-between">
+<button class="size-10 flex items-center justify-center rounded-full bg-surface-highlight text-white hover:bg-white/10 transition-colors border border-white/5 group active:scale-95">
+<span class="material-symbols-outlined text-[20px] group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+</button>
+<h2 class="text-xl font-bold text-white tracking-tight">Reviews</h2>
+<button class="size-10 flex items-center justify-center rounded-full bg-surface-highlight text-white hover:bg-white/10 transition-colors border border-white/5 active:scale-95">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</header>
+<main class="flex flex-col gap-6 p-6">
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-dark border border-white/5 rounded-2xl p-4 relative overflow-hidden group hover:bg-surface-highlight/30 transition-colors">
+<div class="absolute -right-6 -top-6 w-20 h-20 bg-yellow-500/10 rounded-full blur-2xl"></div>
+<div class="flex flex-col gap-1 relative z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined filled text-yellow-400 text-[24px]">star</span>
+<span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Overall</span>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-extrabold text-white leading-none">4.9</span>
+<span class="text-sm font-medium text-slate-500 mb-0.5">/ 5</span>
+</div>
+<div class="flex items-center gap-1 mt-2">
+<span class="size-4 rounded-full bg-green-500/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-green-400 text-[10px] font-bold">trending_up</span>
+</span>
+<span class="text-[10px] font-medium text-green-400">+0.2 this month</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark border border-white/5 rounded-2xl p-4 relative overflow-hidden group hover:bg-surface-highlight/30 transition-colors">
+<div class="absolute -right-6 -top-6 w-20 h-20 bg-primary/10 rounded-full blur-2xl"></div>
+<div class="flex flex-col gap-1 relative z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[24px]">reviews</span>
+<span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Total</span>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-extrabold text-white leading-none">124</span>
+</div>
+<div class="flex items-center gap-1 mt-2">
+<span class="text-[10px] font-medium text-slate-400">Lifetime reviews</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 overflow-x-auto no-scrollbar">
+<button class="px-5 py-2.5 rounded-full bg-primary text-background-dark text-sm font-bold whitespace-nowrap shadow-[0_0_15px_rgba(0,212,255,0.3)] hover:shadow-[0_0_20px_rgba(0,212,255,0.5)] transition-all">
+                    All (124)
+                </button>
+<button class="px-5 py-2.5 rounded-full bg-surface-dark border border-white/5 text-slate-400 text-sm font-bold whitespace-nowrap hover:text-white hover:bg-surface-highlight hover:border-white/10 transition-all">
+                    Unread (5)
+                </button>
+<button class="px-5 py-2.5 rounded-full bg-surface-dark border border-white/5 text-slate-400 text-sm font-bold whitespace-nowrap hover:text-white hover:bg-surface-highlight hover:border-white/10 transition-all">
+                    Replied (80)
+                </button>
+</div>
+<div class="flex flex-col gap-4">
+<div class="bg-surface-dark border border-white/5 rounded-2xl p-5 shadow-lg relative overflow-hidden">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-700 overflow-hidden border border-white/10 shrink-0">
+<img alt="Alice B. Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACHayBUAHJ1j82gZXZLSMEr1JkMQnsAoZWea8Vb2AYIbdnmfP6FwejeI23HNnDGNechSTlIRSCOncphh3NgiOCaTOZuZP28mFL0OCyY4SPOg9EanCOhSXr_z7IxMLaCkDjjm4C2WYqruqOX6qrAEtxef3SeuC3XgzY7FUx_dvkg0RAq2rU4KRj_0EaqN1z2cT4QluIvGzCLc1skxAevZlkQHlqopa2-ByQaZiKelRrim11V3HRqiAFDr34970uj52u6YnMgYmwVg"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-white">Alice B.</span>
+<span class="text-[10px] text-slate-400 font-medium">Haircut • 3 days ago</span>
+</div>
+</div>
+<div class="flex items-center bg-yellow-500/10 px-2 py-1 rounded-lg border border-yellow-500/10">
+<span class="material-symbols-outlined filled text-yellow-400 text-[14px] mr-1">star</span>
+<span class="text-xs font-bold text-yellow-400">5.0</span>
+</div>
+</div>
+<div class="mb-4">
+<p class="text-sm text-slate-300 leading-relaxed">
+                            Fantastic cut, Rahul! Always happy with the service and atmosphere in the shop.
+                        </p>
+</div>
+<div class="bg-surface-highlight/50 rounded-xl p-3 mb-3 border-l-2 border-primary">
+<div class="flex items-center gap-2 mb-1">
+<span class="text-[10px] font-bold text-primary uppercase tracking-wide">Your Reply</span>
+<span class="text-[10px] text-slate-500">• 2 days ago</span>
+</div>
+<p class="text-xs text-slate-300 leading-relaxed">
+                            Thanks Alice! Glad you enjoyed it. See you next time!
+                        </p>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2 border-t border-white/5">
+<button class="text-slate-500 hover:text-white transition-colors text-xs font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">edit</span> Edit Reply
+                        </button>
+</div>
+</div>
+<div class="bg-surface-dark border border-white/5 rounded-2xl p-5 shadow-lg relative overflow-hidden">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-700 overflow-hidden border border-white/10 shrink-0">
+<img alt="John S. Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5W5NU4OQKxaEqrfYMu41wmS8SGbgh4lGShKT25KU_WCthSvdXaYL2Oa314fsbW3P6s3gCAv0K08Siu26Y7Y8uXJtCzwyxNCXpuzPbi7stihw7dYuk5Vp0tLq0-FiiUFSvXPoDG-mmVv1JvJ0bVvdDTigeftKJVT1nMu7qT6W_QFZd1C6cfPk6dBP4eiq2iFxsnUkszrhqEUT5ebQxPVCsIaXytEs4erD7bXVBggmWQUcnnRnTCQK91jXQPJso024JZKH0MPfZrg"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-white">John S.</span>
+<span class="text-[10px] text-slate-400 font-medium">Beard Trim • 1 week ago</span>
+</div>
+</div>
+<div class="flex items-center bg-yellow-500/10 px-2 py-1 rounded-lg border border-yellow-500/10">
+<span class="material-symbols-outlined filled text-yellow-400 text-[14px] mr-1">star</span>
+<span class="text-xs font-bold text-yellow-400">4.0</span>
+</div>
+</div>
+<div class="mb-4">
+<p class="text-sm text-slate-300 leading-relaxed">
+                            Good service, but waited a bit long. The trim itself was spot on though.
+                            <a class="text-primary font-bold text-xs ml-1 hover:underline" href="#">Read More</a>
+</p>
+</div>
+<div class="flex items-center gap-3 pt-3 border-t border-white/5">
+<button class="flex-1 py-2.5 rounded-xl border border-primary/30 text-primary text-xs font-bold hover:bg-primary/10 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]">reply</span>
+                            Reply to Review
+                        </button>
+<button class="px-4 py-2.5 rounded-xl text-red-400/80 hover:text-red-400 hover:bg-red-500/10 transition-colors text-xs font-bold flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">flag</span>
+                            Report
+                        </button>
+</div>
+</div>
+<div class="bg-surface-dark border border-white/5 rounded-2xl p-5 shadow-lg relative overflow-hidden">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-purple-500/20 flex items-center justify-center border border-white/5 shrink-0 text-purple-300">
+<span class="font-bold text-sm">SM</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-white">Sarah M.</span>
+<span class="text-[10px] text-slate-400 font-medium">Coloring • 2 weeks ago</span>
+</div>
+</div>
+<div class="flex items-center bg-yellow-500/10 px-2 py-1 rounded-lg border border-yellow-500/10">
+<span class="material-symbols-outlined filled text-yellow-400 text-[14px] mr-1">star</span>
+<span class="text-xs font-bold text-yellow-400">5.0</span>
+</div>
+</div>
+<div class="mb-4">
+<p class="text-sm text-slate-300 leading-relaxed">
+                            Absolutely in love with the new color! The team was super professional and friendly.
+                        </p>
+</div>
+<div class="flex items-center gap-3 pt-3 border-t border-white/5">
+<button class="flex-1 py-2.5 rounded-xl border border-primary/30 text-primary text-xs font-bold hover:bg-primary/10 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]">reply</span>
+                            Reply to Review
+                        </button>
+<button class="px-4 py-2.5 rounded-xl text-red-400/80 hover:text-red-400 hover:bg-red-500/10 transition-colors text-xs font-bold flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">flag</span>
+                            Report
+                        </button>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[400px] z-50">
+<div class="glass-panel bg-surface-dark/95 backdrop-blur-xl rounded-2xl border border-white/10 shadow-2xl shadow-black/50 p-1 flex justify-between items-center px-2 h-18 py-2">
+<button class="flex flex-col items-center justify-center flex-1 h-full group gap-1">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[24px]">dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center flex-1 h-full relative group gap-1">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[24px]">calendar_month</span>
+<span class="absolute top-0 right-3 size-4 bg-red-500 rounded-full text-[9px] font-bold text-white flex items-center justify-center border-2 border-surface-dark shadow-sm">2</span>
+</button>
+<button class="flex flex-col items-center justify-center flex-1 h-full group gap-1">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[24px]">groups</span>
+</button>
+<button class="flex flex-col items-center justify-center flex-1 h-full relative group gap-1">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[24px]">chat_bubble</span>
+<span class="absolute top-0 right-3 size-4 bg-red-500 rounded-full text-[9px] font-bold text-white flex items-center justify-center border-2 border-surface-dark shadow-sm">5</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 flex-1 h-full">
+<span class="material-symbols-outlined text-primary filled text-[24px]">person</span>
+<span class="text-[10px] font-bold text-primary">Profile</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

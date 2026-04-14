@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Favorite Barbers</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13c8ec",
+                        "primary-dark": "#0ea5c3",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101f22",
+                        "surface-dark": "#162629",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "full": "9999px"},
+                    boxShadow: {
+                        "glow": "0 0 20px -5px rgba(19, 200, 236, 0.3)"
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Utilities for precise gradients on text if needed */
+        .text-gradient-primary {
+            background: linear-gradient(135deg, #13c8ec 0%, #80e6f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Hide scrollbar for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display min-h-screen flex flex-col antialiased selection:bg-primary selection:text-black overflow-x-hidden">
+<!-- Header -->
+<header class="fixed top-0 w-full z-40 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-gray-200 dark:border-white/5 px-4 pt-12 pb-4 transition-all duration-300">
+<div class="flex items-center justify-between relative max-w-lg mx-auto w-full">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors group">
+<span class="material-symbols-outlined text-gray-800 dark:text-white group-hover:text-primary transition-colors">arrow_back</span>
+</button>
+<h2 class="text-xl font-bold tracking-tight absolute left-1/2 -translate-x-1/2">Favorite Barbers</h2>
+<div class="w-10"></div> <!-- Spacer for visual balance -->
+</div>
+</header>
+<!-- Main Content List -->
+<main class="flex-1 w-full max-w-lg mx-auto pt-32 pb-32 px-4 flex flex-col gap-4">
+<!-- Barber Card 1 -->
+<article class="flex items-center gap-4 bg-white dark:bg-surface-dark p-4 rounded-xl border border-gray-100 dark:border-white/5 shadow-sm dark:shadow-none hover:border-primary/30 transition-all duration-300 group">
+<div class="relative shrink-0">
+<div class="w-12 h-12 rounded-full bg-gray-200 dark:bg-white/10 overflow-hidden ring-2 ring-transparent group-hover:ring-primary/50 transition-all">
+<img alt="Portrait of barber Rahul Sharma" class="w-full h-full object-cover" data-alt="Close up portrait of a barber smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjftp1UjrkHZyTFPZjc25XhKYfdwXXDhr1gtj2CkYdAXJQkoV3zqSr00MQhz2MpMN7CY6vk4LLHFBkunl80Djqc-CzFxXgJO-5g4n0-EZ0zu9B9CUs9HxrmaCt0u67O2XxgcMuWgoLsSKlwdN6_vmxr6SQDwhzoGcaV-wqIphJdm7btF5-Ex2yKJh1TiS28Nj43JilNfuQxJWCZycgVvt7nYZg2cWvz6xecs2oDtj7AoTxt6K4Vh-3BHQHbug_ZteTEj7nHexAzw"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-surface-dark rounded-full p-0.5">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex-1 min-w-0 flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-bold text-base leading-tight truncate">Rahul Sharma</h3>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="flex items-center text-amber-400">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</span>
+<span class="text-sm font-medium text-gray-800 dark:text-gray-200">4.9</span>
+<span class="text-xs text-gray-400">• 124 reviews</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-primary/10 text-primary border border-primary/20 tracking-wide uppercase">
+                        Skin Fade
+                    </span>
+</div>
+</div>
+<button class="shrink-0 h-9 px-5 rounded-full bg-gradient-to-r from-primary to-primary-dark text-background-dark text-xs font-bold hover:shadow-glow hover:scale-105 transition-all duration-300 flex items-center justify-center">
+                Book Now
+            </button>
+</article>
+<!-- Barber Card 2 -->
+<article class="flex items-center gap-4 bg-white dark:bg-surface-dark p-4 rounded-xl border border-gray-100 dark:border-white/5 shadow-sm dark:shadow-none hover:border-primary/30 transition-all duration-300 group">
+<div class="relative shrink-0">
+<div class="w-12 h-12 rounded-full bg-gray-200 dark:bg-white/10 overflow-hidden ring-2 ring-transparent group-hover:ring-primary/50 transition-all">
+<img alt="Portrait of barber David Miller" class="w-full h-full object-cover" data-alt="Man with short beard looking confident" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARPXfeApn0DuzFsKmBXzvs6BWacxKpRRMxN7Ji8uRnAChfpRGU1q4hcaMVmhhciDtCKpI8Z5Qjn_eEFDYQ0Gjpytk3S0Y0xvBcXytBIR1qEm1owREIKlJJ3ligieedsouf9eHO43f72eFWUGE7gm2Mx0ETCb_ZnbKEnt-vZ42elRDFkBI-eQPKl32PSckUx9v7JrMxfAdcjUJWGQE3-GeuHMVmHGOh5LnCK7xeCsTkHBRx7qI4SgJCCPBCdQr77ZrBE5F1gnQAlQ"/>
+</div>
+</div>
+<div class="flex-1 min-w-0 flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-bold text-base leading-tight truncate">David Miller</h3>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="flex items-center text-amber-400">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</span>
+<span class="text-sm font-medium text-gray-800 dark:text-gray-200">4.8</span>
+<span class="text-xs text-gray-400">• 98 reviews</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-primary/10 text-primary border border-primary/20 tracking-wide uppercase">
+                        Beard Trim
+                    </span>
+</div>
+</div>
+<button class="shrink-0 h-9 px-5 rounded-full bg-gradient-to-r from-primary to-primary-dark text-background-dark text-xs font-bold hover:shadow-glow hover:scale-105 transition-all duration-300 flex items-center justify-center">
+                Book Now
+            </button>
+</article>
+<!-- Barber Card 3 -->
+<article class="flex items-center gap-4 bg-white dark:bg-surface-dark p-4 rounded-xl border border-gray-100 dark:border-white/5 shadow-sm dark:shadow-none hover:border-primary/30 transition-all duration-300 group">
+<div class="relative shrink-0">
+<div class="w-12 h-12 rounded-full bg-gray-200 dark:bg-white/10 overflow-hidden ring-2 ring-transparent group-hover:ring-primary/50 transition-all">
+<img alt="Portrait of barber Marcus Johnson" class="w-full h-full object-cover" data-alt="Serious looking man with stylish haircut" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBJwXsfWqoEAWVvitxHdlHNWOWquXAmFZcguvwH0d4GzTr-pIKWDnInEblr9aylIo5rTu-sTwDAc7Z7LpS7vjJOIturlE9Zb3DOJJX1FJE64RdJ42-e8qYlnfr55MhOWp2-xzdunRIXugrezE5_o6OMZSzWOOAizUhoB_IXRU0KddPzfcQhqnr_8whGKY1YmSHMZZQPRuuX8ymYH0Cj2_1B7r__ViE4X0HHkpvFiZ1iYoaXf5dWcQMdTS6Xi2-rmnL1BELVtuBng"/>
+</div>
+</div>
+<div class="flex-1 min-w-0 flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-bold text-base leading-tight truncate">Marcus Johnson</h3>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="flex items-center text-amber-400">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</span>
+<span class="text-sm font-medium text-gray-800 dark:text-gray-200">5.0</span>
+<span class="text-xs text-gray-400">• 215 reviews</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-primary/10 text-primary border border-primary/20 tracking-wide uppercase">
+                        Classic Cut
+                    </span>
+</div>
+</div>
+<button class="shrink-0 h-9 px-5 rounded-full bg-gradient-to-r from-primary to-primary-dark text-background-dark text-xs font-bold hover:shadow-glow hover:scale-105 transition-all duration-300 flex items-center justify-center">
+                Book Now
+            </button>
+</article>
+<!-- Barber Card 4 -->
+<article class="flex items-center gap-4 bg-white dark:bg-surface-dark p-4 rounded-xl border border-gray-100 dark:border-white/5 shadow-sm dark:shadow-none hover:border-primary/30 transition-all duration-300 group">
+<div class="relative shrink-0">
+<div class="w-12 h-12 rounded-full bg-gray-200 dark:bg-white/10 overflow-hidden ring-2 ring-transparent group-hover:ring-primary/50 transition-all">
+<img alt="Portrait of barber Elena Rodriguez" class="w-full h-full object-cover" data-alt="Female stylist with creative expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAIp4uAc9-RxNqI1rBPIReW8L5-ecxsunYEeUOaXf4hFMeqN1vxUnvw5xfqnNH4y8jlA5KgCqok5VUKVH367UtqlQlGFt-Nlb7nD5qOBibGV9guVZVOjuAfNbX8O5Pfni4JctMJ1WWGMj1qSx_UO3y6S7J4-ayHznTcmH9k-2yZItFgH90FgPyzQJ-fP3iZY3fLuU0Hj8kS7vyYChmv7cunyZvOAf-DtkTksDHeQIxRJMJ7FvL3iHZawbf-Kbrudgw9GnvT54stQ"/>
+</div>
+</div>
+<div class="flex-1 min-w-0 flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-bold text-base leading-tight truncate">Elena Rodriguez</h3>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="flex items-center text-amber-400">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</span>
+<span class="text-sm font-medium text-gray-800 dark:text-gray-200">4.9</span>
+<span class="text-xs text-gray-400">• 156 reviews</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-primary/10 text-primary border border-primary/20 tracking-wide uppercase">
+                        Hair Coloring
+                    </span>
+</div>
+</div>
+<button class="shrink-0 h-9 px-5 rounded-full bg-gradient-to-r from-primary to-primary-dark text-background-dark text-xs font-bold hover:shadow-glow hover:scale-105 transition-all duration-300 flex items-center justify-center">
+                Book Now
+            </button>
+</article>
+<!-- Barber Card 5 -->
+<article class="flex items-center gap-4 bg-white dark:bg-surface-dark p-4 rounded-xl border border-gray-100 dark:border-white/5 shadow-sm dark:shadow-none hover:border-primary/30 transition-all duration-300 group">
+<div class="relative shrink-0">
+<div class="w-12 h-12 rounded-full bg-gray-200 dark:bg-white/10 overflow-hidden ring-2 ring-transparent group-hover:ring-primary/50 transition-all">
+<img alt="Portrait of barber Sarah Chen" class="w-full h-full object-cover" data-alt="Professional smiling man in button up shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSRQfsQB8F1qQOSwYjrq0-f8Cq-SVk18eGoLVRyIILd5NAL2lvAwF4DaDQdKZ1E0oFCmn5e96Kk4OfTDl2AilOTBpBFR24Ue4dVkeHUheacv-R7baDrQdbHWhFtqxQzuaGNpl0xQ4xtXIJyZdlu5JfWX9lwDLOlHiWQ5LphGlTz6WQrwZnEQqwU98VZJat2N-61-lWDx_SIxF6P31fuYTTORfSeXEDsmfU2b9sebvr0dFAqkZ9pMvHjTeNgqHm-PowFWOVX3ha4g"/>
+</div>
+</div>
+<div class="flex-1 min-w-0 flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-bold text-base leading-tight truncate">James Chen</h3>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="flex items-center text-amber-400">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</span>
+<span class="text-sm font-medium text-gray-800 dark:text-gray-200">4.7</span>
+<span class="text-xs text-gray-400">• 84 reviews</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-primary/10 text-primary border border-primary/20 tracking-wide uppercase">
+                        Styling
+                    </span>
+</div>
+</div>
+<button class="shrink-0 h-9 px-5 rounded-full bg-gradient-to-r from-primary to-primary-dark text-background-dark text-xs font-bold hover:shadow-glow hover:scale-105 transition-all duration-300 flex items-center justify-center">
+                Book Now
+            </button>
+</article>
+</main>
+<!-- Floating Navigation Bar -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[92%] max-w-[400px] z-50">
+<nav class="bg-white/80 dark:bg-black/40 backdrop-blur-xl border border-white/20 dark:border-white/10 rounded-full shadow-lg shadow-black/20 flex items-center justify-between px-2 py-2">
+<a class="flex flex-col items-center justify-center gap-1 w-14 h-12 rounded-full text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[9px] font-medium opacity-0 hidden">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-14 h-12 rounded-full text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">explore</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-14 h-12 rounded-full text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors" href="#">
+<div class="relative">
+<span class="material-symbols-outlined text-[24px]">calendar_month</span>
+<span class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-red-500 rounded-full border-2 border-surface-dark"></span>
+</div>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-14 h-12 rounded-full text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">chat</span>
+</a>
+<!-- Active Profile Tab -->
+<a class="flex flex-col items-center justify-center gap-0.5 w-16 h-12 rounded-full bg-surface-dark/50 border border-white/5 relative overflow-hidden group" href="#">
+<!-- Subtle glow behind active icon -->
+<div class="absolute inset-0 bg-primary/10 blur-md rounded-full"></div>
+<span class="material-symbols-outlined text-[22px] text-gradient-primary z-10" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-[9px] font-bold text-primary z-10 leading-none">Profile</span>
+</a>
+</nav>
+</div>
+</body></html>

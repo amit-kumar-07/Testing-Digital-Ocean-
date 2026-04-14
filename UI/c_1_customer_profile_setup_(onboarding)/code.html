@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Profile Setup - Quick Cuts</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13c8ec",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101f22",
+                        "surface-dark": "#1e293b",
+                        "input-dark": "#2a3447",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "1.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for cleaner UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card-subtle {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased overflow-hidden">
+<!-- Mobile Wrapper -->
+<div class="relative flex flex-col h-screen w-full max-w-md mx-auto bg-background-light dark:bg-background-dark overflow-hidden shadow-2xl ring-1 ring-white/5">
+<!-- Ambient Background Glows -->
+<div class="absolute top-[-15%] left-[-20%] w-[300px] h-[300px] bg-primary/20 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="absolute bottom-[-10%] right-[-20%] w-[250px] h-[250px] bg-blue-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+<!-- Top App Bar -->
+<header class="flex items-center justify-between px-6 pt-12 pb-4 shrink-0 z-20">
+<button class="flex items-center justify-center w-10 h-10 rounded-full text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">arrow_back</span>
+</button>
+<h2 class="text-xl font-bold tracking-tight text-center flex-1 pr-10">Profile Setup</h2>
+<!-- Spacer to balance the back button -->
+<div class="w-10"></div>
+</header>
+<!-- Scrollable Main Content -->
+<main class="flex-1 overflow-y-auto no-scrollbar px-6 pb-32 z-10">
+<!-- Avatar Section -->
+<div class="flex flex-col items-center justify-center py-6">
+<div class="relative group cursor-pointer">
+<!-- Glow Effect -->
+<div class="absolute -inset-1 bg-primary rounded-full blur opacity-40 group-hover:opacity-75 transition duration-500"></div>
+<!-- Avatar Image -->
+<div class="relative w-[120px] h-[120px] rounded-full p-1 bg-background-dark border border-primary/50">
+<img alt="Profile Photo" class="w-full h-full object-cover rounded-full" data-alt="User profile photo placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwDE-iV97mkpFn4Q7_tYy0CTrUm4ycjXr9lFyQs4kWPjVkbkZkZooOhCdV2hdaO8MIBMXlPMiJVX10wi0IKMzZkgnKVZ9qx5VvbXKWlqcOAvufEqOYiaXgfamvDt5naUsf__AHyaNP5E3nrdG5kkq-peYLiTOs-k3SeVDTUilIRRWQ63zx28_JXIFokiFf0SAjcsk9iIptfAMzq7QxKAI9C8Jq4uM2oMxiHgDCvvBqGtE0vidaYFbAZe0wnoVF_rfJCrvIMkyYOg"/>
+</div>
+<!-- Edit FAB -->
+<button class="absolute bottom-0 right-0 w-10 h-10 bg-primary hover:bg-cyan-400 text-background-dark rounded-full flex items-center justify-center shadow-lg border-4 border-background-dark transition-transform hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined" style="font-size: 20px;">photo_camera</span>
+</button>
+</div>
+<p class="mt-4 text-sm font-medium text-primary/80">Change Photo</p>
+</div>
+<!-- Glassmorphic Form Card -->
+<div class="glass-card rounded-[24px] p-5 flex flex-col gap-6 shadow-xl">
+<!-- Input Group: Full Name -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-semibold uppercase tracking-wider text-slate-400 ml-1">Full Name</label>
+<div class="relative flex items-center group/input">
+<div class="absolute left-4 text-slate-400 group-focus-within/input:text-primary transition-colors">
+<span class="material-symbols-outlined">person</span>
+</div>
+<input class="w-full h-14 pl-12 pr-4 bg-input-dark rounded-xl text-white placeholder-slate-500 border border-transparent focus:border-primary/50 focus:ring-1 focus:ring-primary/50 focus:bg-slate-800 transition-all outline-none font-medium" placeholder="Enter your name" type="text" value="Alex Johnson"/>
+</div>
+</div>
+<!-- Input Group: Phone Number (Verified) -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-semibold uppercase tracking-wider text-slate-400 ml-1">Phone Number</label>
+<div class="relative flex items-center">
+<div class="absolute left-4 text-emerald-500">
+<span class="material-symbols-outlined font-variation-FILL">smartphone</span>
+</div>
+<input class="w-full h-14 pl-12 pr-12 bg-input-dark/50 border border-slate-700/50 rounded-xl text-slate-400 cursor-not-allowed font-medium" readonly="" type="text" value="+1 (555) 012-3456"/>
+<div class="absolute right-4 text-emerald-500 flex items-center gap-1 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+<span class="text-[10px] font-bold uppercase tracking-wide">Verified</span>
+<span class="material-symbols-outlined" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Section: Preferred Services -->
+<div class="flex flex-col gap-3 pt-2">
+<label class="text-xs font-semibold uppercase tracking-wider text-slate-400 ml-1">Preferred Services</label>
+<div class="flex flex-wrap gap-2">
+<!-- Active Chip -->
+<button class="px-5 py-2.5 rounded-full bg-primary text-background-dark font-bold text-sm shadow-[0_0_15px_rgba(19,200,236,0.3)] transition-transform active:scale-95">
+                            Haircut
+                        </button>
+<!-- Inactive Chip -->
+<button class="px-5 py-2.5 rounded-full bg-input-dark hover:bg-slate-700 text-slate-300 font-medium text-sm border border-transparent hover:border-slate-600 transition-all active:scale-95">
+                            Beard Trim
+                        </button>
+<!-- Inactive Chip -->
+<button class="px-5 py-2.5 rounded-full bg-input-dark hover:bg-slate-700 text-slate-300 font-medium text-sm border border-transparent hover:border-slate-600 transition-all active:scale-95">
+                            Styling
+                        </button>
+<!-- Inactive Chip -->
+<button class="px-5 py-2.5 rounded-full bg-input-dark hover:bg-slate-700 text-slate-300 font-medium text-sm border border-transparent hover:border-slate-600 transition-all active:scale-95">
+                            Color
+                        </button>
+</div>
+</div>
+<!-- Section: Visit Preference -->
+<div class="flex flex-col gap-3 pt-2">
+<label class="text-xs font-semibold uppercase tracking-wider text-slate-400 ml-1">Visit Preference</label>
+<div class="grid grid-cols-2 gap-4">
+<!-- Card: Morning -->
+<label class="cursor-pointer group relative">
+<input class="peer sr-only" name="time_pref" type="radio"/>
+<div class="glass-card-subtle h-32 rounded-2xl flex flex-col items-center justify-center gap-2 border border-slate-700/50 peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:shadow-[0_0_15px_rgba(19,200,236,0.15)] transition-all">
+<div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 peer-checked:bg-primary peer-checked:text-background-dark transition-colors">
+<span class="material-symbols-outlined">wb_sunny</span>
+</div>
+<span class="text-sm font-semibold text-slate-300 peer-checked:text-white">Morning</span>
+</div>
+</label>
+<!-- Card: Evening -->
+<label class="cursor-pointer group relative">
+<input checked="" class="peer sr-only" name="time_pref" type="radio"/>
+<div class="glass-card-subtle h-32 rounded-2xl flex flex-col items-center justify-center gap-2 border border-slate-700/50 peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:shadow-[0_0_15px_rgba(19,200,236,0.15)] transition-all">
+<div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 peer-checked:bg-primary peer-checked:text-background-dark transition-colors">
+<span class="material-symbols-outlined">bedtime</span>
+</div>
+<span class="text-sm font-semibold text-slate-300 peer-checked:text-white">Evening</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Bottom CTA -->
+<div class="absolute bottom-0 left-0 right-0 p-6 pt-12 bg-gradient-to-t from-background-dark via-background-dark to-transparent z-20">
+<button class="w-full h-14 rounded-xl bg-gradient-to-r from-primary to-[#0ea5e9] text-background-dark font-extrabold text-lg flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(19,200,236,0.4)] hover:shadow-[0_0_30px_rgba(19,200,236,0.6)] hover:scale-[1.02] active:scale-[0.98] transition-all">
+<span>Complete Setup</span>
+<span class="material-symbols-outlined font-bold">arrow_forward</span>
+</button>
+</div>
+</div>
+</body></html>

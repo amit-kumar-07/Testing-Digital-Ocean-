@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Loyalty Dashboard</title>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13c8ec",
+              "background-light": "#f6f8f8",
+              "background-dark": "#101f22",
+              "surface-glass": "rgba(255, 255, 255, 0.05)",
+              "surface-glass-strong": "rgba(255, 255, 255, 0.08)",
+            },
+            fontFamily: {
+              "display": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "1rem", 
+              "lg": "1.5rem", 
+              "xl": "2rem", 
+              "2xl": "2.5rem",
+              "3xl": "1.5rem", /* Matching 24px approximately */
+              "full": "9999px"
+            },
+            boxShadow: {
+                "glow": "0 0 20px rgba(19, 200, 236, 0.15)",
+                "glow-strong": "0 0 30px rgba(19, 200, 236, 0.25)"
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom scrollbar hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .glass-panel {
+            background: rgba(28, 37, 39, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-nav {
+            background: rgba(16, 31, 34, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-image: linear-gradient(to right, #13c8ec, #8cf0ff);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-primary selection:text-black">
+<!-- Header -->
+<header class="flex items-center justify-between p-6 pt-8 sticky top-0 z-40 bg-background-dark/80 backdrop-blur-md">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white">arrow_back</span>
+</button>
+<h2 class="text-xl font-bold tracking-tight text-white flex-1 text-center">My Rewards</h2>
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white">notifications</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col gap-8 px-5 pb-32">
+<!-- Hero Status Card -->
+<section class="relative group">
+<!-- Glow Effect behind card -->
+<div class="absolute -inset-1 bg-gradient-to-r from-primary/30 to-blue-600/30 rounded-[26px] blur-xl opacity-50 group-hover:opacity-75 transition duration-500"></div>
+<div class="relative glass-panel rounded-3xl p-6 flex flex-col gap-6 shadow-glow">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-slate-400 text-sm font-medium mb-1">Total Points</p>
+<h1 class="text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_0_10px_rgba(19,200,236,0.5)]">1,240</h1>
+</div>
+<div class="flex items-center gap-1 bg-white/10 px-3 py-1.5 rounded-full border border-white/5">
+<span class="material-symbols-outlined text-slate-300 text-[18px]">workspace_premium</span>
+<span class="text-xs font-semibold text-slate-200">Silver Tier</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end text-sm">
+<span class="text-white font-medium">Progress to Gold</span>
+<span class="text-primary font-bold">260 pts to go</span>
+</div>
+<div class="h-3 w-full bg-slate-800 rounded-full overflow-hidden border border-white/5">
+<div class="h-full bg-primary shadow-[0_0_10px_rgba(19,200,236,0.8)] w-[82%] rounded-full relative">
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-white/50"></div>
+</div>
+</div>
+<p class="text-xs text-slate-500 mt-1">Earn 10 pts for every ₹100 spent</p>
+</div>
+</div>
+</section>
+<!-- Active Rewards Section -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold text-white">Active Rewards</h3>
+<button class="text-xs font-semibold text-primary hover:text-white transition-colors">See All</button>
+</div>
+<div class="flex gap-4 overflow-x-auto no-scrollbar pb-2 -mx-5 px-5">
+<!-- Card 1 -->
+<div class="min-w-[260px] glass-panel rounded-3xl p-4 flex flex-col gap-4 group hover:bg-white/10 transition-colors cursor-pointer">
+<div class="h-32 w-full rounded-2xl overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10"></div>
+<div class="w-full h-full bg-cover bg-center" data-alt="Barber cutting hair with scissors close up" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAYxId956IBWaQiTvV1waLXb1gEZ0-58VyEaJdQcQP0dA9Uc19McLLHUIVt7shMJNclhP6gognd6FAmNQK5d4L2xRYw6MY-FYUf1p402ASAI-i4fHhPjjs6WUeswx10OrFQNzWoC_p4Pdmz8HEWqJNSxFnt8HCqfb9NPCTmtEyMbLLhltuoFHMGcbs08hAOcSL7zcNGjEbkeOB_3eqClNK-IJwg4SPhubfWxErj30jVx2mH3QJX4CiutVkNjlrWmJbzbZ_ikuMafQ');"></div>
+<div class="absolute bottom-3 left-3 z-20">
+<span class="bg-primary text-black text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Haircut</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="text-white font-bold text-lg">₹100 Off Haircut</h4>
+<p class="text-slate-400 text-xs">Valid until 30 Nov</p>
+</div>
+<button class="mt-auto w-full h-10 rounded-full bg-white/10 hover:bg-primary hover:text-black border border-white/10 text-sm font-bold text-white transition-all flex items-center justify-center gap-2 group-hover:shadow-[0_0_15px_rgba(19,200,236,0.4)]">
+                        Redeem
+                    </button>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[260px] glass-panel rounded-3xl p-4 flex flex-col gap-4 group hover:bg-white/10 transition-colors cursor-pointer">
+<div class="h-32 w-full rounded-2xl overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10"></div>
+<div class="w-full h-full bg-cover bg-center" data-alt="Man getting beard trimmed with electric razor" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJboeesH7k-GRf0SnaFYdCTthqbhZ3T-CJ1eNfQH_HND22ZP0MFwt2JVCsaHXuW9kBpMVPiWTtTTBkvQ0zw7X6D3v1bHfYHlG5jixNa_CHDDBIGMCZRcIumVjeDdNXnLn356AfY0UKDj33JFm71DFtbuOQYMNmn-SCjw2dYEHZWkywH4a5JW7vz4z05YcYGuXW9Sz3l2zw1qCHBg9Q8HbBv0nUhYH-7Lzere_gITLuU6vxS8ugju5uEPhQlRGZ9SFjnKH1cyj2jA');"></div>
+<div class="absolute bottom-3 left-3 z-20">
+<span class="bg-purple-500 text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Grooming</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="text-white font-bold text-lg">Free Beard Trim</h4>
+<p class="text-slate-400 text-xs">Valid until 15 Dec</p>
+</div>
+<button class="mt-auto w-full h-10 rounded-full bg-white/10 hover:bg-primary hover:text-black border border-white/10 text-sm font-bold text-white transition-all flex items-center justify-center gap-2 group-hover:shadow-[0_0_15px_rgba(19,200,236,0.4)]">
+                        Redeem
+                    </button>
+</div>
+<!-- Card 3 (Peek) -->
+<div class="min-w-[260px] glass-panel rounded-3xl p-4 flex flex-col gap-4 group hover:bg-white/10 transition-colors cursor-pointer opacity-50">
+<div class="h-32 w-full rounded-2xl overflow-hidden relative bg-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-slate-600">lock</span>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="text-white font-bold text-lg">Unlock Gold Tier</h4>
+<p class="text-slate-400 text-xs">More rewards coming soon</p>
+</div>
+<button class="mt-auto w-full h-10 rounded-full bg-white/5 border border-white/5 text-sm font-bold text-slate-500 flex items-center justify-center gap-2 cursor-not-allowed" disabled="">
+                        Locked
+                    </button>
+</div>
+</div>
+</section>
+<!-- Referral Section -->
+<section class="glass-panel rounded-3xl p-1 relative overflow-hidden">
+<!-- Background decorative gradient -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
+<div class="p-5 flex flex-col gap-4 relative z-10">
+<div class="flex items-start gap-4">
+<div class="size-12 rounded-full bg-primary/20 flex items-center justify-center text-primary shrink-0 border border-primary/20">
+<span class="material-symbols-outlined">diversity_3</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white leading-tight">Refer a Friend, Get ₹50</h3>
+<p class="text-slate-400 text-sm mt-1">Give them 20% off their first cut.</p>
+</div>
+</div>
+<div class="flex items-stretch gap-2 mt-2">
+<div class="flex-1 bg-black/40 rounded-xl border border-white/10 flex items-center justify-center px-4 py-3 font-mono text-primary font-bold tracking-widest border-dashed">
+                        QUICK2024
+                    </div>
+<button class="bg-primary text-background-dark font-bold px-6 py-3 rounded-xl shadow-[0_0_15px_rgba(19,200,236,0.3)] active:scale-95 transition-transform flex items-center gap-2">
+                        Share <span class="material-symbols-outlined text-lg">ios_share</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Birthday Benefits -->
+<section class="glass-panel rounded-3xl p-5 flex items-center gap-4 relative overflow-hidden">
+<div class="absolute bottom-0 left-10 w-full h-1 bg-gradient-to-r from-transparent via-pink-500 to-transparent blur-sm opacity-50"></div>
+<div class="size-14 rounded-2xl bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center shrink-0 shadow-lg shadow-purple-900/50">
+<span class="material-symbols-outlined text-white text-2xl">cake</span>
+</div>
+<div class="flex-1">
+<h3 class="text-base font-bold text-white">Your Birthday Gift</h3>
+<p class="text-slate-400 text-xs mt-0.5">A special surprise is waiting for you!</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-wider">In</span>
+<span class="text-lg font-mono font-bold text-white">12 Days</span>
+</div>
+</section>
+</main>
+<!-- Floating Navigation Bar -->
+<nav class="fixed bottom-6 left-4 right-4 z-50">
+<div class="glass-nav rounded-full px-2 py-2 shadow-2xl shadow-black/50 flex justify-between items-center max-w-md mx-auto">
+<a class="flex flex-col items-center justify-center w-full h-12 rounded-full text-slate-400 hover:text-white transition-colors gap-1 group" href="#">
+<span class="material-symbols-outlined group-hover:-translate-y-0.5 transition-transform text-[24px]">home</span>
+<span class="text-[10px] font-medium opacity-0 group-hover:opacity-100 transition-opacity absolute -bottom-5 bg-black px-2 py-0.5 rounded text-white hidden">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-12 rounded-full text-slate-400 hover:text-white transition-colors gap-1 group" href="#">
+<span class="material-symbols-outlined group-hover:-translate-y-0.5 transition-transform text-[24px]">explore</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-12 rounded-full text-slate-400 hover:text-white transition-colors gap-1 group relative" href="#">
+<div class="absolute top-2 right-4 size-2 bg-red-500 rounded-full border-2 border-[#101f22]"></div>
+<span class="material-symbols-outlined group-hover:-translate-y-0.5 transition-transform text-[24px]">calendar_month</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-12 rounded-full text-slate-400 hover:text-white transition-colors gap-1 group" href="#">
+<span class="material-symbols-outlined group-hover:-translate-y-0.5 transition-transform text-[24px]">chat_bubble</span>
+</a>
+<a class="flex flex-row items-center justify-center w-full h-12 rounded-full bg-white/10 text-white gap-2 transition-all shadow-inner border border-white/5 relative overflow-hidden" href="#">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent opacity-50"></div>
+<span class="material-symbols-outlined text-[24px] relative z-10 text-primary drop-shadow-[0_0_8px_rgba(19,200,236,0.8)]">person</span>
+<!-- Active Indicator dot below not needed with filled style, but requested active state styling -->
+</a>
+</div>
+</nav>
+</body></html>

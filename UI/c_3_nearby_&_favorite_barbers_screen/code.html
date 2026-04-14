@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nearby Barbers - Quick Cuts</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13c8ec",
+              "primary-dark": "#0ea5c4",
+              "background-light": "#f6f8f8",
+              "background-dark": "#101f22",
+              "surface-dark": "#1A2628",
+              "surface-light": "#ffffff",
+            },
+            fontFamily: {
+              "display": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            boxShadow: {
+              'glow': '0 0 15px rgba(19, 200, 236, 0.3)',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-nav {
+            background: rgba(26, 38, 40, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .live-dot {
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+        }
+        .live-dot-yellow {
+            animation: pulse-yellow 2s infinite;
+        }
+        @keyframes pulse-yellow {
+            0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(250, 204, 21, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+        }
+        .nav-item-active-indicator {
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background-color: #13c8ec;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #13c8ec;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen relative overflow-x-hidden antialiased selection:bg-primary selection:text-black">
+<header class="fixed top-0 left-0 right-0 z-40 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm pt-safe-top">
+<div class="flex items-center justify-between px-4 py-4 h-16 max-w-md mx-auto w-full">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</button>
+<h2 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Nearby Barbers</h2>
+</div>
+</header>
+<main class="pt-20 pb-32 px-4 max-w-md mx-auto w-full flex flex-col gap-5">
+<div class="flex gap-3 overflow-x-auto hide-scrollbar pb-1">
+<button class="px-4 py-1.5 rounded-full bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-white/10 text-xs font-semibold whitespace-nowrap active:scale-95 transition-transform text-slate-600 dark:text-gray-300 shadow-sm">
+            All Barbers
+        </button>
+<button class="px-4 py-1.5 rounded-full bg-primary text-black text-xs font-bold whitespace-nowrap shadow-glow active:scale-95 transition-transform">
+            Nearest
+        </button>
+<button class="px-4 py-1.5 rounded-full bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-white/10 text-xs font-semibold whitespace-nowrap active:scale-95 transition-transform text-slate-600 dark:text-gray-300 shadow-sm">
+            Top Rated
+        </button>
+<button class="px-4 py-1.5 rounded-full bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-white/10 text-xs font-semibold whitespace-nowrap active:scale-95 transition-transform text-slate-600 dark:text-gray-300 shadow-sm">
+            Wait Time
+        </button>
+</div>
+<div class="group relative flex flex-col gap-4 bg-white dark:bg-surface-dark p-4 rounded-[1.5rem] shadow-sm border border-slate-100 dark:border-white/5 active:scale-[0.99] transition-transform duration-200">
+<div class="flex items-start gap-4">
+<div class="relative shrink-0">
+<div class="h-14 w-14 rounded-full bg-cover bg-center border-2 border-white dark:border-[#2A3638] shadow-md" data-alt="Portrait of a male barber with a well-groomed beard" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD9CV92SrAwblU3nLqT3Awntc7qEuZLNSiq0YV-MVRF1mdUyVd1ADxfs1K1Dhd6LymVypvejVzfjmPmGLw2pK_PW1ezUKVI2SeA-jZ20GJ2GVWrXylnC6pwkKkRsWJgClZvKQ-H7XiQTeKSyJ-kj2lt2VvFBmb7p9Q27x1wjVJVotQfViFkH_M680zSVVXQtjMCoSDyJCxui8KcN67q2gnCATtcQQdo-flgYlzI9QB3upHcoUyAMDnjh5hDKhd8fC2il091YZyRLw');"></div>
+<div class="absolute -bottom-1 -right-1 bg-surface-dark rounded-full p-0.5 border border-white/10">
+<div class="bg-green-500 h-3 w-3 rounded-full live-dot"></div>
+</div>
+</div>
+<div class="flex flex-1 flex-col gap-1 min-w-0">
+<div class="flex items-center justify-between">
+<h3 class="text-base font-bold text-slate-900 dark:text-white truncate">Rahul Sharma</h3>
+<div class="flex items-center gap-1 bg-yellow-400/10 px-2 py-0.5 rounded-lg">
+<span class="material-symbols-outlined text-yellow-400 text-[14px] leading-none fill-1">star</span>
+<span class="text-xs font-bold text-yellow-500">4.9</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mt-1">
+<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 text-[10px] font-medium text-slate-500 dark:text-gray-400 border border-slate-200 dark:border-white/5">Fades</span>
+<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 text-[10px] font-medium text-slate-500 dark:text-gray-400 border border-slate-200 dark:border-white/5">Scissor Cut</span>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="flex h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
+<p class="text-xs font-medium text-green-600 dark:text-green-400">Wait Time: 15 min</p>
+</div>
+</div>
+</div>
+<button class="w-full h-11 bg-gradient-to-r from-primary to-[#1ad8f8] hover:to-primary text-black text-sm font-bold rounded-full flex items-center justify-center gap-2 shadow-glow transition-all">
+            Book Now
+        </button>
+</div>
+<div class="group relative flex flex-col gap-4 bg-white dark:bg-surface-dark p-4 rounded-[1.5rem] shadow-sm border border-slate-100 dark:border-white/5 active:scale-[0.99] transition-transform duration-200">
+<div class="flex items-start gap-4">
+<div class="relative shrink-0">
+<div class="h-14 w-14 rounded-full bg-cover bg-center border-2 border-white dark:border-[#2A3638] shadow-md" data-alt="Portrait of a serious barber looking at camera" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBNOYUBk8xlJHOt3-yH9NX5UwsL53PaDHts05Od_IdTrgKWJcQ1IfaV28WXZpGiidXPZ_rI9gq2HpmyY2wL8NGfKaPAuBVQxGcYaGveofT3kXkfmuoiYEykOeyeZzwzNMn4ns50E8971XUeA13_R3lqRmdvSjC6JBLJZlX6YHkkJEs3IFGjiKsURnadZQFvcBOP8FrzXeZlEXKt14eBnkOA7BF9j8m6qYLnoplpd76buYbnboXdPJx4aF65wJSEf0k2sqG0n4yyuQ');"></div>
+<div class="absolute -bottom-1 -right-1 bg-surface-dark rounded-full p-0.5 border border-white/10">
+<div class="bg-yellow-500 h-3 w-3 rounded-full live-dot-yellow"></div>
+</div>
+</div>
+<div class="flex flex-1 flex-col gap-1 min-w-0">
+<div class="flex items-center justify-between">
+<h3 class="text-base font-bold text-slate-900 dark:text-white truncate">David Miller</h3>
+<div class="flex items-center gap-1 bg-yellow-400/10 px-2 py-0.5 rounded-lg">
+<span class="material-symbols-outlined text-yellow-400 text-[14px] leading-none fill-1">star</span>
+<span class="text-xs font-bold text-yellow-500">4.7</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mt-1">
+<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 text-[10px] font-medium text-slate-500 dark:text-gray-400 border border-slate-200 dark:border-white/5">Beard Trim</span>
+<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 text-[10px] font-medium text-slate-500 dark:text-gray-400 border border-slate-200 dark:border-white/5">Hot Towel</span>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="flex h-2 w-2 rounded-full bg-yellow-500"></span>
+<p class="text-xs font-medium text-yellow-600 dark:text-yellow-500">Wait Time: 45 min</p>
+</div>
+</div>
+</div>
+<button class="w-full h-11 bg-gradient-to-r from-primary to-[#1ad8f8] hover:to-primary text-black text-sm font-bold rounded-full flex items-center justify-center gap-2 shadow-glow transition-all">
+            Book Now
+        </button>
+</div>
+<div class="group relative flex flex-col gap-4 bg-white dark:bg-surface-dark p-4 rounded-[1.5rem] shadow-sm border border-slate-100 dark:border-white/5 active:scale-[0.99] transition-transform duration-200">
+<div class="flex items-start gap-4">
+<div class="relative shrink-0">
+<div class="h-14 w-14 rounded-full bg-cover bg-center border-2 border-white dark:border-[#2A3638] shadow-md" data-alt="Portrait of a man in a black shirt" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDMC9O9qg2rABclb_Dohe9PbLYL5Oukh9DQh1SNG-DH6avxB_GefQ9ELar9OYJRmCfgKFRpt5huSSUzM7J5B1lmhAetoONp7IMUtT16Nx_VO3mqlKU9jVO8gkgkpb8BwSuuFg7gCXg-_AUFfeZzf7zzPDRnOABFp0qMa5HG3ZB_Gq3bHJGn0Fp-dZPJkQKABX8MxKtSgzRtCpNFHiLI-AuMnYoQC9KXXdDvo8G9AMN9ES5a-2aVE7_NZ5nzMl3gTnkh_LZBdFMGCw');"></div>
+<div class="absolute -bottom-1 -right-1 bg-surface-dark rounded-full p-0.5 border border-white/10">
+<div class="bg-green-500 h-3 w-3 rounded-full live-dot"></div>
+</div>
+</div>
+<div class="flex flex-1 flex-col gap-1 min-w-0">
+<div class="flex items-center justify-between">
+<h3 class="text-base font-bold text-slate-900 dark:text-white truncate">Marcus Johnson</h3>
+<div class="flex items-center gap-1 bg-yellow-400/10 px-2 py-0.5 rounded-lg">
+<span class="material-symbols-outlined text-yellow-400 text-[14px] leading-none fill-1">star</span>
+<span class="text-xs font-bold text-yellow-500">5.0</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mt-1">
+<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 text-[10px] font-medium text-slate-500 dark:text-gray-400 border border-slate-200 dark:border-white/5">Line Up</span>
+<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 text-[10px] font-medium text-slate-500 dark:text-gray-400 border border-slate-200 dark:border-white/5">Design</span>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="flex h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
+<p class="text-xs font-medium text-green-600 dark:text-green-400">Wait Time: 5 min</p>
+</div>
+</div>
+</div>
+<button class="w-full h-11 bg-gradient-to-r from-primary to-[#1ad8f8] hover:to-primary text-black text-sm font-bold rounded-full flex items-center justify-center gap-2 shadow-glow transition-all">
+            Book Now
+        </button>
+</div>
+<div class="group relative flex flex-col gap-4 bg-white dark:bg-surface-dark p-4 rounded-[1.5rem] shadow-sm border border-slate-100 dark:border-white/5 active:scale-[0.99] transition-transform duration-200">
+<div class="flex items-start gap-4">
+<div class="relative shrink-0">
+<div class="h-14 w-14 rounded-full bg-cover bg-center border-2 border-white dark:border-[#2A3638] shadow-md" data-alt="Portrait of a smiling female barber" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDolly8ugz93GPCeRwy9JNTTvc9QJAN1W1odpRNDm044GdJ3pWLKr17W015hxKY9bBJq08uF0dhnjvLHCxugKPN8SEKpM1jN7uLFZa5asyXKuhpvnfJyepAbVj3czpbAxIeR92B1boFNrA67_liFiPag-q-6tPrt_IE3PxycAR99czEgPDxjmuWu_urNCbk4R7lyiT6KjAbhcnzZn7C-uxexfsMPENk1xf437Wze2DrGEy3DiOvXxP9e9Y8WnCW0OFfeHiWr3xnug');"></div>
+<div class="absolute -bottom-1 -right-1 bg-surface-dark rounded-full p-0.5 border border-white/10">
+<div class="bg-green-500 h-3 w-3 rounded-full live-dot"></div>
+</div>
+</div>
+<div class="flex flex-1 flex-col gap-1 min-w-0">
+<div class="flex items-center justify-between">
+<h3 class="text-base font-bold text-slate-900 dark:text-white truncate">Elena Rodriguez</h3>
+<div class="flex items-center gap-1 bg-yellow-400/10 px-2 py-0.5 rounded-lg">
+<span class="material-symbols-outlined text-yellow-400 text-[14px] leading-none fill-1">star</span>
+<span class="text-xs font-bold text-yellow-500">4.8</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mt-1">
+<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 text-[10px] font-medium text-slate-500 dark:text-gray-400 border border-slate-200 dark:border-white/5">Styling</span>
+<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 text-[10px] font-medium text-slate-500 dark:text-gray-400 border border-slate-200 dark:border-white/5">Coloring</span>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="flex h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
+<p class="text-xs font-medium text-green-600 dark:text-green-400">Wait Time: 20 min</p>
+</div>
+</div>
+</div>
+<button class="w-full h-11 bg-gradient-to-r from-primary to-[#1ad8f8] hover:to-primary text-black text-sm font-bold rounded-full flex items-center justify-center gap-2 shadow-glow transition-all">
+            Book Now
+        </button>
+</div>
+</main>
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[400px] z-50 glass-nav rounded-full px-6 py-4 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)]">
+<ul class="flex justify-between items-end w-full px-2">
+<li class="relative">
+<a class="flex flex-col items-center gap-1.5 group" href="#">
+<span class="material-symbols-outlined text-[26px] text-[#9ca3af] group-hover:text-white transition-colors">home</span>
+<span class="text-[11px] font-medium text-[#9ca3af] group-hover:text-white transition-colors tracking-wide">Home</span>
+</a>
+</li>
+<li class="relative -top-1">
+<a class="flex flex-col items-center gap-1.5 group" href="#">
+<div class="relative flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-[#13c8ec] to-[#0070f3] shadow-[0_0_15px_rgba(19,200,236,0.5)]">
+<span class="material-symbols-outlined text-[26px] text-white">explore</span>
+</div>
+<span class="text-[11px] font-bold text-white tracking-wide">Explore</span>
+<div class="nav-item-active-indicator"></div>
+</a>
+</li>
+<li class="relative">
+<a class="flex flex-col items-center gap-1.5 group" href="#">
+<span class="material-symbols-outlined text-[26px] text-[#9ca3af] group-hover:text-white transition-colors">calendar_month</span>
+<span class="text-[11px] font-medium text-[#9ca3af] group-hover:text-white transition-colors tracking-wide">Bookings</span>
+</a>
+</li>
+<li class="relative">
+<a class="flex flex-col items-center gap-1.5 group" href="#">
+<div class="relative">
+<span class="material-symbols-outlined text-[26px] text-[#9ca3af] group-hover:text-white transition-colors">chat_bubble</span>
+<span class="absolute top-0 right-0 w-2.5 h-2.5 bg-red-500 border-2 border-[#1A2628] rounded-full"></span>
+</div>
+<span class="text-[11px] font-medium text-[#9ca3af] group-hover:text-white transition-colors tracking-wide">Messages</span>
+</a>
+</li>
+<li class="relative">
+<a class="flex flex-col items-center gap-1.5 group" href="#">
+<span class="material-symbols-outlined text-[26px] text-[#9ca3af] group-hover:text-white transition-colors">person</span>
+<span class="text-[11px] font-medium text-[#9ca3af] group-hover:text-white transition-colors tracking-wide">Profile</span>
+</a>
+</li>
+</ul>
+</nav>
+
+</body></html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile Setup</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#06d0f9",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f1f23",
+                        "surface-dark": "#2a3447",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .glow-border {
+            box-shadow: 0 0 20px -5px rgba(6, 208, 249, 0.4);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #06d0f9 0%, #04b0d3 100%);
+        }select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display antialiased">
+<div class="relative flex h-full min-h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden text-slate-900 dark:text-white">
+<div class="flex items-center p-4 pb-2 justify-between pt-6">
+<div class="w-12"></div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Profile Setup</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex items-center justify-center rounded-full bg-transparent text-slate-900 dark:text-white p-2 hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">light_mode</span>
+</button>
+</div>
+</div>
+<div class="flex-1 flex flex-col px-6 pb-32">
+<div class="flex flex-col items-center justify-center pt-6 pb-6">
+<div class="relative group cursor-pointer">
+<div class="w-32 h-32 rounded-full border-2 border-primary p-1 glow-border">
+<div class="w-full h-full rounded-full bg-cover bg-center overflow-hidden" data-alt="Portrait of a young man smiling, used as a user avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDGg2FCxF8od2VvGoU2QDNz5DIs4GlyOWWvYtGRmRpMc57yLBEXStQ2uBLMgHG83IP2boEq0NyCbybsd6kUuQKNWRvEVm8lRbpfROzrvbObF8tH_Z7gGrbGZLrMHmrAkhWlQkHL1g_HVPaBjff7k4YDZjOnWCJ0IzHdikFlFDVe_HkS73WYYRC1WGeIZv8Mb7aT3VJL5Ur9NskSdTBm18mxmqmNISW78fy3cvBLMKENZxnTodOxB2DyTeTjkQWn0cske4aGSHs9Wg");'>
+</div>
+</div>
+<div class="absolute bottom-0 right-0 translate-x-1 -translate-y-1">
+<div class="h-10 w-10 rounded-full bg-surface-dark border-2 border-background-dark flex items-center justify-center shadow-lg text-primary">
+<span class="material-symbols-outlined" style="font-size: 20px;">photo_camera</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-center text-center gap-2 mb-8">
+<h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Update Profile</h1>
+<p class="text-base font-medium text-slate-500 dark:text-slate-400 max-w-[280px]">
+                    Almost there! Complete your details below to personalize your experience.
+                </p>
+</div>
+<div class="flex flex-col gap-4 w-full max-w-[480px] mx-auto mb-8">
+<div class="relative group">
+<div class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined">person</span>
+</div>
+<input class="w-full h-14 pl-12 pr-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#2a3447] text-base font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all shadow-sm" placeholder="Full Name" type="text"/>
+</div>
+<div class="relative group">
+<div class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<input class="w-full h-14 pl-12 pr-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#2a3447] text-base font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all shadow-sm" placeholder="Email Address" type="email"/>
+</div>
+<div class="relative group">
+<div class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined">loyalty</span>
+</div>
+<input class="w-full h-14 pl-12 pr-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#2a3447] text-base font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all shadow-sm" placeholder="Referral Code (Optional)" type="text"/>
+</div>
+</div>
+<div class="w-full max-w-[480px] mx-auto">
+<div class="rounded-3xl bg-white dark:bg-[#2a3447]/60 border border-slate-200 dark:border-white/5 p-5 glass-effect flex flex-col gap-6 shadow-sm">
+<h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">badge</span>
+                        Professional Details
+                    </h3>
+<div class="flex gap-4">
+<div class="flex-1 flex flex-col gap-2">
+<label class="text-xs font-bold text-slate-700 dark:text-slate-300 ml-1">ROLE</label>
+<div class="relative group">
+<select class="w-full h-12 pl-4 pr-10 rounded-xl bg-slate-50 dark:bg-[#2a3447] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-all cursor-pointer">
+<option>Barber</option>
+<option>Hair Stylist</option>
+<option>Colorist</option>
+<option>Salon Manager</option>
+</select>
+<div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+<div class="w-[35%] flex flex-col gap-2">
+<label class="text-xs font-bold text-slate-700 dark:text-slate-300 ml-1">EXPERIENCE</label>
+<div class="relative">
+<input class="w-full h-12 pl-4 pr-2 rounded-xl bg-slate-50 dark:bg-[#2a3447] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-all placeholder:font-normal" placeholder="Yrs" type="number"/>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<label class="text-xs font-bold text-slate-700 dark:text-slate-300 ml-1">SPECIALTIES</label>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-primary/10 dark:bg-primary/20 border border-primary/30 dark:border-primary/50 text-primary text-xs font-bold flex items-center gap-1.5 transition-all hover:bg-primary/20 hover:border-primary">
+                                Fades <span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg bg-primary/10 dark:bg-primary/20 border border-primary/30 dark:border-primary/50 text-primary text-xs font-bold flex items-center gap-1.5 transition-all hover:bg-primary/20 hover:border-primary">
+                                Beard Trims <span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#2a3447] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 text-xs font-semibold hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/30 transition-colors">
+                                Coloring
+                            </button>
+<button class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#2a3447] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 text-xs font-semibold hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/30 transition-colors">
+                                Scissor Cut
+                            </button>
+<button class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#2a3447] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 text-xs font-semibold hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/30 transition-colors">
+                                Designs
+                            </button>
+<button class="px-3 py-1.5 rounded-lg border border-dashed border-slate-300 dark:border-white/20 text-slate-500 dark:text-slate-500 text-xs font-semibold flex items-center gap-1 hover:text-primary hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span> Add
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 left-0 w-full p-6 bg-gradient-to-t from-background-light dark:from-background-dark via-background-light/95 dark:via-background-dark/95 to-transparent z-10">
+<button class="w-full max-w-[480px] mx-auto primary-gradient h-14 rounded-full flex items-center justify-center gap-2 text-white shadow-lg shadow-primary/25 transition-transform active:scale-[0.98] hover:shadow-primary/40">
+<span class="text-lg font-bold">Continue</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+
+</body></html>

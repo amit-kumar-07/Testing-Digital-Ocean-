@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Notification Settings</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13c8ec",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101f22",
+                        "card-dark": "#1c2628",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101f22; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #283639; 
+            border-radius: 3px;
+        }
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(28, 38, 40, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-nav {
+            background: rgba(16, 31, 34, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased min-h-screen pb-32">
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm pt-2 pb-2">
+<div class="flex items-center justify-between px-4 py-3">
+<button class="flex size-10 items-center justify-center rounded-full text-white hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-2xl">chevron_left</span>
+</button>
+<h2 class="text-lg font-bold tracking-tight text-center flex-1">Notifications</h2>
+<div class="size-10"></div> <!-- Spacer for balance -->
+</div>
+</header>
+<!-- Main Content -->
+<main class="px-4 pt-4 flex flex-col gap-8 max-w-md mx-auto w-full">
+<!-- Group 1: Queue & Appointments -->
+<section>
+<h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-3 ml-2">Queue &amp; Appointments</h3>
+<div class="glass-panel rounded-[24px] overflow-hidden">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-5 border-b border-white/5">
+<div class="flex flex-col pr-4">
+<p class="text-white text-base font-semibold leading-tight">Queue Updates</p>
+<p class="text-slate-400 text-sm font-medium leading-snug mt-1">Get notified when you're next in the chair.</p>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[30px] w-[50px] cursor-pointer items-center rounded-full border-none bg-[#283639] p-1 transition-colors duration-200 has-[:checked]:bg-primary">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-all duration-200 peer-checked:translate-x-[20px]"></div>
+</label>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-5">
+<div class="flex flex-col pr-4">
+<p class="text-white text-base font-semibold leading-tight">Booking Reminders</p>
+<p class="text-slate-400 text-sm font-medium leading-snug mt-1">Alerts 1 hour before your scheduled cut.</p>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[30px] w-[50px] cursor-pointer items-center rounded-full border-none bg-[#283639] p-1 transition-colors duration-200 has-[:checked]:bg-primary">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-all duration-200 peer-checked:translate-x-[20px]"></div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Group 2: Marketing -->
+<section>
+<h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-3 ml-2">Marketing</h3>
+<div class="glass-panel rounded-[24px] overflow-hidden">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-5 border-b border-white/5">
+<div class="flex flex-col pr-4">
+<p class="text-white text-base font-semibold leading-tight">New Offers</p>
+<p class="text-slate-400 text-sm font-medium leading-snug mt-1">Discounts and seasonal promotions.</p>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[30px] w-[50px] cursor-pointer items-center rounded-full border-none bg-[#283639] p-1 transition-colors duration-200 has-[:checked]:bg-primary">
+<input class="peer sr-only" type="checkbox"/>
+<div class="h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-all duration-200 peer-checked:translate-x-[20px]"></div>
+</label>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-5">
+<div class="flex flex-col pr-4">
+<p class="text-white text-base font-semibold leading-tight">Announcements</p>
+<p class="text-slate-400 text-sm font-medium leading-snug mt-1">Shop news and holiday hours.</p>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[30px] w-[50px] cursor-pointer items-center rounded-full border-none bg-[#283639] p-1 transition-colors duration-200 has-[:checked]:bg-primary">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-all duration-200 peer-checked:translate-x-[20px]"></div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Group 3: Community -->
+<section>
+<h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-3 ml-2">Community</h3>
+<div class="glass-panel rounded-[24px] overflow-hidden">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-5 border-b border-white/5">
+<div class="flex flex-col pr-4">
+<p class="text-white text-base font-semibold leading-tight">Review Replies</p>
+<p class="text-slate-400 text-sm font-medium leading-snug mt-1">When a barber replies to your feedback.</p>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[30px] w-[50px] cursor-pointer items-center rounded-full border-none bg-[#283639] p-1 transition-colors duration-200 has-[:checked]:bg-primary">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-all duration-200 peer-checked:translate-x-[20px]"></div>
+</label>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-5">
+<div class="flex flex-col pr-4">
+<p class="text-white text-base font-semibold leading-tight">Helpful Tips</p>
+<p class="text-slate-400 text-sm font-medium leading-snug mt-1">Hair care advice and styling tricks.</p>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[30px] w-[50px] cursor-pointer items-center rounded-full border-none bg-[#283639] p-1 transition-colors duration-200 has-[:checked]:bg-primary">
+<input class="peer sr-only" type="checkbox"/>
+<div class="h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-all duration-200 peer-checked:translate-x-[20px]"></div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<div class="h-6"></div> <!-- Extra bottom spacer -->
+</main>
+<!-- Floating Navigation -->
+<div class="fixed bottom-6 left-0 right-0 flex justify-center z-50 pointer-events-none">
+<nav class="glass-nav px-2 py-2 rounded-full pointer-events-auto flex items-center gap-1 sm:gap-4 shadow-2xl">
+<!-- Home -->
+<button class="flex flex-col items-center justify-center size-[60px] rounded-full text-slate-400 hover:text-white hover:bg-white/5 transition-all group">
+<span class="material-symbols-outlined text-[24px] mb-0.5 group-hover:scale-110 transition-transform">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<!-- Explore -->
+<button class="flex flex-col items-center justify-center size-[60px] rounded-full text-slate-400 hover:text-white hover:bg-white/5 transition-all group">
+<span class="material-symbols-outlined text-[24px] mb-0.5 group-hover:scale-110 transition-transform">explore</span>
+<span class="text-[10px] font-medium">Explore</span>
+</button>
+<!-- Bookings -->
+<button class="flex flex-col items-center justify-center size-[60px] rounded-full text-slate-400 hover:text-white hover:bg-white/5 transition-all group">
+<span class="material-symbols-outlined text-[24px] mb-0.5 group-hover:scale-110 transition-transform">calendar_month</span>
+<span class="text-[10px] font-medium">Bookings</span>
+</button>
+<!-- Messages -->
+<button class="flex flex-col items-center justify-center size-[60px] rounded-full text-slate-400 hover:text-white hover:bg-white/5 transition-all group">
+<span class="material-symbols-outlined text-[24px] mb-0.5 group-hover:scale-110 transition-transform">chat</span>
+<span class="text-[10px] font-medium">Messages</span>
+</button>
+<!-- Profile (Active) -->
+<button class="flex flex-col items-center justify-center size-[60px] rounded-full bg-white/5 text-primary relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary/10 rounded-full blur-md"></div>
+<span class="material-symbols-outlined text-[24px] mb-0.5 fill-1 relative z-10 font-bold" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-[10px] font-bold relative z-10">Profile</span>
+</button>
+</nav>
+</div>
+</body></html>

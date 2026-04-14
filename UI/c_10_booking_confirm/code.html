@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Booking Success</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13c8ec",
+                        "background-dark": "#0a0e1a",
+                        "surface-glass": "rgba(255, 255, 255, 0.05)",
+                        "surface-glass-highlight": "rgba(255, 255, 255, 0.1)",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "lg": "16px",
+                        "xl": "20px",
+                        "2xl": "24px",
+                        "3xl": "32px",
+                        "full": "9999px"
+                    },
+                    backdropBlur: {
+                        "xs": "2px",
+                    },
+                    animation: {
+                        'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'success-pop': 'success-pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                    },
+                    keyframes: {
+                        'pulse-glow': {
+                            '0%, 100%': { boxShadow: '0 0 15px rgba(19, 200, 236, 0.1)' },
+                            '50%': { boxShadow: '0 0 25px rgba(19, 200, 236, 0.4)' },
+                        },
+                        'success-pop': {
+                            '0%': { transform: 'scale(0.5)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-panel-active {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .glass-nav {
+            background: rgba(10, 14, 26, 0.9);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5);
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display min-h-screen antialiased selection:bg-primary selection:text-background-dark overflow-x-hidden pb-32 flex flex-col relative">
+<div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+<div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-primary/10 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[400px] h-[400px] bg-purple-500/10 rounded-full blur-[100px]"></div>
+</div>
+<main class="flex-1 flex flex-col items-center justify-center px-6 w-full max-w-md mx-auto pt-10">
+<div class="relative mb-8 animate-success-pop">
+<div class="absolute inset-0 bg-green-500 blur-[50px] opacity-20 rounded-full animate-pulse-glow"></div>
+<div class="size-28 rounded-full bg-gradient-to-tr from-green-500 to-emerald-400 flex items-center justify-center shadow-[0_0_40px_rgba(16,185,129,0.4)] border-4 border-background-dark relative z-10">
+<span class="material-symbols-outlined text-white text-[64px] font-bold">check</span>
+</div>
+<div class="absolute top-0 right-0 size-3 bg-green-300 rounded-full animate-ping"></div>
+<div class="absolute bottom-2 left-2 size-2 bg-green-300 rounded-full animate-pulse delay-75"></div>
+</div>
+<h1 class="text-3xl font-bold text-center mb-2 tracking-tight">Booking Confirmed!</h1>
+<p class="text-gray-400 text-sm font-medium mb-8 bg-white/5 px-4 py-1.5 rounded-full border border-white/5 backdrop-blur-sm">
+            Booking ID <span class="text-white font-mono tracking-wide ml-1 font-bold">#QC-8821</span>
+</p>
+<div class="glass-panel w-full rounded-3xl p-5 mb-8 border border-white/10 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-40 h-40 bg-primary/10 blur-[50px] rounded-full -mr-10 -mt-10 pointer-events-none"></div>
+<div class="flex items-center gap-4 mb-5 relative z-10">
+<div class="size-14 rounded-full bg-cover bg-center border-2 border-white/10 shadow-lg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBm1TOACtVgWt4mEU6cbqpk4PM2S7a9XjHMCY4HK8ixcssoXmNZLxuYZSCFUamUQiWjAlopn2WhVDwYMQ0COv4Kg27Y8WCUOkmoAVCa6q9_ZZC6--8l4EK8aVz0LyhROx23qcCXOxc450Ow50nHielUvL9tW3_Ws8uCRDbEZVfWDe0mAqNeDC6tSfuyE6EgLBdVQOQ5c_G89UMEPYqZnaHlPsdA4vUaslhrxbHVEKhzo34a_AIxmH6QwcsmBe-uGNBS_JCk8lSUBA');"></div>
+<div>
+<h3 class="font-bold text-lg leading-tight">Rahul's Barbershop</h3>
+<div class="flex items-center text-gray-400 text-xs gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-primary">location_on</span>
+<span>Downtown, NY</span>
+</div>
+</div>
+</div>
+<div class="h-px w-full bg-white/10 mb-5"></div>
+<div class="grid grid-cols-2 gap-y-5 gap-x-2 relative z-10">
+<div>
+<p class="text-[10px] text-gray-400 uppercase font-bold tracking-wider mb-1">Date</p>
+<p class="font-bold text-sm">Today, Oct 24</p>
+</div>
+<div>
+<p class="text-[10px] text-gray-400 uppercase font-bold tracking-wider mb-1">Time</p>
+<p class="font-bold text-sm text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                        4:30 PM
+                    </p>
+</div>
+<div>
+<p class="text-[10px] text-gray-400 uppercase font-bold tracking-wider mb-1">Service</p>
+<p class="font-bold text-sm">Skin Fade &amp; Beard</p>
+</div>
+<div>
+<p class="text-[10px] text-gray-400 uppercase font-bold tracking-wider mb-1">Professional</p>
+<p class="font-bold text-sm">Rahul</p>
+</div>
+</div>
+</div>
+<div class="w-full flex flex-col gap-3 mb-8">
+<button class="w-full py-4 rounded-xl bg-gradient-to-r from-primary to-cyan-400 text-background-dark font-bold text-base shadow-[0_0_20px_rgba(19,200,236,0.3)] hover:shadow-[0_0_30px_rgba(19,200,236,0.5)] transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">confirmation_number</span>
+                View Live Queue Ticket
+            </button>
+<button class="w-full py-4 rounded-xl border border-white/20 text-white font-bold text-base hover:bg-white/5 transition-colors active:scale-[0.98]">
+                Return Home
+            </button>
+</div>
+</main>
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-sm z-50">
+<nav class="glass-nav rounded-full px-2 py-4 flex justify-between items-end relative overflow-visible">
+<a class="flex flex-col items-center justify-end w-full group text-gray-400 hover:text-white transition-colors pb-1" href="#">
+<div class="size-10 rounded-full bg-white/5 flex items-center justify-center mb-1 group-hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[22px]">home</span>
+</div>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center justify-end w-full group text-gray-400 hover:text-white transition-colors pb-1" href="#">
+<div class="size-10 rounded-full bg-white/5 flex items-center justify-center mb-1 group-hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[22px]">explore</span>
+</div>
+<span class="text-[10px] font-medium">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-end w-full group relative -top-3" href="#">
+<div class="size-12 rounded-full bg-gradient-to-tr from-cyan-600 to-primary flex items-center justify-center shadow-[0_0_15px_rgba(19,200,236,0.5)] group-hover:shadow-[0_0_25px_rgba(19,200,236,0.7)] transition-all">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1, 'wght' 600;">calendar_month</span>
+</div>
+<span class="text-[12px] font-bold text-white mt-1 absolute -bottom-6">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-end w-full group text-gray-400 hover:text-white transition-colors pb-1 relative" href="#">
+<div class="size-10 rounded-full bg-white/5 flex items-center justify-center mb-1 group-hover:bg-white/10 transition-colors relative">
+<span class="material-symbols-outlined text-[22px]">chat</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border border-background-dark"></span>
+</div>
+<span class="text-[10px] font-medium">Messages</span>
+</a>
+<a class="flex flex-col items-center justify-end w-full group text-gray-400 hover:text-white transition-colors pb-1" href="#">
+<div class="size-10 rounded-full bg-white/5 flex items-center justify-center mb-1 group-hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[22px]">person</span>
+</div>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</nav>
+</div>
+
+</body></html>

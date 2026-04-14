@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quick Cuts - Notifications</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13c8ec",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101f22",
+                        "surface-dark": "#1c2527",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "2rem", 
+                        "xl": "3rem", 
+                        "full": "9999px"
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-nav {
+            background: rgba(28, 37, 39, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .text-gradient-cyan {
+            background: linear-gradient(135deg, #13c8ec 0%, #0b8fa9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gradient-cyan {
+            background: linear-gradient(135deg, #13c8ec 0%, #0b8fa9 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col antialiased selection:bg-primary/30">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-30 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm pt-safe-top">
+<div class="flex items-center justify-between p-4 pb-2">
+<h1 class="text-neutral-900 dark:text-white text-2xl font-extrabold leading-tight tracking-tight">
+                Notifications
+            </h1>
+<button class="flex items-center justify-center h-10 w-10 rounded-full text-neutral-900 dark:text-white hover:bg-neutral-200 dark:hover:bg-surface-dark transition-colors">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+</button>
+</div>
+<!-- Filter Pills -->
+<div class="flex gap-3 px-4 pb-4 overflow-x-auto no-scrollbar w-full">
+<button class="flex shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary h-9 px-5 transition-transform active:scale-95">
+<p class="text-background-dark text-sm font-bold leading-normal">All</p>
+</button>
+<button class="flex shrink-0 items-center justify-center gap-x-2 rounded-full bg-neutral-200 dark:bg-surface-dark h-9 px-5 border border-transparent dark:border-white/5 transition-transform active:scale-95">
+<p class="text-neutral-700 dark:text-gray-300 text-sm font-medium leading-normal">Appointments</p>
+</button>
+<button class="flex shrink-0 items-center justify-center gap-x-2 rounded-full bg-neutral-200 dark:bg-surface-dark h-9 px-5 border border-transparent dark:border-white/5 transition-transform active:scale-95">
+<p class="text-neutral-700 dark:text-gray-300 text-sm font-medium leading-normal">Promos</p>
+</button>
+<button class="flex shrink-0 items-center justify-center gap-x-2 rounded-full bg-neutral-200 dark:bg-surface-dark h-9 px-5 border border-transparent dark:border-white/5 transition-transform active:scale-95">
+<p class="text-neutral-700 dark:text-gray-300 text-sm font-medium leading-normal">System</p>
+</button>
+</div>
+<!-- Gradient Line Separator -->
+<div class="h-px w-full bg-gradient-to-r from-transparent via-neutral-300 dark:via-white/10 to-transparent"></div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col relative w-full pb-32">
+<!-- SECTION 1: Empty State (Simulated as current view) -->
+<section class="flex flex-col items-center justify-center px-6 py-12 min-h-[40vh]">
+<!-- Illustration -->
+<div class="relative group">
+<!-- Glowing effect behind the circle -->
+<div class="absolute -inset-1 bg-primary/20 rounded-full blur-xl opacity-70 group-hover:opacity-100 transition duration-1000"></div>
+<div class="relative flex items-center justify-center h-28 w-28 bg-surface-dark rounded-full border border-primary/20 shadow-[0_0_30px_-10px_rgba(19,200,236,0.3)]">
+<span class="material-symbols-outlined text-primary text-[48px] font-bold" style="font-variation-settings: 'wght' 700;">question_mark</span>
+</div>
+</div>
+<!-- Text Content -->
+<div class="flex flex-col items-center gap-3 mt-8 max-w-[280px] text-center">
+<h2 class="text-neutral-900 dark:text-white text-xl font-bold leading-tight">
+                    All Caught Up!
+                </h2>
+<p class="text-neutral-500 dark:text-gray-400 text-sm font-medium leading-relaxed">
+                    No new alerts for now. Check back later for updates on your cuts.
+                </p>
+</div>
+</section>
+<!-- Spacer / Divider for design demo purposes -->
+<div class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="h-px flex-1 bg-neutral-200 dark:bg-white/10"></div>
+<span class="text-xs uppercase tracking-widest text-neutral-400 font-semibold">Loading State Preview</span>
+<div class="h-px flex-1 bg-neutral-200 dark:bg-white/10"></div>
+</div>
+</div>
+<!-- SECTION 2: Loading State (Simulating fetching older items) -->
+<section class="flex flex-col gap-4 px-4">
+<!-- Skeleton Card 1 -->
+<div class="flex w-full p-4 gap-4 bg-white dark:bg-surface-dark rounded-2xl border border-neutral-100 dark:border-white/5 shadow-sm">
+<!-- Avatar Skeleton -->
+<div class="shrink-0 h-12 w-12 rounded-full bg-neutral-200 dark:bg-white/10 animate-pulse"></div>
+<!-- Text Skeletons -->
+<div class="flex flex-col justify-center flex-1 gap-3">
+<div class="h-4 w-3/4 bg-neutral-200 dark:bg-white/10 rounded-full animate-pulse"></div>
+<div class="h-3 w-1/2 bg-neutral-200 dark:bg-white/5 rounded-full animate-pulse"></div>
+</div>
+</div>
+<!-- Skeleton Card 2 -->
+<div class="flex w-full p-4 gap-4 bg-white dark:bg-surface-dark rounded-2xl border border-neutral-100 dark:border-white/5 shadow-sm">
+<div class="shrink-0 h-12 w-12 rounded-full bg-neutral-200 dark:bg-white/10 animate-pulse delay-75"></div>
+<div class="flex flex-col justify-center flex-1 gap-3">
+<div class="h-4 w-2/3 bg-neutral-200 dark:bg-white/10 rounded-full animate-pulse delay-75"></div>
+<div class="h-3 w-1/3 bg-neutral-200 dark:bg-white/5 rounded-full animate-pulse delay-75"></div>
+</div>
+</div>
+<!-- Skeleton Card 3 -->
+<div class="flex w-full p-4 gap-4 bg-white dark:bg-surface-dark rounded-2xl border border-neutral-100 dark:border-white/5 shadow-sm">
+<div class="shrink-0 h-12 w-12 rounded-full bg-neutral-200 dark:bg-white/10 animate-pulse delay-150"></div>
+<div class="flex flex-col justify-center flex-1 gap-3">
+<div class="h-4 w-5/6 bg-neutral-200 dark:bg-white/10 rounded-full animate-pulse delay-150"></div>
+<div class="h-3 w-1/2 bg-neutral-200 dark:bg-white/5 rounded-full animate-pulse delay-150"></div>
+</div>
+</div>
+<!-- Skeleton Card 4 -->
+<div class="flex w-full p-4 gap-4 bg-white dark:bg-surface-dark rounded-2xl border border-neutral-100 dark:border-white/5 shadow-sm opacity-60">
+<div class="shrink-0 h-12 w-12 rounded-full bg-neutral-200 dark:bg-white/10 animate-pulse delay-200"></div>
+<div class="flex flex-col justify-center flex-1 gap-3">
+<div class="h-4 w-1/2 bg-neutral-200 dark:bg-white/10 rounded-full animate-pulse delay-200"></div>
+<div class="h-3 w-1/4 bg-neutral-200 dark:bg-white/5 rounded-full animate-pulse delay-200"></div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Navigation Bar -->
+<nav class="fixed bottom-6 left-4 right-4 z-50">
+<div class="glass-nav h-[72px] w-full rounded-full flex items-center justify-between px-2 shadow-2xl">
+<!-- Home -->
+<a class="flex flex-1 flex-col items-center justify-center gap-1 h-full group" href="#">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors text-[26px]">home</span>
+<span class="text-[10px] font-semibold text-gray-500 group-hover:text-primary transition-colors">Home</span>
+</a>
+<!-- Explore -->
+<a class="flex flex-1 flex-col items-center justify-center gap-1 h-full group" href="#">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors text-[26px]">explore</span>
+<span class="text-[10px] font-semibold text-gray-500 group-hover:text-primary transition-colors">Explore</span>
+</a>
+<!-- Bookings -->
+<a class="flex flex-1 flex-col items-center justify-center gap-1 h-full group" href="#">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors text-[26px]">calendar_month</span>
+<span class="text-[10px] font-semibold text-gray-500 group-hover:text-primary transition-colors">Bookings</span>
+</a>
+<!-- Messages -->
+<a class="flex flex-1 flex-col items-center justify-center gap-1 h-full group" href="#">
+<div class="relative">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors text-[26px]">chat_bubble</span>
+<span class="absolute top-0 right-0 h-2.5 w-2.5 bg-red-500 rounded-full border-2 border-[#1c2527]"></span>
+</div>
+<span class="text-[10px] font-semibold text-gray-500 group-hover:text-primary transition-colors">Messages</span>
+</a>
+<!-- Profile (Active) -->
+<a class="flex flex-1 flex-col items-center justify-center gap-1 h-full relative" href="#">
+<!-- Active Indicator Glow -->
+<div class="absolute inset-0 bg-primary/10 rounded-full scale-75 blur-md"></div>
+<span class="material-symbols-outlined text-primary text-[26px] fill-current" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-[10px] font-bold text-primary">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Background Decoration Gradient for depth -->
+<div class="fixed top-0 left-0 w-full h-[30vh] bg-gradient-to-b from-primary/5 to-transparent pointer-events-none z-0"></div>
+</body></html>

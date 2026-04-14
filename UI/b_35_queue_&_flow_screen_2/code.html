@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Queue &amp; Flow - Quick Cuts</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#06d0f9",
+                        "primary-dark": "#04a6c7",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f1f23",
+                        "glass-border": "rgba(255, 255, 255, 0.1)",
+                        "glass-bg": "rgba(255, 255, 255, 0.03)",
+                        "glass-bg-active": "rgba(255, 255, 255, 0.08)",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "1.5rem", 
+                        "xl": "2rem", 
+                        "2xl": "3rem",
+                        "full": "9999px"
+                    },
+                    backdropBlur: {
+                        "xs": "2px",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-nav {
+            background: rgba(15, 31, 35, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+<style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white selection:bg-primary selection:text-black min-h-screen relative overflow-hidden">
+<div class="flex flex-col h-full w-full pb-24 overflow-y-auto no-scrollbar">
+<header class="sticky top-0 z-30 flex items-center justify-between p-5 bg-background-dark/80 backdrop-blur-md border-b border-white/5">
+<button class="flex items-center justify-center h-10 px-4 rounded-full border border-white/20 text-white hover:bg-white/5 transition-colors text-sm font-semibold">
+                Today
+            </button>
+<h2 class="text-xl font-extrabold tracking-tight text-white text-center">Queue &amp; Flow</h2>
+<button class="flex items-center justify-center h-10 pl-3 pr-4 rounded-full bg-gradient-to-r from-[#06d0f9] to-[#04a6c7] text-background-dark font-bold shadow-lg shadow-cyan-900/20 hover:shadow-cyan-500/30 transition-shadow gap-1">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span class="text-sm">Walk-in</span>
+</button>
+</header>
+<section class="flex gap-4 p-5 pb-2 overflow-x-auto no-scrollbar snap-x snap-mandatory">
+<div class="glass-card flex-none w-[170px] snap-center rounded-2xl p-4 flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/10 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
+<div class="flex justify-between items-start">
+<div class="p-2 rounded-full bg-white/5">
+<span class="material-symbols-outlined text-primary text-[20px]">groups</span>
+</div>
+<div class="flex items-center gap-1.5 bg-orange-500/20 px-2 py-0.5 rounded-full border border-orange-500/20">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
+</span>
+<span class="text-[10px] font-bold text-orange-400 tracking-wider">LIVE</span>
+</div>
+</div>
+<div>
+<p class="text-white/60 text-xs font-medium mb-1">Live Queue</p>
+<div class="flex items-baseline gap-2">
+<p class="text-3xl font-bold text-white">2 <span class="text-base font-medium text-white/50">ppl</span></p>
+</div>
+</div>
+</div>
+<div class="glass-card flex-none w-[170px] snap-center rounded-2xl p-4 flex flex-col justify-between h-32 relative overflow-hidden">
+<div class="flex justify-between items-start">
+<div class="p-2 rounded-full bg-white/5">
+<span class="material-symbols-outlined text-primary text-[20px]">schedule</span>
+</div>
+<div class="flex items-center gap-1 text-white/40">
+<span class="material-symbols-outlined text-[16px]">trending_down</span>
+</div>
+</div>
+<div>
+<p class="text-white/60 text-xs font-medium mb-1">Est. Wait</p>
+<div class="flex items-baseline gap-2">
+<p class="text-3xl font-bold text-white">~15 <span class="text-base font-medium text-white/50">min</span></p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-4 pl-5 overflow-x-auto no-scrollbar flex gap-4">
+<div class="flex flex-col items-center gap-2 group cursor-pointer min-w-[70px]">
+<div class="relative p-0.5 rounded-full border-2 border-green-500/50">
+<div class="w-12 h-12 rounded-full bg-cover bg-center" data-alt="Portrait of barber Rahul" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCEavCPz6LjGKWj0L7wXMdTGpr6vKvQfu4e10QvddL7QUsmp9rKt-Vw5Nzp5DMor1RJHJ_j1TQRYaXeitzo8dtOOfV52JuZhb1kAKdotvTuIBEPR1ZpJGBLWy2LFTHcIz2evu5sKBBKv6f5cLKbAtGFn0LpCzis1K5beRmByvWhE8gOeGbsry3yf0sNgKU5QVxtElYrRaO7LkfMwQiXtv6fgMoyKEbmDxMah3vKgfVUBqCXw3pemVktGHSGCeBm6gqO62dBQkAeBQ");'></div>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-background-dark rounded-full"></div>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-xs font-bold text-white">Rahul</span>
+<span class="text-[10px] font-medium text-green-400">Free</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer min-w-[70px]">
+<div class="relative p-0.5 rounded-full border-2 border-transparent">
+<div class="w-12 h-12 rounded-full bg-cover bg-center" data-alt="Portrait of barber Sarah" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBKYo6aKBYsY49bE-uaBX5P2sEUKA22LXOWu_8eA-4gbDVywbPGQpeUGPRVtRJFeJKfJh7P3gokuvZFLXGkNVkp4WbUCmot6Yh1zE1iqb_rwTo0aVaoYGyYsu_fmq5qhxvqku1OcQ_K-zokTF6XfjsFhVdMsTl9VmWBBw_DLkNEeS38Qn9_TidrfmO02SEYHr421glPYuuqz0GY_ckq9g8WXGmwSGqz9WQW_aN4h2fg_ivw-OMyAARiGxZ9gCb364W05vYwfXGICw");'></div>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-red-500 border-2 border-background-dark rounded-full"></div>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-xs font-bold text-white">Sarah</span>
+<span class="text-[10px] font-medium text-red-400">Busy</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer min-w-[70px]">
+<div class="relative p-0.5 rounded-full border-2 border-green-500/50">
+<div class="w-12 h-12 rounded-full bg-cover bg-center" data-alt="Portrait of barber Michael" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD36M8IjIEtNejUs7goAznXxnn05o9xsw4xF9CoIK66QPi84nuo80sfooayQpYnAsRwiplJLCKLKHiAMR04VDVB0NdwNLjjWp4szrmKc_ilNbIb566_tMsM7GvvWf5xNr-m7UoIFldnCh5bbgMETAU_LmDVyNORgNJ5HmYs8r56nXPQyLx7xJtZiidz7ulLZJ5WsYq4IMAE4zrSYJZDANkyWzfR4K06x0u1SvJ3DzRVe4aaaxJnRhSvLm-v6V_JFHAR5xD0Y-i4Hw");'></div>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-background-dark rounded-full"></div>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-xs font-bold text-white">Michael</span>
+<span class="text-[10px] font-medium text-green-400">Free</span>
+</div>
+</div>
+</section>
+<div class="h-px bg-white/5 mx-5 mb-2"></div>
+<section class="flex flex-col gap-4 p-5 pt-2">
+<div class="flex items-center justify-between">
+<h3 class="text-white text-lg font-bold">Active Queue</h3>
+<span class="text-xs text-primary font-medium cursor-pointer">View All</span>
+</div>
+<div class="glass-card rounded-2xl p-4 flex flex-col gap-4 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-green-500"></div>
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-cover bg-center border-2 border-white/10" data-alt="Customer Aarav Kumar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBHmW303CYpxKhZTQllXw_yYX_CyzXHYmBqYqq8aJC8FHrcFua0TfZVSuFOfE1mfXI9mv0n0A05qP8913XdLN7uobmlcdEPasvhl_8FwNAwJYTRuoDgAA866oRZBasVW4hXGEdSkGabM93k1NpHo4eMBBfwP3KRKQsMLVVMrNOpaTgiWxW25MuT0pabK-TMKzJJR7E_QH1QvnzrB8r6kTsFVnLACJa6Gv_xIh9_57jJWYjiPzxcvuv0EVnwtrSegYE9ouznspYbhg");'></div>
+<div>
+<h4 class="text-white text-base font-bold leading-tight">Aarav Kumar</h4>
+<p class="text-white/60 text-sm mt-0.5">Haircut - Fades</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="bg-green-500/20 text-green-400 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide border border-green-500/20">
+                            Next Up
+                        </div>
+<span class="text-white/40 text-xs font-medium">Est. 20 min</span>
+</div>
+</div>
+<div class="flex items-center justify-between bg-white/5 rounded-xl p-2.5 px-3">
+<div class="flex items-center gap-2">
+<span class="text-white/40 text-xs">Assign:</span>
+<div class="flex items-center gap-1.5">
+<div class="w-5 h-5 rounded-full bg-cover bg-center" data-alt="Small avatar of Rahul" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCEavCPz6LjGKWj0L7wXMdTGpr6vKvQfu4e10QvddL7QUsmp9rKt-Vw5Nzp5DMor1RJHJ_j1TQRYaXeitzo8dtOOfV52JuZhb1kAKdotvTuIBEPR1ZpJGBLWy2LFTHcIz2evu5sKBBKv6f5cLKbAtGFn0LpCzis1K5beRmByvWhE8gOeGbsry3yf0sNgKU5QVxtElYrRaO7LkfMwQiXtv6fgMoyKEbmDxMah3vKgfVUBqCXw3pemVktGHSGCeBm6gqO62dBQkAeBQ");'></div>
+<span class="text-white text-sm font-medium">Rahul</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold px-3 py-1.5 rounded-lg transition-colors uppercase tracking-wide">
+                            Call Next
+                        </button>
+<button class="text-white/40 hover:text-white transition-colors p-1">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-2xl p-4 flex flex-col gap-4 relative opacity-90">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-amber-500"></div>
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-cover bg-center border-2 border-white/10" data-alt="Customer Priya Singh" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCtPu6OBBd0I_oF_LZYEQT5GjhHAOgNUKuwB9FrQrEcJesJSpb3Ak7D5gHhPxC5D0WAS8lzsrnflBI6Drxn3UEtm5S7dcj8l2XsZRiPhQ-Nlrhv5jPyIc4t-QMopTTPOrcrEn3QXDiIIfd-U2fdikNG2pcTPxfchDs1OFLmmV5HaL-4Hg1pDamw-cwQYCcczaGQbfqSnNMa_CKDBOllxnyeXVezl7Lz88qrqdlqK33rdWx4MClNLh6c5-3BvaCdldAAb5NDIvz6kw");'></div>
+<div>
+<h4 class="text-white text-base font-bold leading-tight">Priya Singh</h4>
+<p class="text-white/60 text-sm mt-0.5">Beard Trim &amp; Wash</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="bg-amber-500/20 text-amber-400 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide border border-amber-500/20">
+                            Waiting
+                        </div>
+<span class="text-white/40 text-xs font-medium">Est. 30 min</span>
+</div>
+</div>
+<div class="flex items-center justify-between bg-white/5 rounded-xl p-2.5 px-3">
+<div class="flex items-center gap-2">
+<span class="text-white/40 text-xs">Assigned to:</span>
+<div class="flex items-center gap-1.5">
+<div class="w-5 h-5 rounded-full bg-cover bg-center" data-alt="Small avatar of Sarah" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBKYo6aKBYsY49bE-uaBX5P2sEUKA22LXOWu_8eA-4gbDVywbPGQpeUGPRVtRJFeJKfJh7P3gokuvZFLXGkNVkp4WbUCmot6Yh1zE1iqb_rwTo0aVaoYGyYsu_fmq5qhxvqku1OcQ_K-zokTF6XfjsFhVdMsTl9VmWBBw_DLkNEeS38Qn9_TidrfmO02SEYHr421glPYuuqz0GY_ckq9g8WXGmwSGqz9WQW_aN4h2fg_ivw-OMyAARiGxZ9gCb364W05vYwfXGICw");'></div>
+<span class="text-white text-sm font-medium">Sarah</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="bg-white/5 hover:bg-white/10 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-colors uppercase tracking-wide border border-white/10">
+                            Message
+                        </button>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-2xl p-4 flex flex-col gap-4 relative opacity-80">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-amber-500"></div>
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-cover bg-center border-2 border-white/10" data-alt="Customer Mike Smith" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBiyTv3jeUj4kPFg2YXEQCGkg1QJ9bJzZomI2dUcWIJ7_uWI_uKNKJz05s-Z3Mx8q9Od_yVrmDErCbAOtVE4cRkwG-OeXIUzXpZCDAqtWKPxIvOot4l7BknNTEvsd3BFlMRu36kcu_JjW7DMGh7BeL0eby-BEqkp92huPl0JpIabTor3Jx5BlU2trlDzEXtpdkP-T7IADtak_pf-gv70zux8QKY9qRE2EfCz0hXAhpmlxpK9bCAeghXlO3IYMTE6xkXuG22bpxI7A");'></div>
+<div>
+<h4 class="text-white text-base font-bold leading-tight">Mike Smith</h4>
+<p class="text-white/60 text-sm mt-0.5">Full Service</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="bg-amber-500/20 text-amber-400 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide border border-amber-500/20">
+                            Waiting
+                        </div>
+<span class="text-white/40 text-xs font-medium">Est. 45 min</span>
+</div>
+</div>
+<div class="flex items-center justify-between bg-white/5 rounded-xl p-2.5 px-3">
+<div class="flex items-center gap-2">
+<span class="text-white/40 text-xs">Assign:</span>
+<span class="text-white/60 text-sm font-medium italic">Unassigned</span>
+</div>
+<button class="text-primary text-xs font-bold uppercase tracking-wide hover:underline">
+                        Assign Now
+                    </button>
+</div>
+</div>
+</section>
+</div>
+<nav class="fixed bottom-0 left-0 w-full glass-nav z-50 pb-5 pt-3 px-6">
+<div class="flex justify-between items-center max-w-md mx-auto">
+<button class="flex flex-col items-center gap-1 text-white/40 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[24px]">grid_view</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary relative">
+<div class="absolute -top-12 bg-primary/20 p-2 rounded-full border border-primary/30 shadow-[0_0_15px_rgba(6,208,249,0.3)]">
+<span class="material-symbols-outlined text-[28px] fill-current">schedule</span>
+</div>
+<div class="h-[24px]"></div>
+<span class="text-[10px] font-bold">Queue</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-white/40 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[24px]">bar_chart</span>
+<span class="text-[10px] font-medium">Analytics</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-white/40 hover:text-white transition-colors relative">
+<div class="relative">
+<span class="material-symbols-outlined text-[24px]">chat</span>
+<span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-background-dark border border-background-dark">5</span>
+</div>
+<span class="text-[10px] font-medium">Messages</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-white/40 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</button>
+</div>
+</nav>
+
+</body></html>

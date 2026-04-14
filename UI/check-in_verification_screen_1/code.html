@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Check-in Verification Screen</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#06d0f9",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f1f23",
+                        "surface-dark": "#1a2c32",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "2xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                    backgroundImage: {
+                        'gradient-primary': 'linear-gradient(135deg, #06d0f9 0%, #04a0bf 100%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .scan-pulse {
+            animation: pulse-border 2s infinite;
+        }
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 0 0 rgba(6, 208, 249, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(6, 208, 249, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(6, 208, 249, 0); }
+        }
+        .corner-border {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            border-color: #06d0f9;
+            border-style: solid;
+            border-width: 4px;
+        }.nav-item-active {
+            color: #06d0f9;
+        }
+        .nav-item-active::after {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 4px;
+            background: #06d0f9;
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 4px 12px rgba(6, 208, 249, 0.5);
+        }
+    </style>
+<style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display min-h-screen flex flex-col overflow-hidden relative selection:bg-primary selection:text-black">
+<header class="flex items-center justify-between p-6 pt-8 z-20">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-white/10 transition-colors text-white/80 hover:text-white">
+<span class="material-symbols-outlined text-[28px]">arrow_back</span>
+</button>
+<h2 class="text-xl font-bold tracking-wide">Verification</h2>
+<div class="size-10"></div> 
+</header>
+<main class="flex-1 flex flex-col px-6 pb-24 gap-6 z-10 overflow-y-auto">
+<div class="bg-surface-dark rounded-full p-1.5 flex relative mb-2">
+<div class="absolute left-1.5 top-1.5 bottom-1.5 w-[calc(50%-6px)] bg-slate-700 rounded-full shadow-sm z-0"></div>
+<button class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full relative z-10 transition-all text-primary font-semibold text-sm">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+                QR Scanner
+            </button>
+<button class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full relative z-10 transition-all text-slate-400 hover:text-white font-medium text-sm">
+<span class="material-symbols-outlined text-[20px]">pin</span>
+                Manual OTP
+            </button>
+</div>
+<div class="glass-panel rounded-2xl p-4 flex items-center gap-4 shadow-lg mb-2">
+<div class="relative">
+<div class="size-14 rounded-full bg-slate-700 overflow-hidden ring-2 ring-white/10">
+<img alt="Portrait of customer Aarav Kumar" class="w-full h-full object-cover" data-alt="Customer portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHstPjmva6NoFhyFhei1NzoRUWdSqAgYd4bwLZYxTps0TshRGljytsHurfjVH9lhw7sjJdDGWqn-in8g6qqjdGRuEUfWsSCoL_hh3gj-Rt3QCnanEee-EsyslCvsaqH6OpvemLi4lNll52TA3cNY30rhsuZYn7FLFzsR3hE-_DKxoM6eTVs2cQ9f3BFvWryvomRESBDvRBLVASs_9pYJHrd-PWqUJB2K2Ju35K96B2Ur_oE4bTlK9u5JwNeuhHj3gy8j_t3qzvNg"/>
+</div>
+<div class="absolute -bottom-0.5 -right-0.5 bg-green-500 size-3.5 rounded-full border-[2px] border-[#18282c]"></div>
+</div>
+<div class="flex flex-col justify-center">
+<h3 class="text-lg font-bold leading-tight">Aarav Kumar</h3>
+<div class="flex items-center gap-2 mt-0.5 text-slate-400 text-xs font-medium">
+<span class="material-symbols-outlined text-[14px]">content_cut</span>
+<span>Haircut - Fades • 30 min</span>
+</div>
+</div>
+</div>
+<div class="flex-1 relative w-full flex flex-col items-center justify-start">
+<div class="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl bg-black mb-4">
+<div class="absolute inset-0 opacity-80">
+<div class="w-full h-full bg-cover bg-center scale-110" data-alt="Blurred background of a barber shop interior representing camera view" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFGuOmgnAAyCRuJdnUGqsm3y9b2247IdlwDAEVgC9sAsKuQthqUsacXyGzK6eLbnZ6BBoWDmzQ5sUrCqAURdYAiv-ZBHor6GgUSOEBWsUbCtaz0N6QSq51ml5c_q5-g5j90cj_NYWttsRBhgEcPA578hez37mRzkZRvejHpVQ9jEkXuwmjCrxZoaRjCt6iOnP3a5AC-WTXB-XcI1pW_Mxs-Hm4t0i71AmVnsJwpI7R4zxwT1n2KfFgcaPw-s3U7FuUf7DrUNrJdw');">
+</div>
+</div>
+<div class="absolute inset-0 bg-background-dark/30 z-10"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center z-20">
+<div class="relative size-56 rounded-3xl scan-pulse">
+<div class="corner-border top-0 left-0 border-t-4 border-l-4 rounded-tl-xl shadow-[0_0_10px_rgba(6,208,249,0.5)]"></div>
+<div class="corner-border top-0 right-0 border-t-4 border-r-4 rounded-tr-xl shadow-[0_0_10px_rgba(6,208,249,0.5)]"></div>
+<div class="corner-border bottom-0 left-0 border-b-4 border-l-4 rounded-bl-xl shadow-[0_0_10px_rgba(6,208,249,0.5)]"></div>
+<div class="corner-border bottom-0 right-0 border-b-4 border-r-4 rounded-br-xl shadow-[0_0_10px_rgba(6,208,249,0.5)]"></div>
+<div class="absolute inset-0 bg-white/5 rounded-2xl backdrop-blur-[0px]"></div>
+</div>
+<p class="mt-6 text-white/90 text-center text-sm font-medium px-8 drop-shadow-md bg-black/40 py-1.5 rounded-full backdrop-blur-sm">
+                        Align QR code within frame
+                    </p>
+</div>
+</div>
+<div class="w-full mt-auto">
+<button class="w-full bg-gradient-primary h-14 rounded-full text-black font-bold text-lg shadow-[0_4px_20px_rgba(6,208,249,0.25)] hover:shadow-[0_6px_25px_rgba(6,208,249,0.4)] transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+<span>Confirm Check-in</span>
+</button>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 bg-surface-dark/95 backdrop-blur-xl border-t border-white/5 pb-6 pt-2 px-6 z-30">
+<div class="flex justify-between items-center">
+<button class="flex flex-col items-center gap-1 text-slate-400 w-16 relative">
+<span class="material-symbols-outlined text-2xl">grid_view</span>
+<span class="text-[10px] font-medium">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary w-16 relative nav-item-active">
+<span class="material-symbols-outlined text-2xl fill-1">format_list_bulleted</span>
+<span class="text-[10px] font-medium">Queue</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 w-16 relative">
+<span class="material-symbols-outlined text-2xl">calendar_month</span>
+<span class="text-[10px] font-medium">Schedule</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 w-16 relative">
+<span class="material-symbols-outlined text-2xl">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</button>
+</div>
+</nav>
+<div class="fixed top-20 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+<div class="fixed bottom-20 left-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+</body></html>
