@@ -1,5 +1,4 @@
-
-// adjust path if needed
+import logo from "../assets/logo.png";
 
 const GetTheApp = () => {
   return (
@@ -91,7 +90,7 @@ const GetTheApp = () => {
                   <div className="mb-3 flex items-center gap-2">
                     <div className="h-8 w-8 overflow-hidden rounded-xl bg-slate-100 shadow-sm">
                       <img
-                        src="src/assets/logo.png"
+                        src={logo}
                         alt="Quick Cuts logo"
                         className="h-full w-full object-cover"
                       />
